@@ -9,6 +9,7 @@ Uso:
   python3 scripts/linkedin.py publicar kits/AAAA-MM-DD/linkedin.json            (simulação)
   python3 scripts/linkedin.py publicar kits/AAAA-MM-DD/linkedin.json --confirmo (publica)
 
+No texto, escreva {{vertente}} onde a página da Vertente deve ser marcada.
 linkedin.json: {"tipo": "texto" | "imagem" | "documento",
                 "texto": "...", "arquivo": "kits/.../arte.jpg ou .pdf", "titulo": "título do documento"}
 Só roda de verdade com --confirmo, depois da aprovação explícita da Amanda.
@@ -16,7 +17,9 @@ Só roda de verdade com --confirmo, depois da aprovação explícita da Amanda.
 import argparse, json, re, sys, urllib.request, urllib.error
 
 BASE = "https://api.linkedin.com"
-VERSAO = "202511"
+VERSAO = "202610"
+ORG_ID = "145507779"  # página da Vertente (linkedin.com/company/145507779)
+MENCAO = "@[Vertente Geotecnia e Meio Ambiente](urn:li:organization:" + ORG_ID + ")"
 AUTOR = "urn:li:person:TmPl2Gccq_"  # perfil da Amanda Alves (campo "sub" do userinfo)
 HDR = {"LinkedIn-Version": VERSAO, "X-Restli-Protocol-Version": "2.0.0", "Content-Type": "application/json"}
 
@@ -34,7 +37,10 @@ def chamar(metodo, url, corpo=None, bruto=None, extra=None):
 
 
 def escapar(texto):
-    """Escapa os caracteres reservados do LinkedIn e transforma #Tag em hashtag."""
+    """Escapa os caracteres reservados do LinkedIn, transforma #Tag em hashtag e
+    troca o marcador {{vertente}} pela menção à página da Vertente."""
+    if "{{vertente}}" in texto:
+        return MENCAO.join(escapar(p) for p in texto.split("{{vertente}}"))
     reservados = r'\|{}@[]()<>#*_~'
     saida, i = [], 0
     for parte in re.split(r'(#[\wÀ-ÿ]+)', texto):
