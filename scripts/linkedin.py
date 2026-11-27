@@ -80,8 +80,13 @@ def publicar(manifesto, confirmo):
     elif tipo != "texto":
         sys.exit(f"Tipo desconhecido: {tipo}")
     _, h = chamar("POST", f"{BASE}/rest/posts", post)
-    urn = h.get("x-restli-id") or h.get("X-RestLi-Id")
-    print("PUBLICADO:", f"https://www.linkedin.com/feed/update/{urn}/" if urn else "(sem id devolvido)")
+    h = {k.lower(): v for k, v in h.items()}
+    urn = h.get("x-restli-id") or h.get("x-linkedin-id")
+    if urn:
+        print("PUBLICADO:", f"https://www.linkedin.com/feed/update/{urn}/")
+    else:
+        print("PUBLICADO (o LinkedIn não devolveu o link; confira em Atividade no perfil).",
+              "Cabeçalhos:", {k: v for k, v in h.items() if "id" in k or "urn" in k})
 
 
 def main():
