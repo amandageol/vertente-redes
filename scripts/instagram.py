@@ -11,6 +11,8 @@ Uso:
   python3 scripts/instagram.py comentarios [--limite 20]
   python3 scripts/instagram.py responder COMENTARIO_ID "texto" --confirmo
   python3 scripts/instagram.py insights MEDIA_ID
+  python3 scripts/instagram.py mensagens [--limite 15]         (conversas recentes; só leitura)
+  python3 scripts/instagram.py enviar USUARIO_ID "texto" --confirmo   (resposta em direct; só dentro de 24h da última mensagem da pessoa)
 Publicar e responder só rodam de verdade com --confirmo, que só se usa depois da
 aprovação explícita da Amanda para aquela peça.
 """
@@ -90,6 +92,8 @@ def main():
     p = sub.add_parser("comentarios"); p.add_argument("--limite", type=int, default=20)
     p = sub.add_parser("responder"); p.add_argument("comentario_id"); p.add_argument("texto"); p.add_argument("--confirmo", action="store_true")
     p = sub.add_parser("insights"); p.add_argument("media_id")
+    p = sub.add_parser("mensagens"); p.add_argument("--limite", type=int, default=15)
+    p = sub.add_parser("enviar"); p.add_argument("usuario_id"); p.add_argument("texto"); p.add_argument("--confirmo", action="store_true")
     a = ap.parse_args()
     if a.cmd == "conta":
         print(json.dumps(api("GET", IG_ID, fields="username,followers_count,media_count"), ensure_ascii=False, indent=1))
@@ -105,6 +109,21 @@ def main():
         if not a.confirmo:
             print("SIMULAÇÃO: resposta não enviada. Use --confirmo após a aprovação."); return
         print(api("POST", f"{a.comentario_id}/replies", message=a.texto))
+    elif a.cmd == "mensagens":
+        r = api("GET", f"{IG_ID}/conversations", platform="instagram", limit=a.limite,
+                fields="id,updated_time,participants,messages.limit(4){message,from,created_time}")
+        for c in r.get("data", []):
+            outros = [x["username"] for x in c["participants"]["data"] if x["id"] != IG_ID]
+            ms = c.get("messages", {}).get("data", [])
+            ult = ms[0] if ms else {}
+            print(json.dumps({"com": outros, "atualizada": c["updated_time"], "ultima_de": ult.get("from", {}).get("username"),
+                              "ultima": ult.get("message"), "usuario_id": next((x["id"] for x in c["participants"]["data"] if x["id"] != IG_ID), None),
+                              "recentes": [{"de": m["from"]["username"], "texto": m.get("message"), "quando": m["created_time"]} for m in ms]},
+                             ensure_ascii=False))
+    elif a.cmd == "enviar":
+        if not a.confirmo:
+            print("SIMULAÇÃO: mensagem não enviada. Use --confirmo após a aprovação."); return
+        print(api("POST", f"{IG_ID}/messages", recipient=json.dumps({"id": a.usuario_id}), message=json.dumps({"text": a.texto})))
     elif a.cmd == "insights":
         print(json.dumps(api("GET", f"{a.media_id}/insights", metric="reach,saved,shares,total_interactions"), ensure_ascii=False, indent=1))
 
