@@ -10,7 +10,7 @@ Uso:
   python3 scripts/linkedin.py publicar kits/AAAA-MM-DD/linkedin.json --confirmo (publica)
 
 No texto, escreva {{vertente}} onde a página da Vertente deve ser marcada.
-linkedin.json: {"tipo": "texto" | "imagem" | "documento",
+linkedin.json: {"tipo": "texto" | "imagem" | "documento" | "video" ("video_urn" opcional, de enviar-video),
                 "texto": "...", "arquivo": "kits/.../arte.jpg ou .pdf", "titulo": "título do documento"}
 Só roda de verdade com --confirmo, depois da aprovação explícita da Amanda.
 """
@@ -61,6 +61,34 @@ def enviar_arquivo(tipo, caminho):
     return v["image"] if tipo == "imagem" else v["document"]
 
 
+def enviar_video(caminho):
+    """Envia um MP4 pela Videos API (upload em partes) e espera ficar disponível."""
+    import os, time, urllib.parse
+    tam = os.path.getsize(caminho)
+    ini, _ = chamar("POST", f"{BASE}/rest/videos?action=initializeUpload",
+                    {"initializeUploadRequest": {"owner": AUTOR, "fileSizeBytes": tam,
+                                                 "uploadCaptions": False, "uploadThumbnail": False}})
+    v = ini["value"]; etags = []
+    with open(caminho, "rb") as f:
+        dados = f.read()
+    for ins in v["uploadInstructions"]:
+        _, h = chamar("PUT", ins["uploadUrl"], bruto=dados[ins["firstByte"]:ins["lastByte"] + 1],
+                      extra={"Content-Type": "application/octet-stream"})
+        etags.append({k.lower(): x for k, x in h.items()}.get("etag"))
+    chamar("POST", f"{BASE}/rest/videos?action=finalizeUpload",
+           {"finalizeUploadRequest": {"video": v["video"], "uploadToken": v.get("uploadToken", ""), "uploadedPartIds": etags}})
+    for _ in range(60):
+        r, _ = chamar("GET", f"{BASE}/rest/videos?ids=List({urllib.parse.quote(v['video'], safe='')})")
+        st = r.get("results", {}).get(v["video"], {})
+        if st.get("status") == "AVAILABLE":
+            break
+        if st.get("status") in ("PROCESSING_FAILED",):
+            sys.exit(f"Falha no processamento do vídeo: {st}")
+        time.sleep(10)
+    print("Vídeo enviado:", v["video"], "| status:", st.get("status"))
+    return v["video"]
+
+
 def publicar(manifesto, confirmo):
     m = json.load(open(manifesto, encoding="utf-8"))
     tipo, texto = m["tipo"], m["texto"]
@@ -77,6 +105,9 @@ def publicar(manifesto, confirmo):
         if tipo == "documento":
             midia["title"] = m.get("titulo", "Vertente Geotecnia e Meio Ambiente")
         post["content"] = {"media": midia}
+    elif tipo == "video":
+        post["content"] = {"media": {"id": m.get("video_urn") or enviar_video(m["arquivo"]),
+                                     "title": m.get("titulo", "Vertente Geotecnia e Meio Ambiente")}}
     elif tipo != "texto":
         sys.exit(f"Tipo desconhecido: {tipo}")
     _, h = chamar("POST", f"{BASE}/rest/posts", post)
@@ -94,9 +125,12 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("conta")
     p = sub.add_parser("publicar"); p.add_argument("manifesto"); p.add_argument("--confirmo", action="store_true")
+    p = sub.add_parser("enviar-video"); p.add_argument("arquivo")
     a = ap.parse_args()
     if a.cmd == "conta":
         r, _ = chamar("GET", f"{BASE}/v2/userinfo"); print(r.get("name"), r.get("sub"))
+    elif a.cmd == "enviar-video":
+        enviar_video(a.arquivo)  # só sobe o vídeo (não publica post); use o URN em "video_urn"
     else:
         publicar(a.manifesto, a.confirmo)
 
