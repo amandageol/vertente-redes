@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Palavra-chave nos comentários -> material por mensagem direta.
+
+Quem comenta uma palavra-chave (por exemplo POÇO) num post da Vertente recebe:
+  1. uma resposta pública curta no comentário;
+  2. uma resposta privada (mensagem direta) com o link do material e o convite para o WhatsApp.
+
+A Meta permite UMA resposta privada por comentário, só texto, em até 7 dias.
+O estado (ids já atendidos) fica em state/atendimento.json, campo "palavras_enviadas":
+só ids, nunca nomes nem textos (o repositório é público).
+
+Uso:
+  python3 scripts/palavra_chave.py            (simulação: lista o que seria enviado)
+  python3 scripts/palavra_chave.py --confirmo (envia de verdade e grava o estado)
+"""
+import argparse, json, os, re, sys, unicodedata
+sys.path.insert(0, os.path.dirname(__file__))
+from instagram import api, IG_ID, RAW  # noqa: E402
+
+RAIZ = os.path.join(os.path.dirname(__file__), "..")
+ESTADO = os.path.join(RAIZ, "state", "atendimento.json")
+CONTA = "vertentegeotecniameioambiente"
+
+MATERIAIS = {
+    "POCO": {
+        "publica": "Agradecemos o comentário. Enviamos o checklist por mensagem direta.",
+        "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Seu poço está regular?\": "
+                    + RAW + "materiais/checklist-poco.pdf\n\n"
+                    "Se alguma resposta for \"não\" ou \"não sei\", podemos orientar. Informe por aqui a cidade, "
+                    "o estado e o uso da água, ou fale conosco pelo WhatsApp (73) 93618-0464. "
+                    "Atendimento em todo o Brasil."),
+    },
+}
+
+
+def normalizar(t):
+    t = unicodedata.normalize("NFD", t or "").encode("ascii", "ignore").decode().upper()
+    return re.sub(r"[^A-Z ]", " ", t)
+
+
+def palavra_do_comentario(texto):
+    lista = normalizar(texto).split()
+    if not lista or len(lista) > 4:  # só comentários curtos ("POÇO", "poço!", "quero poço")
+        return None
+    palavras = set(lista)
+    for chave in MATERIAIS:
+        if chave in palavras or chave + "S" in palavras:
+            return chave
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--confirmo", action="store_true")
+    ap.add_argument("--posts", type=int, default=12)
+    a = ap.parse_args()
+    estado = json.load(open(ESTADO, encoding="utf-8"))
+    feitos = set(estado.setdefault("palavras_enviadas", []))
+    midias = api("GET", f"{IG_ID}/media", fields="id,comments_count", limit=a.posts)["data"]
+    enviados = 0
+    for md in midias:
+        if not md.get("comments_count"):
+            continue
+        cs = api("GET", f"{md['id']}/comments", fields="id,text,username,timestamp", limit=100)["data"]
+        for c in cs:
+            if c["id"] in feitos or c.get("username") == CONTA:
+                continue
+            chave = palavra_do_comentario(c.get("text"))
+            if not chave:
+                continue
+            m = MATERIAIS[chave]
+            print(f"{'ENVIANDO' if a.confirmo else 'SIMULAÇÃO'}: comentário {c['id']} -> material {chave}")
+            if a.confirmo:
+                try:
+                    api("POST", f"{IG_ID}/messages", recipient=json.dumps({"comment_id": c["id"]}),
+                        message=json.dumps({"text": m["privada"]}))
+                    feitos.add(c["id"]); enviados += 1
+                    api("POST", f"{c['id']}/replies", message=m["publica"])
+                except SystemExit as e:
+                    print("  FALHOU:", e)
+    if a.confirmo:
+        estado["palavras_enviadas"] = sorted(feitos)
+        json.dump(estado, open(ESTADO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"Concluído: {enviados} envio(s).")
+
+
+if __name__ == "__main__":
+    main()
