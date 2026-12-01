@@ -75,7 +75,8 @@ def publicar(manifesto, confirmo):
         pai = api("POST", f"{IG_ID}/media", media_type="STORIES", image_url=midias[0])["id"]
     elif tipo == "reel":
         pai = api("POST", f"{IG_ID}/media", media_type="REELS", video_url=midias[0],
-                  caption=legenda, share_to_feed="true")["id"]
+                  caption=legenda, share_to_feed="true",
+                  thumb_offset=str(m.get("capa_ms", 0)))["id"]
     else:
         sys.exit(f"Tipo desconhecido: {tipo}")
     esperar(pai)
