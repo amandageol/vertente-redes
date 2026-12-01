@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;background:transparent}
+#st{position:absolute;inset:0;overflow:hidden}
+#st.main{background:#F3EFE6;background-image:linear-gradient(rgba(62,112,40,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(62,112,40,.07) 2px,transparent 2px);background-size:90px 90px}
+.a{position:absolute;will-change:transform,opacity}
+.h{font-family:'Space Grotesk';font-weight:700;color:#214215}
+.k{background:#9E703C;color:#F7F4ED;padding:0 16px;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kg{background:#3E7028;color:#F7F4ED;padding:0 16px;border-radius:12px}
+.card{background:#FBF8F1;border:3px solid #E0D6C2;border-radius:28px;box-shadow:0 18px 50px rgba(33,66,21,.16)}
+.cap{left:60px;right:60px;top:1500px;text-align:center}
+.capt{display:inline-block;background:#214215;color:#F3EFE6;font:700 56px/1.25 'Space Grotesk';padding:14px 30px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.chip{display:inline-block;background:#E9E0CF;color:#214215;font:600 34px Inter;padding:10px 22px;border-radius:40px;margin:8px}
+.bar{left:0;right:0;bottom:0;height:18px;display:flex}.bar i{flex:1}
+</style></head><body><div id="st"></div>
+<script>
+const LOGO = window.LOGO || '';
+const C={g:'#3E7028',b:'#9E703C',s:'#6EC4DB',d:'#214215',o:'#F3EFE6'};
+const st=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,t0,d=.35)=>cl((t-t0)/d);
+// janela: visível entre a e b com entrada/saída
+function win(t,a,b,fi=.3,fo=.25){if(t<a||t>b)return 0;return Math.min(eo((t-a)/fi),eo((b-t)/fo))}
+function el(html,css,styleExtra){return `<div class="a" style="${css};${styleExtra||''}">${html}</div>`}
+function T(x,y,s=1,r=0,o=1){return `transform:translate(${x}px,${y}px) scale(${s}) rotate(${r}deg);opacity:${o}`}
+
+// ---------- legendas da narração (tempo da narração) ----------
+const CAPS=[[0,1.3,'Jeito errado:'],[1.3,3.6,'achar que tudo está certo'],[3.6,5.0,'porque o poço funciona há anos'],[5.0,7.3,'e ninguém cobrou documento.'],
+[7.3,8.0,'Jeito certo:'],[8.0,10.6,'verificar junto ao órgão gestor'],[10.6,12.6,'de recursos hídricos do seu estado'],[12.6,15.0,'se o poço precisa de outorga'],[15.0,16.6,'ou de dispensa de outorga.'],
+[16.6,18.0,'Para isso, reúna:'],[18.0,20.0,'localização, profundidade,'],[20.0,21.8,'vazão e uso da água.'],[21.8,23.0,'Mas cuidado:'],[23.0,25.0,'dispensa de outorga'],
+[25.0,27.6,'não significa que você está isento'],[27.6,29.0,'da regularização do seu poço.'],[29.0,31.8,'Significa apenas que a sua captação'],[31.8,33.7,'é de uso insignificante'],
+[33.7,37.3,'ou de uso menor que 43 m³ por dia.'],[37.4,40.0,'A lei federal sujeita a extração'],[40.0,42.3,'de água subterrânea à outorga,'],[42.3,45.0,'exceto os usos considerados insignificantes.'],
+[45.0,46.2,'Seguindo a Vertente,'],[46.2,47.6,'você aprende como regularizar.'],[47.6,50.4,'Solicite uma avaliação técnica.']];
+function caption(n){for(const [a,b,s] of CAPS){if(n>=a&&n<b){const k=eb(p(n,a,.18));return el(`<span class="capt">${s}</span>`,'',`left:60px;right:60px;top:1530px;text-align:center;${T(0,(1-k)*30,.9+.1*k,0,cl(k*1.4))}`)}}return ''}
+
+function selo(o=1){return el(`<div style="display:flex;align-items:center;gap:18px"><div style="width:96px;height:96px;border-radius:50%;background:${C.b};color:#F7F4ED;font:700 46px 'Space Grotesk';display:flex;align-items:center;justify-content:center">01</div><div><div style="font:600 22px Inter;letter-spacing:.12em;color:${C.b};text-transform:uppercase">Formato técnico</div><div style="font:700 34px 'Space Grotesk';color:${C.d}">Jeito errado x jeito certo</div></div></div>`,'',`left:56px;top:70px;opacity:${o}`)}
+function seloHook(o=1){return el(`<div style="display:flex;align-items:center;gap:18px"><div style="width:104px;height:104px;border-radius:50%;background:${C.b};color:#F7F4ED;font:700 50px 'Space Grotesk';display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35)">01</div><div style="text-shadow:0 2px 12px rgba(0,0,0,.65)"><div style="font:600 24px Inter;letter-spacing:.12em;color:#F3EFE6;text-transform:uppercase">Formato técnico</div><div style="font:700 38px 'Space Grotesk';color:#F7F4ED">Jeito errado x jeito certo</div></div></div>`,'',`left:56px;top:70px;${T(0,0,1,0,o)}`)}
+
+// ---------- poço ilustrado (corte do terreno) ----------
+function poco(t,water=1){
+ const w=Math.sin(t*6)*6;
+ return `<svg width="760" height="720" viewBox="0 0 760 720">
+ <rect x="0" y="170" width="760" height="140" fill="#B98C57"/><rect x="0" y="310" width="760" height="150" fill="#9E703C"/>
+ <rect x="0" y="460" width="760" height="260" fill="#6EC4DB" opacity=".55"/>
+ ${[...Array(14)].map((_,i)=>`<circle cx="${30+i*55+(i%2)*20}" cy="${520+(i%3)*60}" r="${8+(i%3)*3}" fill="#F3EFE6" opacity=".55"/>`).join('')}
+ <text x="740" y="705" text-anchor="end" font-family="Inter" font-weight="700" font-size="30" fill="#214215">aquífero</text>
+ <rect x="0" y="150" width="760" height="22" fill="#3E7028"/>
+ <rect x="352" y="150" width="56" height="470" fill="#E9E0CF" stroke="#214215" stroke-width="6"/>
+ <rect x="300" y="60" width="160" height="100" rx="12" fill="#214215"/><rect x="330" y="85" width="100" height="18" rx="9" fill="#6EC4DB"/>
+ <path d="M460 95 h120 v40" stroke="#214215" stroke-width="16" fill="none"/>
+ ${water?[0,1,2].map(i=>{const y=((t*260+i*55)%160);return `<circle cx="${580+w*.3}" cy="${150+y}" r="${12-y/22}" fill="#6EC4DB"/>`}).join(''):''}
+ </svg>`}
+
+// ---------- ícones ----------
+const IC={
+ pin:`<svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#3E7028"/></svg>`,
+ prof:`<svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 2v18M7 15l5 5 5-5" stroke="#3E7028" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4 4h16" stroke="#9E703C" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ vaz:`<svg width="70" height="70" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0" stroke="#3E7028" stroke-width="2.6" fill="none"/><path d="M12 18l5-6" stroke="#9E703C" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ gota:`<svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="#6EC4DB" stroke="#214215" stroke-width="1.5"/></svg>`};
+
+function stamp(n,t0,txt,bg,rot=-4,y=250){const k=p(n,t0,.22);if(k<=0)return '';const s=2.2-1.2*eo(k);return el(`<div class="h" style="font-size:96px;color:#F7F4ED;background:${bg};padding:10px 40px;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.2)">${txt}</div>`,'',`left:0;right:0;top:${y}px;display:flex;justify-content:center;${T(0,0,s,rot,cl(k*2))}`)}
+
+// ================= CENAS (n = tempo da narração) =================
+function sceneA(n){let h='';
+ h+=stamp(n,0,'JEITO ERRADO',C.b);
+ const kp=eb(p(n,0.3,.5));
+ h+=el(poco(n),'',`left:160px;top:470px;${T(0,(1-kp)*200,.92,0,cl(kp))}`);
+ // contador de anos
+ if(n>2.0){const yr=Math.min(2026,2014+Math.floor((n-2.0)/0.22));const k=eb(p(n,2.0,.3));
+  h+=el(`<div class="card" style="padding:20px 40px;text-align:center"><div style="font:600 28px Inter;color:#56604f">funcionando desde</div><div class="h" style="font-size:110px;line-height:1">${yr<2026?2014:2014}</div><div style="font:700 40px 'Space Grotesk';color:${C.g}">até ${yr}</div></div>`,'',`left:640px;top:420px;${T(0,0,.6+.4*k,4,cl(k))}`)}
+ // documento?
+ if(n>5.0){const k=eb(p(n,5.0,.4));
+  h+=el(`<div class="card" style="width:330px;height:400px;padding:34px"><div style="height:22px;background:#E9E0CF;border-radius:6px;margin-bottom:18px"></div><div style="height:18px;width:80%;background:#E9E0CF;border-radius:6px;margin-bottom:18px"></div><div style="height:18px;width:90%;background:#E9E0CF;border-radius:6px;margin-bottom:40px"></div><div class="h" style="font-size:160px;text-align:center;color:${C.b};line-height:1">?</div></div>`,'',`left:60px;top:430px;${T((1-k)*-400,0,1,-6,cl(k))}`);
+  const k2=p(n,6.1,.2); if(k2>0) h+=el(`<div class="h" style="font-size:54px;color:${C.b};border:8px solid ${C.b};padding:6px 24px;border-radius:14px;background:rgba(251,248,241,.85)">SEM OUTORGA</div>`,'',`left:70px;top:640px;${T(0,0,2-eo(k2),-14,cl(k2*2))}`)}
+ return h}
+
+function sceneB(n){let h='';
+ h+=stamp(n,7.3,'JEITO CERTO',C.g,3);
+ if(n<12.6){ // busca digitada
+  const k=eb(p(n,7.9,.4)); const full='órgão gestor de recursos hídricos';const nch=Math.floor(cl((n-8.2)/2.0)*full.length);
+  const cur=(Math.floor(n*3)%2)?'|':'&nbsp;';
+  h+=el(`<div class="card" style="width:920px;padding:30px 36px;display:flex;align-items:center;gap:22px"><svg width="56" height="56" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="${C.g}" stroke-width="2.6" fill="none"/><path d="M15 15l6 6" stroke="${C.g}" stroke-width="2.6" stroke-linecap="round"/></svg><div style="font:600 44px Inter;color:${C.d}">${full.slice(0,nch)}<span style="color:${C.g}">${cur}</span></div></div>`,'',`left:80px;top:560px;${T(0,(1-k)*80,1,0,cl(k))}`);
+  // estados rolando
+  if(n>10.4){const k3=eo(p(n,10.4,.4));const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');const off=-((n-10.4)*260)%(UF.length*130);
+   h+=el(`<div style="display:flex;gap:16px;transform:translateX(${off}px)">${UF.concat(UF).map(u=>`<div style="flex:0 0 114px;height:96px;border-radius:20px;background:${u==='BA'?C.b:'#E9E0CF'};color:${u==='BA'?'#F7F4ED':C.d};font:700 40px 'Space Grotesk';display:flex;align-items:center;justify-content:center">${u}</div>`).join('')}</div>`,'',`left:0;top:800px;width:5000px;opacity:${k3}`);
+   h+=el(`<div class="h" style="font-size:52px;text-align:center">cada estado tem as suas regras</div>`,'',`left:0;right:0;top:950px;opacity:${eo(p(n,10.8,.4))}`)}
+ } else if(n<16.6){ // outorga ou dispensa
+  const k1=eb(p(n,12.7,.4)),k2=eb(p(n,15.0,.4));
+  const box=(t,c)=>`<div class="card" style="width:430px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border-color:${c}"><div style="width:110px;height:110px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center"><svg width="60" height="60" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#F7F4ED" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="h" style="font-size:50px;text-align:center;line-height:1.1">${t}</div></div>`;
+  h+=el(box('Outorga',C.g),'',`left:60px;top:560px;${T((1-k1)*-500,0,1,-3,cl(k1))}`);
+  h+=el(`<div class="h" style="font-size:70px;color:${C.b}">ou</div>`,'',`left:505px;top:690px;opacity:${eo(p(n,14.6,.3))}`);
+  h+=el(box('Dispensa de outorga',C.b),'',`left:590px;top:560px;${T((1-k2)*500,0,1,3,cl(k2))}`);
+ } else { // checklist
+  const k0=eb(p(n,16.6,.4));
+  h+=el(`<div class="h" style="font-size:66px">Reúna os dados do poço</div>`,'',`left:80px;top:470px;${T(0,(1-k0)*40,1,0,cl(k0))}`);
+  [['pin','Localização',18.0],['prof','Profundidade',19.0],['vaz','Vazão',20.0],['gota','Uso da água',20.8]].forEach(([ic,t,t0],i)=>{const k=eb(p(n,t0,.35));
+   h+=el(`<div class="card" style="width:920px;padding:22px 34px;display:flex;align-items:center;gap:30px">${IC[ic]}<div class="h" style="font-size:54px;flex:1">${t}</div><div style="width:64px;height:64px;border-radius:50%;background:${C.g};display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#F7F4ED" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></div></div>`,'',`left:80px;top:${600+i*190}px;${T((1-k)*300,0,.9+.1*k,0,cl(k))}`)})
+ }
+ return h}
+
+function burst(n,t0,t1,txt){const k=p(n,t0,.18);if(n<t0||n>t1)return '';let rays='';for(let i=0;i<36;i++){const a=i*10+(n*20);rays+=`<div style="position:absolute;left:540px;top:900px;width:1400px;height:${14+(i%3)*10}px;background:${C.d};transform-origin:0 50%;transform:rotate(${a}deg) translateX(${260-80*eo(k)}px);opacity:${.9*k}"></div>`}
+ return `<div class="a" style="inset:0;background:#F3EFE6">${rays}</div>`+el(`<div class="h" style="font-size:140px;color:#F7F4ED;background:${C.b};padding:10px 44px;border-radius:24px;-webkit-text-stroke:3px ${C.d};box-shadow:0 18px 0 ${C.d}">${txt}</div>`,'',`left:0;right:0;top:820px;display:flex;justify-content:center;${T(0,0,2.6-1.6*eo(k),-5,cl(k*2))}`)}
+
+function sceneC(n){let h='';
+ h+=burst(n,21.8,23.1,'MAS CUIDADO');
+ if(n>=23.0&&n<29.0){const k1=eb(p(n,23.0,.4)),k2=p(n,25.0,.35),k3=eb(p(n,25.4,.4)),k4=p(n,26.6,.5);
+  h+=el(`<div class="card" style="width:920px;padding:40px;text-align:center;border-color:${C.b}"><div class="h" style="font-size:70px">Dispensa de outorga</div></div>`,'',`left:80px;top:420px;${T(0,(1-k1)*-120,1,0,cl(k1))}`);
+  h+=el(`<svg width="200" height="200" viewBox="0 0 100 100"><path d="M15 38h70M15 62h70" stroke="${C.b}" stroke-width="10" stroke-linecap="round" stroke-dasharray="70" stroke-dashoffset="${70*(1-eo(k2))}"/><path d="M68 16L32 84" stroke="${C.b}" stroke-width="10" stroke-linecap="round" stroke-dasharray="80" stroke-dashoffset="${80*(1-eo(p(n,25.3,.3)))}"/></svg>`,'',`left:440px;top:650px`);
+  h+=el(`<div class="card" style="width:920px;padding:40px;text-align:center"><div class="h" style="font-size:70px;position:relative;display:inline-block">isenção da regularização<div style="position:absolute;left:-10px;top:52%;height:12px;background:${C.b};border-radius:6px;width:${(cl(k4)*104)}%"></div></div></div>`,'',`left:80px;top:900px;${T(0,(1-k3)*120,1,0,cl(k3))}`);
+ }
+ if(n>=29.0&&n<37.4){const k=eb(p(n,29.0,.45));
+  h+=el(poco(n),'',`left:160px;top:400px;${T(0,(1-k)*-150,.85,0,cl(k))}`);
+  const k2=eb(p(n,31.8,.4));
+  h+=el(`<div class="kg h" style="font-size:58px;padding:12px 30px">uso insignificante</div>`,'',`left:0;right:0;top:330px;display:flex;justify-content:center;${T(0,0,.7+.3*k2,0,cl(k2))}`);
+  if(n>33.7){const k3=eb(p(n,33.7,.4));const v=Math.round(43*eo(p(n,34.0,1.4)));
+   h+=el(`<div class="card" style="padding:26px 44px;text-align:center"><div style="font:600 32px Inter;color:#56604f">menor que</div><div class="h" style="font-size:150px;line-height:1;color:${C.g}">${v}<span style="font-size:64px"> m³/dia</span></div></div>`,'',`left:0;right:0;top:1000px;display:flex;justify-content:center;${T(0,(1-k3)*100,1,0,cl(k3))}`);
+   h+=el(`<div style="font:600 30px/1.35 Inter;color:#56604f;text-align:center">Valor de referência. O limite é definido<br>pelo órgão gestor de cada estado.</div>`,'',`left:60px;right:60px;top:1330px;opacity:${eo(p(n,34.8,.5))}`)}
+ }
+ return h}
+
+function sceneD(n){let h='';const k=eb(p(n,37.4,.55));
+ const hl1=eo(p(n,38.2,1.6)),hl2=eo(p(n,42.3,1.2));
+ const line=(w)=>`<div style="height:16px;width:${w}%;background:#E2D9C6;border-radius:5px;margin:14px 0"></div>`;
+ h+=el(`<div style="width:900px;background:#FBF8F1;border:3px solid #D8CDB6;border-radius:10px;padding:46px 50px;box-shadow:0 26px 60px rgba(33,66,21,.2);font-family:Georgia,serif;color:#2a2a22">
+  <div style="display:flex;justify-content:space-between;font:600 24px Inter;color:#56604f;border-bottom:3px double #2a2a22;padding-bottom:12px"><span>LEGISLAÇÃO FEDERAL</span><span>BRASIL</span></div>
+  <div style="font:700 74px/1.05 Georgia,serif;margin:26px 0 8px">Lei nº 9.433/1997</div>
+  <div style="font:italic 34px Georgia,serif;color:#56604f;margin-bottom:24px">Política Nacional de Recursos Hídricos</div>
+  <div style="font:700 44px Georgia,serif;color:${C.d};margin-bottom:14px">Art. 12</div>
+  <div style="font:36px/1.5 Georgia,serif">Estão sujeitos a outorga [...] os seguintes usos: [...] <span style="background:linear-gradient(90deg,rgba(110,196,219,.55) ${hl1*100}%,transparent ${hl1*100}%)">extração de água de aquífero subterrâneo</span> [...]</div>
+  ${line(92)}${line(70)}
+  <div style="font:36px/1.5 Georgia,serif;margin-top:16px">§ 1º Independem de outorga [...] <span style="background:linear-gradient(90deg,rgba(158,112,60,.45) ${hl2*100}%,transparent ${hl2*100}%)">os usos considerados insignificantes</span>.</div>
+  ${line(85)}${line(60)}
+ </div>`,'',`left:90px;top:330px;${T(0,(1-k)*900,1,-2+2*eo(k),1)}`);
+ return h}
+
+function sceneE(n){let h='';
+ const k=eb(p(n,45.0,.4));const sg=n>46.0;const kb=eb(p(n,46.0,.3));
+ h+=el(`<div class="card" style="width:820px;padding:44px;display:flex;align-items:center;gap:30px"><div style="width:150px;height:150px;border-radius:50%;background:#ECE7DC;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;padding-left:8px"><img src="${LOGO}" style="height:132px;max-width:none"></div><div style="flex:1"><div class="h" style="font-size:44px">vertentegeotecnia…</div><div style="margin-top:18px;display:inline-block;font:700 40px Inter;padding:14px 46px;border-radius:16px;background:${sg?'#E9E0CF':C.g};color:${sg?C.d:'#F7F4ED'};transform:scale(${sg?.9+.1*kb:1})">${sg?'Seguindo':'Seguir'}</div></div></div>`,'',`left:130px;top:440px;${T(0,(1-k)*120,1,0,cl(k))}`);
+ if(n>47.6){const k2=eb(p(n,47.6,.45));
+  h+=el(`<div style="width:920px;background:${C.g};border-radius:30px;padding:46px;text-align:center;box-shadow:0 20px 50px rgba(33,66,21,.3)"><div class="h" style="font-size:76px;color:#F7F4ED;line-height:1.1">Solicite uma<br><span class="k">avaliação técnica</span></div><div style="font:700 50px Inter;color:#F3EFE6;margin-top:28px">WhatsApp (73) 93618-0464</div></div>`,'',`left:80px;top:860px;${T(0,0,.6+.4*k2,0,cl(k2))}`)}
+ return h}
+
+function outro(u){ // u = tempo desde o início do fechamento
+ let h=`<div class="a" style="inset:0;background:#F3EFE6"></div>`;
+ [C.b,C.g,C.s].forEach((c,i)=>{const k=eo(p(u,i*.12,.5));const k2=eo(p(u,.75+i*.08,.4));
+  h+=el('',`left:0;top:${0}px;width:1080px;height:1920px;background:${c}`,`transform:translateX(${(-1+k)*1080+k2*1500}px) skewX(-8deg)`)});
+ const k=eb(p(u,1.0,.6));const ky=eo(p(u,1.5,.5));
+ h+=el(`<img src="${LOGO}" style="width:760px">`,'',`left:160px;top:720px;${T(0,0,.5+.5*k,0,cl(k*1.3))};clip-path:inset(0 ${100-cl(p(u,1.0,.7))*100}% 0 0)`);
+ h+=el(`<div style="font:600 46px Inter;color:${C.d};text-align:center">Atendimento em todo o Brasil</div>`,'',`left:0;right:0;top:1040px;${T(0,(1-ky)*30,1,0,ky)}`);
+ h+=`<div class="a bar" style="transform:scaleX(${eo(p(u,1.6,.6))});transform-origin:left"><i style="background:${C.b}"></i><i style="background:${C.g}"></i><i style="background:${C.s}"></i></div>`;
+ return h}
+
+// ---------- render ----------
+window.HOOK=4.22; window.NARR=50.53; window.OUT=3.5;
+window.render=function(tg){
+ let h='';
+ if(tg<HOOK){st.className='';const t=tg;
+  h+=seloHook(eo(p(t,0,.4)));
+  const card=(txt,t0,y)=>{const ki=eb(p(t,t0,.35)),ko=eo(p(t,2.85,.3));if(t<t0)return '';
+   return el(`<div style="background:rgba(251,248,241,.97);border-radius:26px;padding:22px 28px;display:flex;align-items:center;gap:22px;box-shadow:0 14px 40px rgba(0,0,0,.35);width:900px"><div style="flex:0 0 76px;height:76px;border-radius:50%;background:#E9E0CF;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="#9E703C"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="#9E703C"/></svg></div><div><div style="font:600 24px Inter;color:#56604f;letter-spacing:.04em">PERGUNTA DE CLIENTE</div><div style="font:700 40px/1.2 'Space Grotesk';color:#214215">${txt}</div></div><div style="margin-left:auto;flex:0 0 22px;height:22px;border-radius:50%;background:#3E7028"></div></div>`,'',`left:90px;top:${y}px;${T((ko)*-1200,(1-ki)*-160,.85+.15*ki,0,cl(ki*1.5)*(1-ko))}`)};
+  h+=card('“Meu poço funciona há anos.”',0.15,215);
+  h+=card('“Ninguém nunca cobrou nada.”',0.75,400);
+  const fl=1-eo(p(t,0,.25)); if(fl>0) h+=`<div class="a" style="inset:0;background:#F3EFE6;opacity:${fl*.85}"></div>`;
+  const words=['Poço','funcionando','não','é','poço','regular.'];const tw=[0.10,0.35,0.85,1.05,1.20,1.45];
+  h+=el(`<div class="h" style="font-size:104px;line-height:1.16;color:#F7F4ED;text-shadow:0 4px 26px rgba(0,0,0,.6)">${words.map((w,i)=>{const k=eb(p(t,tw[i],.25));const inner=w==='regular.'?`<span class="k">regular</span>.`:w;return `<span style="display:inline-block;transform:translateY(${(1-k)*40}px) scale(${.6+.4*k});opacity:${cl(k*1.5)}">${inner}</span>`}).join(' ')}</div>`,'',`left:70px;right:60px;top:1450px`);
+  h+=`<div class="a bar"><i style="background:${C.b}"></i><i style="background:${C.g}"></i><i style="background:${C.s}"></i></div>`;
+ } else if(tg<HOOK+NARR){st.className='main';const n=tg-HOOK;
+  let sc;if(n<7.3)sc=sceneA(n);else if(n<21.8)sc=sceneB(n);else if(n<37.4)sc=sceneC(n);else if(n<45)sc=sceneD(n);else sc=sceneE(n);h+=`<div class="a" style="inset:0;transform:translateY(${(n>=21.8&&n<23.1)?0:110}px)">${sc}</div>`;
+  h+=selo(1);
+  h+=`<div class="a" style="left:0;right:0;top:1470px;height:250px;background:linear-gradient(transparent,rgba(243,239,230,.9))"></div>`;
+  h+=caption(n);
+  h+=`<div class="a bar"><i style="background:${C.b}"></i><i style="background:${C.g}"></i><i style="background:${C.s}"></i></div>`;
+ } else {st.className='main';h+=outro(tg-HOOK-NARR)}
+ st.innerHTML=h;
+};
+</script></body></html>
