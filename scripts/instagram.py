@@ -72,7 +72,8 @@ def publicar(manifesto, confirmo):
     elif tipo == "imagem":
         pai = api("POST", f"{IG_ID}/media", image_url=midias[0], caption=legenda)["id"]
     elif tipo == "story":
-        pai = api("POST", f"{IG_ID}/media", media_type="STORIES", image_url=midias[0])["id"]
+        campo = "video_url" if midias[0].lower().endswith((".mp4", ".mov")) else "image_url"
+        pai = api("POST", f"{IG_ID}/media", media_type="STORIES", **{campo: midias[0]})["id"]
     elif tipo == "reel":
         pai = api("POST", f"{IG_ID}/media", media_type="REELS", video_url=midias[0],
                   caption=legenda, share_to_feed="true",
