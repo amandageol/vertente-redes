@@ -33,6 +33,13 @@ MATERIAIS = {
                     "o estado e o uso da água, ou fale conosco pelo WhatsApp (73) 93618-0464. "
                     "Atendimento em todo o Brasil."),
     },
+    "TALUDE": {
+        "publica": "Deixamos uma mensagem no seu direct.",
+        "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Seu talude dá sinais?\": "
+                    + CDN + "materiais/checklist-talude.pdf\n\n"
+                    "Se você marcou algum sinal, podemos orientar. Informe por aqui a cidade e o estado do talude, "
+                    "ou fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
+    },
 }
 
 
