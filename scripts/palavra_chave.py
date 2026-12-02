@@ -26,7 +26,7 @@ CDN = "https://cdn.jsdelivr.net/gh/amandageol/vertente-redes@main/"
 
 MATERIAIS = {
     "POCO": {
-        "publica": "Agradecemos o comentário. Enviamos o checklist por mensagem direta.",
+        "publica": "Deixamos uma mensagem no seu direct.",
         "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Seu poço está regular?\": "
                     + CDN + "materiais/checklist-poco.pdf\n\n"
                     "Se alguma resposta for \"não\" ou \"não sei\", podemos orientar. Informe por aqui a cidade, "
