@@ -20,12 +20,15 @@ from instagram import api, IG_ID, RAW  # noqa: E402
 RAIZ = os.path.join(os.path.dirname(__file__), "..")
 ESTADO = os.path.join(RAIZ, "state", "atendimento.json")
 CONTA = "vertentegeotecniameioambiente"
+# Link de CDN: entrega o PDF como application/pdf e abre no navegador do Instagram
+# (o raw.githubusercontent entrega como download e a tela fica branca).
+CDN = "https://cdn.jsdelivr.net/gh/amandageol/vertente-redes@main/"
 
 MATERIAIS = {
     "POCO": {
         "publica": "Agradecemos o comentário. Enviamos o checklist por mensagem direta.",
         "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Seu poço está regular?\": "
-                    + RAW + "materiais/checklist-poco.pdf\n\n"
+                    + CDN + "materiais/checklist-poco.pdf\n\n"
                     "Se alguma resposta for \"não\" ou \"não sei\", podemos orientar. Informe por aqui a cidade, "
                     "o estado e o uso da água, ou fale conosco pelo WhatsApp (73) 93618-0464. "
                     "Atendimento em todo o Brasil."),
