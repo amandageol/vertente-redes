@@ -40,6 +40,13 @@ MATERIAIS = {
                     "Se você marcou algum sinal, podemos orientar. Informe por aqui a cidade e o estado do talude, "
                     "ou fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
     },
+    "SONDAGEM": {
+        "publica": "Deixamos uma mensagem no seu direct.",
+        "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Antes de construir\": "
+                    + CDN + "materiais/checklist-sondagem.pdf\n\n"
+                    "Se alguma resposta for \"não\" ou \"não sei\", podemos orientar. Informe por aqui a cidade, o estado "
+                    "e o tipo de obra, ou fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
+    },
 }
 
 
