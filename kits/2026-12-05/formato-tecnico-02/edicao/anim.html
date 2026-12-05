@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;background:transparent}
+#st{position:absolute;inset:0;overflow:hidden}
+#st.main{background:#F3EFE6;background-image:linear-gradient(rgba(62,112,40,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(62,112,40,.07) 2px,transparent 2px);background-size:90px 90px}
+.a{position:absolute;will-change:transform,opacity}
+.h{font-family:'Space Grotesk';font-weight:700;color:#214215}
+.k{background:#9E703C;color:#F7F4ED;padding:0 16px;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kg{background:#3E7028;color:#F7F4ED;padding:0 16px;border-radius:12px}
+.card{background:#FBF8F1;border:3px solid #E0D6C2;border-radius:28px;box-shadow:0 18px 50px rgba(33,66,21,.16)}
+.cap{left:60px;right:60px;top:1500px;text-align:center}
+.capt{display:inline-block;background:#214215;color:#F3EFE6;font:700 56px/1.25 'Space Grotesk';padding:14px 30px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.chip{display:inline-block;background:#E9E0CF;color:#214215;font:600 34px Inter;padding:10px 22px;border-radius:40px;margin:8px}
+.bar{left:0;right:0;bottom:0;height:18px;display:flex}.bar i{flex:1}
+</style></head><body><div id="st"></div>
+<script>
+const LOGO = window.LOGO || '';
+const C={g:'#3E7028',b:'#9E703C',s:'#6EC4DB',d:'#214215',o:'#F3EFE6'};
+const st=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,t0,d=.35)=>cl((t-t0)/d);
+// janela: visível entre a e b com entrada/saída
+function win(t,a,b,fi=.3,fo=.25){if(t<a||t>b)return 0;return Math.min(eo((t-a)/fi),eo((b-t)/fo))}
+function el(html,css,styleExtra){return `<div class="a" style="${css};${styleExtra||''}">${html}</div>`}
+function T(x,y,s=1,r=0,o=1){return `transform:translate(${x}px,${y}px) scale(${s}) rotate(${r}deg);opacity:${o}`}
+
+
+const PH=window.PH||{};
+const CAPS=[[0,1.9,'Mito 1:'],[2.3,5.6,'“Se o talude está de pé há anos, é seguro.”'],[6.0,10.7,'Não. A estabilidade depende do solo, da inclinação e da água'],[10.9,17.0,'e das mudanças ao redor: chuvas, cortes, aterros e vazamentos.'],
+[17.2,18.9,'Mito 2:'],[18.9,22.4,'“Só há risco quando aparece uma trinca grande.”'],[22.5,25.0,'Não. Os sinais costumam ser discretos:'],[25.0,28.0,'trincas em diagonal em escadas, muros e pisos,'],[28.0,31.4,'pequenos degraus no terreno,'],[31.4,35.3,'muros inclinados e água saindo do pé da encosta.'],
+[35.8,39.2,'Mito 3: “Qualquer muro resolve.”'],[39.2,41.6,'Não. A contenção precisa de projeto,'],[41.6,45.0,'feito a partir de investigação geotécnica'],[45.0,48.7,'e análise de estabilidade, com drenagem adequada.'],
+[49.0,52.3,'Comente TALUDE e enviaremos por mensagem direta'],[52.3,54.5,'o checklist “Seu talude dá sinais?”'],[54.5,57.5,'Solicite uma avaliação técnica.']];
+function caption(n){for(const [a,b,s] of CAPS){if(n>=a&&n<b){const k=eb(p(n,a,.18));return el(`<span class="capt">${s}</span>`,'',`left:60px;right:60px;top:1530px;text-align:center;${T(0,(1-k)*30,.9+.1*k,0,cl(k*1.4))}`)}}return ''}
+function selo(o=1){return el(`<div style="display:flex;align-items:center;gap:18px"><div style="width:96px;height:96px;border-radius:50%;background:${C.b};color:#F7F4ED;font:700 46px 'Space Grotesk';display:flex;align-items:center;justify-content:center">02</div><div><div style="font:600 22px Inter;letter-spacing:.12em;color:${C.b};text-transform:uppercase">Formato técnico</div><div style="font:700 34px 'Space Grotesk';color:${C.d}">Mito x fato</div></div></div>`,'',`left:56px;top:70px;opacity:${o}`)}
+function seloHook(o=1){return el(`<div style="display:flex;align-items:center;gap:18px"><div style="width:104px;height:104px;border-radius:50%;background:${C.b};color:#F7F4ED;font:700 50px 'Space Grotesk';display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35)">02</div><div style="text-shadow:0 2px 12px rgba(0,0,0,.65)"><div style="font:600 24px Inter;letter-spacing:.12em;color:#F3EFE6;text-transform:uppercase">Formato técnico</div><div style="font:700 38px 'Space Grotesk';color:#F7F4ED">Mito x fato</div></div></div>`,'',`left:56px;top:70px;${T(0,0,1,0,o)}`)}
+function stamp(n,t0,txt,bg,rot=-4,y=250){const k=p(n,t0,.22);if(k<=0)return '';const s=2.2-1.2*eo(k);return el(`<div class="h" style="font-size:96px;color:#F7F4ED;background:${bg};padding:10px 40px;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.2)">${txt}</div>`,'',`left:0;right:0;top:${y}px;display:flex;justify-content:center;${T(0,0,s,rot,cl(k*2))}`)}
+function burst(n,t0,t1,txt){const k=p(n,t0,.18);if(n<t0||n>t1)return '';let rays='';for(let i=0;i<36;i++){const a=i*10+(n*20);rays+=`<div style="position:absolute;left:540px;top:900px;width:1400px;height:${14+(i%3)*10}px;background:${C.d};transform-origin:0 50%;transform:rotate(${a}deg) translateX(${260-80*eo(k)}px);opacity:${.9*k}"></div>`}
+ return `<div class="a" style="inset:0;background:#F3EFE6">${rays}</div>`+el(`<div class="h" style="font-size:140px;color:#F7F4ED;background:${C.b};padding:10px 44px;border-radius:24px;-webkit-text-stroke:3px ${C.d};box-shadow:0 18px 0 ${C.d}">${txt}</div>`,'',`left:0;right:0;top:820px;display:flex;justify-content:center;${T(0,0,2.6-1.6*eo(k),-5,cl(k*2))}`)}
+function quote(n,t0,txt){const k=eb(p(n,t0,.4));if(n<t0)return '';return el(`<div class="card" style="padding:40px 46px;width:900px;position:relative"><div class="h" style="position:absolute;left:30px;top:-40px;font-size:160px;color:${C.b};line-height:1">“</div><div class="h" style="font-size:62px;line-height:1.18">${txt}</div></div>`,'',`left:90px;top:560px;${T(0,(1-k)*120,.9+.1*k,-1.5,cl(k))}`)}
+function xmark(n,t0){const k=p(n,t0,.25);if(k<=0)return '';return el(`<svg width="560" height="560" viewBox="0 0 100 100"><path d="M18 18L82 82" stroke="#B3412E" stroke-width="10" stroke-linecap="round" stroke-dasharray="91" stroke-dashoffset="${91*(1-eo(k))}"/><path d="M82 18L18 82" stroke="#B3412E" stroke-width="10" stroke-linecap="round" stroke-dasharray="91" stroke-dashoffset="${91*(1-eo(p(n,t0+.12,.25)))}"/></svg>`,'',`left:260px;top:420px;opacity:.9`)}
+function photo(n,t0,src,y=440,h=760,zoom=true){const k=eb(p(n,t0,.45));if(n<t0)return '';const z=zoom?1+.08*cl((n-t0)/6):1;return el(`<div style="width:940px;height:${h}px;border-radius:30px;overflow:hidden;box-shadow:0 26px 60px rgba(33,66,21,.3);border:6px solid #FBF8F1"><img src="${src}" style="width:100%;height:100%;object-fit:cover;transform:scale(${z})"></div>`,'',`left:70px;top:${y}px;${T(0,(1-k)*200,.9+.1*k,0,cl(k))}`)}
+function chip(n,t0,txt,x,y,c=C.g){const k=eb(p(n,t0,.3));if(n<t0)return '';return el(`<div style="background:${c};color:#F7F4ED;font:700 44px 'Space Grotesk';padding:14px 30px;border-radius:40px;box-shadow:0 10px 26px rgba(0,0,0,.25)">${txt}</div>`,'',`left:${x}px;top:${y}px;${T(0,0,.4+.6*k,0,cl(k*1.5))}`)}
+function rain(n,t0,t1){if(n<t0||n>t1)return '';let s='';for(let i=0;i<40;i++){const x=(i*97)%1080,sp=900+((i*37)%400),y=((n-t0)*sp+i*131)%1300+300;s+=`<div style="position:absolute;left:${x}px;top:${y}px;width:5px;height:46px;border-radius:3px;background:${C.s};opacity:.75;transform:rotate(12deg)"></div>`}return `<div class="a" style="inset:0">${s}</div>`}
+
+function sceneA(n){let h='';
+ if(n<6.0){h+=stamp(n,0,'MITO 1',C.b,-4,280);h+=quote(n,2.3,'Está de pé há anos, então é seguro.')}
+ else{h+=stamp(n,6.0,'FATO',C.g,3,280);h+=photo(n,6.2,PH.corte,440,760);
+  h+=chip(n,7.0,'Tipo de solo',110,1010,C.d);h+=chip(n,8.4,'Inclinação',560,1010,C.d);h+=chip(n,9.6,'Água',380,1110,C.s);
+  h+=rain(n,11.0,17.1);
+  h+=chip(n,12.6,'Chuvas intensas',90,480,C.b);h+=chip(n,14.3,'Cortes',640,480,C.b);h+=chip(n,15.0,'Aterros',110,590,C.b);h+=chip(n,15.8,'Vazamentos',520,590,C.b)}
+ return h}
+function sceneB(n){let h='';
+ if(n<22.5){h+=stamp(n,17.2,'MITO 2',C.b,-4,280);h+=quote(n,18.9,'Só há risco quando aparece uma trinca grande.')}
+ else{h+=stamp(n,22.5,'FATO',C.g,3,280);
+  if(n<28){h+=photo(n,22.8,PH.escada,440,860,false);
+   const k=p(n,25.0,1.0);if(k>0)h+=el(`<svg width="940" height="860" viewBox="0 0 940 860"><path d="M250 120 L470 760" stroke="#E0452E" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="700" stroke-dashoffset="${700*(1-eo(k))}"/><path d="M560 140 L760 700" stroke="#E0452E" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="620" stroke-dashoffset="${620*(1-eo(p(n,25.5,1.0)))}"/></svg>`,'',`left:70px;top:440px`);
+   h+=chip(n,25.3,'Trincas em diagonal',230,1240,'#B3412E')}
+  else{const it=[['Pequenos degraus no terreno',28.2],['Muros e árvores inclinados',31.5],['Água saindo do pé da encosta',33.2]];
+   h+=el(`<div class="h" style="font-size:64px">Sinais discretos</div>`,'',`left:90px;top:440px`);
+   it.forEach(([t,t0],i)=>{const k=eb(p(n,t0,.35));if(n>=t0)h+=el(`<div class="card" style="width:900px;padding:28px 36px;display:flex;align-items:center;gap:28px"><div style="flex:0 0 74px;height:74px;border-radius:50%;background:${C.b};color:#F7F4ED;font:700 40px 'Space Grotesk';display:flex;align-items:center;justify-content:center">!</div><div class="h" style="font-size:50px">${t}</div></div>`,'',`left:90px;top:${580+i*200}px;${T((1-k)*400,0,1,0,cl(k))}`)})}
+ }
+ return h}
+function sceneC(n){let h='';
+ if(n<39.2){h+=stamp(n,35.8,'MITO 3',C.b,-4,280);h+=quote(n,36.4,'Qualquer muro resolve.');}
+ else if(n<41.6){h+=photo(n,39.2,PH.muro,440,760,false);h+=xmark(n,39.4);h+=stamp(n,39.3,'NÃO',  '#B3412E',-6,1240)}
+ else{h+=el(`<div class="h" style="font-size:66px">Contenção com projeto</div>`,'',`left:90px;top:430px;opacity:${eo(p(n,41.6,.4))}`);
+  [['Investigação geotécnica',41.7],['Análise de estabilidade',45.0],['Drenagem adequada',47.0]].forEach(([t,t0],i)=>{const k=eb(p(n,t0,.35));if(n>=t0)h+=el(`<div class="card" style="width:900px;padding:30px 36px;display:flex;align-items:center;gap:28px"><div style="flex:0 0 80px;height:80px;border-radius:50%;background:${C.g};color:#F7F4ED;font:700 42px 'Space Grotesk';display:flex;align-items:center;justify-content:center">${i+1}</div><div class="h" style="font-size:52px">${t}</div></div>`,'',`left:90px;top:${580+i*200}px;${T(0,(1-k)*120,.9+.1*k,0,cl(k))}`)});
+  h+=el(`<div style="font:600 32px Inter;color:#56604f">Fonte: ABNT NBR 11682 (Estabilidade de encostas)</div>`,'',`left:90px;top:1210px;opacity:${eo(p(n,42.5,.5))}`)}
+ return h}
+function sceneD(n){let h='';
+ const k=eb(p(n,49.0,.4)),word='TALUDE',nch=Math.floor(cl((n-49.4)/0.9)*word.length);
+ h+=el(`<div class="card" style="width:900px;padding:30px 34px;display:flex;align-items:center;gap:24px"><div style="flex:0 0 80px;height:80px;border-radius:50%;background:#E9E0CF"></div><div><div style="font:600 28px Inter;color:#56604f">Comentar…</div><div class="h" style="font-size:66px">${word.slice(0,nch)}<span style="color:${C.g}">${(Math.floor(n*3)%2)?'|':''}</span></div></div></div>`,'',`left:90px;top:440px;${T(0,(1-k)*100,1,0,cl(k))}`);
+ const k2=eb(p(n,51.0,.45));if(n>51.0)h+=el(`<div style="width:820px;background:${C.g};border-radius:34px 34px 8px 34px;padding:32px 36px;color:#F7F4ED;box-shadow:0 16px 40px rgba(33,66,21,.3)"><div style="font:600 30px Inter;opacity:.85">Mensagem direta</div><div class="h" style="font-size:52px;color:#F7F4ED;margin-top:8px">Checklist: Seu talude dá sinais?</div><div style="margin-top:18px;background:#F3EFE6;color:${C.d};border-radius:18px;padding:18px 24px;font:700 34px Inter">📄 checklist-talude.pdf</div></div>`,'',`left:170px;top:720px;${T((1-k2)*300,0,.8+.2*k2,0,cl(k2))}`);
+ const k3=eb(p(n,54.5,.45));if(n>54.5)h+=el(`<div style="width:920px;background:#FBF8F1;border:4px solid ${C.g};border-radius:30px;padding:40px;text-align:center"><div class="h" style="font-size:70px;line-height:1.1">Solicite uma<br><span class="k">avaliação técnica</span></div><div style="font:700 46px Inter;color:${C.g};margin-top:22px">WhatsApp (73) 93618-0464</div></div>`,'',`left:80px;top:1130px;${T(0,0,.6+.4*k3,0,cl(k3))}`);
+ return h}
+function outro(u){ // u = tempo desde o início do fechamento
+ let h=`<div class="a" style="inset:0;background:#F3EFE6"></div>`;
+ [C.b,C.g,C.s].forEach((c,i)=>{const k=eo(p(u,i*.12,.5));const k2=eo(p(u,.75+i*.08,.4));
+  h+=el('',`left:0;top:${0}px;width:1080px;height:1920px;background:${c}`,`transform:translateX(${(-1+k)*1080+k2*1500}px) skewX(-8deg)`)});
+ const k=eb(p(u,1.0,.6));const ky=eo(p(u,1.5,.5));
+ h+=el(`<img src="${LOGO}" style="width:760px">`,'',`left:160px;top:720px;${T(0,0,.5+.5*k,0,cl(k*1.3))};clip-path:inset(0 ${100-cl(p(u,1.0,.7))*100}% 0 0)`);
+ h+=el(`<div style="font:600 46px Inter;color:${C.d};text-align:center">Atendimento em todo o Brasil</div>`,'',`left:0;right:0;top:1040px;${T(0,(1-ky)*30,1,0,ky)}`);
+ h+=`<div class="a bar" style="transform:scaleX(${eo(p(u,1.6,.6))});transform-origin:left"><i style="background:${C.b}"></i><i style="background:${C.g}"></i><i style="background:${C.s}"></i></div>`;
+ return h}
+
+window.render=function(tg){
+ const HOOK=window.HOOK,NARR=window.NARR;let h='';
+ if(tg<HOOK){st.className='';const t=tg;
+  h+=seloHook(eo(p(t,0,.4)));
+  const fl=1-eo(p(t,0,.25)); if(fl>0) h+=`<div class="a" style="inset:0;background:#F3EFE6;opacity:${fl*.85}"></div>`;
+  const words=['Talude','em','pé','não','é','talude','estável.'];const tw=[1.0,2.3,2.55,2.9,3.3,4.0,4.6];
+  h+=el(`<div class="h" style="font-size:104px;line-height:1.16;color:#F7F4ED;text-shadow:0 4px 26px rgba(0,0,0,.6)">${words.map((w,i)=>{const k=eb(p(t,tw[i],.25));const inner=w==='estável.'?`<span class="k">estável</span>.`:w;return `<span style="display:inline-block;transform:translateY(${(1-k)*40}px) scale(${.6+.4*k});opacity:${cl(k*1.5)}">${inner}</span>`}).join(' ')}</div>`,'',`left:70px;right:60px;top:250px`);
+  const kf=eb(p(t,6.0,.35)); if(t>=6.0) h+=el(`<span class="capt">Fica que a gente te conta.</span>`,'',`left:60px;right:60px;top:880px;text-align:center;${T(0,(1-kf)*30,.9+.1*kf,0,cl(kf*1.4))}`);
+  h+=`<div class="a bar"><i style="background:${C.b}"></i><i style="background:${C.g}"></i><i style="background:${C.s}"></i></div>`;
+ } else if(tg<HOOK+NARR){st.className='main';const n=tg-HOOK;
+  let sc;if(n<17.2)sc=sceneA(n);else if(n<35.8)sc=sceneB(n);else if(n<49.0)sc=sceneC(n);else sc=sceneD(n);
+  h+=`<div class="a" style="inset:0;transform:translateY(${70}px)">${sc}</div>`;
+  h+=selo(1);
+  h+=`<div class="a" style="left:0;right:0;top:1470px;height:250px;background:linear-gradient(transparent,rgba(243,239,230,.9))"></div>`;
+  h+=caption(n);
+  h+=`<div class="a bar"><i style="background:${C.b}"></i><i style="background:${C.g}"></i><i style="background:${C.s}"></i></div>`;
+ } else {st.className='main';h+=outro(tg-HOOK-NARR)}
+ st.innerHTML=h;
+};
+</script></body></html>
