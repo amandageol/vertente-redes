@@ -18,7 +18,7 @@ aprovação explícita da Amanda para aquela peça.
 """
 import argparse, json, sys, time, urllib.parse, urllib.request, urllib.error
 
-GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH = "https://graph.facebook.com/v23.0"
 IG_ID = "17841426906147478"  # @vertentegeotecniameioambiente
 RAW = "https://raw.githubusercontent.com/amandageol/vertente-redes/main/"
 
@@ -74,6 +74,12 @@ def publicar(manifesto, confirmo):
     elif tipo == "story":
         campo = "video_url" if midias[0].lower().endswith((".mp4", ".mov")) else "image_url"
         pai = api("POST", f"{IG_ID}/media", media_type="STORIES", **{campo: midias[0]})["id"]
+    elif tipo == "reel" and m.get("teste"):
+        # Reel de teste: aparece só para quem não segue. Nunca cai para publicação normal:
+        # se a API recusar, o script para com erro.
+        pai = api("POST", f"{IG_ID}/media", media_type="REELS", video_url=midias[0],
+                  caption=legenda, thumb_offset=str(m.get("capa_ms", 0)),
+                  trial_params=json.dumps({"graduation_strategy": "MANUAL"}))["id"]
     elif tipo == "reel":
         pai = api("POST", f"{IG_ID}/media", media_type="REELS", video_url=midias[0],
                   caption=legenda, share_to_feed="true",
