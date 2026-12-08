@@ -37,7 +37,7 @@ def api(metodo, caminho, **params):
         sys.exit(f"Erro {e.code} em {metodo} {caminho}: {corpo}")
 
 
-def esperar(container_id, tentativas=40):
+def esperar(container_id, tentativas=120):
     for _ in range(tentativas):
         st = api("GET", container_id, fields="status_code,status")
         if st.get("status_code") == "FINISHED":
