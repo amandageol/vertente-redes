@@ -86,7 +86,8 @@ function slide(s, i) {
   if (s.chips) mid += `<div class="chips">${s.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('<span class="arw">→</span>')}</div>`;
   if (s.tipo === 'contato') mid += `<div class="p">WhatsApp<br><b style="font-size:56px">(73) 93618-0464</b></div>`;
   mid += fonte(s);
-  return `<div class="s ${theme}"><div class="in">${top(s, i)}<div class="mid">${mid}</div>${s.swipe ? `<div class="swipe">${esc(s.swipe)}</div>` : ''}</div>${foot}${bar}</div>`;
+  const bg = s.fundo ? `<img src="${b64(s.fundo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:rgba(62,112,40,${s.veu || 0.82})"></div>` : '';
+  return `<div class="s ${theme}">${bg}<div class="in" style="position:relative">${top(s, i)}<div class="mid">${mid}</div>${s.swipe ? `<div class="swipe">${esc(s.swipe)}</div>` : ''}</div><div style="position:relative">${foot}</div>${bar}</div>`;
 }
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
