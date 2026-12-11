@@ -23,7 +23,7 @@ Sábado 12/12/2026, 18h00 · Instagram + LinkedIn (vídeo) · Etapa: atrair · C
 - Pergunta: tela tripartida A | B | C com as três imagens; contador regressivo de 3 s; texto "Responda nos comentários: A, B ou C?"; som de relógio.
 - A: drone da cicatriz junto à rodovia (banco); seta animada desenhando a superfície de ruptura; carimbo "DESLIZAMENTO".
 - B: talude em rocha fraturada junto à via (banco); fraturas realçadas em linhas; bloco animado se soltando; carimbo "QUEDA DE BLOCOS".
-- C: ilustração animada (identificada como ilustração) de um canal com massa descendo; carimbo "FLUXO DE DETRITOS".
+- C: FOTO REAL da Amanda de fluxo de detritos (ela não tem vídeo, só fotos; 11/12), com zoom lento e setas desenhadas mostrando o caminho da massa pelo canal; carimbo "FLUXO DE DETRITOS". Se a foto não chegar até sábado 15h, usar ilustração animada identificada como ilustração.
 - Três ícones (drenagem, contenção, monitoramento) ligados por setas.
 - Fechamento: TALUDE, "Solicite uma avaliação técnica", logo animada.
 - Fonte na tela: Hungr, Leroueil e Picarelli (2014).
