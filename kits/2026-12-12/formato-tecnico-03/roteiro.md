@@ -21,7 +21,7 @@ Sábado 12/12/2026, 18h00 · Instagram + LinkedIn (vídeo) · Etapa: atrair · C
 ## Edição (eu faço)
 - 0 a 3 s: motions no gancho; a Amanda recortada sobre vídeo real de corte de talude; texto grande "Deslizamento é tudo igual?" com "tudo igual" em caixa marrom; selo "Formato técnico 03".
 - Pergunta: tela tripartida A | B | C com as três imagens; contador regressivo de 3 s; texto "Responda nos comentários: A, B ou C?"; som de relógio.
-- A: drone da cicatriz junto à rodovia (banco); seta animada desenhando a superfície de ruptura; carimbo "DESLIZAMENTO".
+- A: drone da cicatriz junto à rodovia (banco); seta animada desenhando a superfície de ruptura; carimbo "DESLIZAMENTO". Confirmado pela Amanda em 11/12: "pode chamar de cicatriz de deslizamento" (sem identificar o local).
 - B: talude em rocha fraturada junto à via (banco); fraturas realçadas em linhas; bloco animado se soltando; carimbo "QUEDA DE BLOCOS".
 - C: FOTO REAL da Amanda de fluxo de detritos (ela não tem vídeo, só fotos; 11/12), com zoom lento e setas desenhadas mostrando o caminho da massa pelo canal; carimbo "FLUXO DE DETRITOS". Se a foto não chegar até sábado 15h, usar ilustração animada identificada como ilustração.
 - Três ícones (drenagem, contenção, monitoramento) ligados por setas.
