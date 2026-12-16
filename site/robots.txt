@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vertentegeotecniaemeioambiente.netlify.app/sitemap.xml

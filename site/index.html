@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=dee4d4ba-ae50-4c07-9bd5-51260c0fe3da
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultoria em geologia, geotecnia e meio ambiente com sede em Porto Seguro (BA) e atendimento em todo o Brasil: estabilidade de taludes, outorga de água, licenciamento ambiental e mapeamento.">
+    <title>Vertente Geotecnia e Meio Ambiente | Geotecnia, outorga e licenciamento ambiental em Porto Seguro (BA)</title>
+<link rel="canonical" href="https://vertentegeotecniaemeioambiente.netlify.app/">
+<link rel="icon" href="favicon.ico">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vertente Geotecnia e Meio Ambiente">
+<meta property="og:title" content="Vertente Geotecnia e Meio Ambiente">
+<meta property="og:description" content="Consultoria em geologia, geotecnia e meio ambiente com sede em Porto Seguro (BA) e atendimento em todo o Brasil: estabilidade de taludes, outorga de água, licenciamento ambiental e mapeamento.">
+<meta property="og:url" content="https://vertentegeotecniaemeioambiente.netlify.app/">
+<meta property="og:image" content="https://vertentegeotecniaemeioambiente.netlify.app/projeto-geologia-1.jpeg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Vertente Geotecnia e Meio Ambiente", "url": "https://vertentegeotecniaemeioambiente.netlify.app/", "logo": "https://vertentegeotecniaemeioambiente.netlify.app/logo-vertente.png", "image": "https://vertentegeotecniaemeioambiente.netlify.app/projeto-geologia-1.jpeg", "description": "Consultoria em geologia, geotecnia e meio ambiente com sede em Porto Seguro (BA) e atendimento em todo o Brasil: estabilidade de taludes, outorga de água, licenciamento ambiental e mapeamento.", "telephone": "+55 73 93618-0464", "address": {"@type": "PostalAddress", "addressLocality": "Porto Seguro", "addressRegion": "BA", "addressCountry": "BR"}, "areaServed": {"@type": "Country", "name": "Brasil"}, "knowsAbout": ["Geotecnia", "Estabilidade de taludes", "Contenção de solo", "Mapeamento geológico", "Outorga de recursos hídricos", "Licenciamento ambiental", "EIA/RIMA", "Geoprocessamento", "Prospecção mineral", "Monitoramento ambiental"], "sameAs": ["https://www.instagram.com/vertentegeotecniameioambiente/"]}</script>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIÁVEIS - PALETA ORIGINAL (3 CORES + AREIA)
+        ========================================= */
+        :root {
+            --primary-brown: #4B3621;   /* marrom principal */
+            --secondary-green: #466A3A; /* verde secundário */
+            --accent-blue: #70C9F0;     /* azul destaque */
+            
+            --sand: #C9A86C;            /* areia para strip e números */
+            --bg-light: #F9FAFB;
+            --white: #FFFFFF;
+            --text-dark: #2D2D2D;
+            --text-light: #666666;
+            --dark: #1A1208;
+            
+            --transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* =========================================
+           BASE
+        ========================================= */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; font-weight: 700; color: var(--primary-brown); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 30px; }
+
+        /* =========================================
+           WHATSAPP FLOAT
+        ========================================= */
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 58px; height: 58px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+            z-index: 999;
+            box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+            transition: var(--transition);
+        }
+        .btn-whatsapp:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+        header {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 28px 0;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(16px);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(75,54,33,0.1);
+            box-shadow: 0 2px 40px rgba(0,0,0,0.05);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; }
+        .logo-img { height: 46px; width: auto; }
+
+        nav { display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; align-items: center; gap: 36px; }
+        .nav-link {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: var(--primary-brown);
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: var(--accent-blue);
+            transition: width 0.35s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--secondary-green); }
+        .btn-nav {
+            background: var(--primary-brown);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-nav:hover { background: var(--secondary-green); }
+        .btn-nav::after { display: none !important; }
+
+        .menu-toggle {
+            display: none;
+            background: none; border: none;
+            font-size: 1.4rem;
+            color: var(--primary-brown);
+            cursor: pointer;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+        .hero {
+            height: 100vh; min-height: 700px;
+            position: relative;
+            display: flex; align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('fundo-hero-principal.jpg') center/cover no-repeat;
+            transform: scale(1.07);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom {
+            from { transform: scale(1.07); }
+            to   { transform: scale(1.0); }
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(75,54,33,0.75) 0%,
+                rgba(70,106,58,0.45) 60%,
+                rgba(75,54,33,0.6) 100%
+            );
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 780px;
+        }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 12px;
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--white);           /* BRANCO para garantir legibilidade */
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp 0.9s 0.3s forwards;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 32px; height: 1px;
+            background: var(--white);      /* LINHA BRANCA */
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            color: var(--white);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp 0.9s 0.55s forwards;
+        }
+        .hero h1 em { 
+            font-style: italic; 
+            color: var(--secondary-green); /* "Solidez" em VERDE (conforme solicitado) */
+        }
+        .hero p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 44px;
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 520px;
+            opacity: 0;
+            animation: fadeUp 0.9s 0.8s forwards;
+        }
+        .hero-actions {
+            display: flex; gap: 18px; flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.9s 1.05s forwards;
+        }
+        .btn-primary {
+            background: var(--accent-blue);
+            color: var(--dark);
+            padding: 16px 38px;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: none; border-radius: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .btn-primary:hover { background: var(--secondary-green); transform: translateY(-3px); box-shadow: 0 12px 20px rgba(0,0,0,0.2); color: var(--white); }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            padding: 15px 38px;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+        .hero-scroll {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            z-index: 2;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            opacity: 0;
+            animation: fadeIn 1s 1.5s forwards;
+        }
+        .hero-scroll span {
+            font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+        }
+        .scroll-line {
+            width: 1px; height: 60px;
+            background: linear-gradient(to bottom, var(--accent-blue), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%,100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.4; transform: scaleY(0.6); }
+        }
+
+        /* ESTATÍSTICAS NO HERO */
+        .hero-stats {
+            position: absolute; bottom: 0; right: 0;
+            z-index: 2;
+            display: flex;
+        }
+        .stat-item {
+            padding: 32px 40px;
+            background: rgba(75,54,33,0.7);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(112,201,240,0.2);
+            text-align: center;
+        }
+        .stat-item:first-child { border-left: none; }
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            line-height: 1;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.65rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* =========================================
+           ANIMAÇÕES
+        ========================================= */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* =========================================
+           SEÇÃO INTRO (STRIP) - COR AREIA
+        ========================================= */
+        .strip {
+            background: var(--primary-brown);
+            padding: 22px 0;
+            overflow: hidden;
+        }
+        .strip-inner {
+            display: flex;
+            gap: 60px;
+            animation: stripScroll 30s linear infinite;
+            white-space: nowrap;
+        }
+        @keyframes stripScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .strip-item {
+            display: flex; align-items: center; gap: 18px;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--sand);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        .strip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sand); }
+
+        /* =========================================
+           SEÇÕES GERAIS
+        ========================================= */
+        section { padding: 110px 0; }
+        .section-label {
+            font-size: 0.68rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--secondary-green);
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-label::before { content: ''; width: 28px; height: 1.5px; background: var(--secondary-green); }
+        .section-header { margin-bottom: 70px; }
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 300;
+            color: var(--primary-brown);
+            line-height: 1.15;
+        }
+        .section-header h2 em { font-style: italic; color: var(--secondary-green); }
+        .section-header p {
+            margin-top: 18px;
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 520px;
+            line-height: 1.7;
+        }
+        .section-header.centered { text-align: center; }
+        .section-header.centered .section-label { justify-content: center; }
+        .section-header.centered .section-label::before { display: none; }
+        .section-header.centered p { margin: 18px auto 0; }
+
+        /* =========================================
+           SERVIÇOS - NÚMEROS EM AREIA
+        ========================================= */
+        #servicos { background: var(--bg-light); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 52px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-green), var(--accent-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(75,54,33,0.12); z-index: 2; }
+        .service-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--sand);
+            line-height: 1;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .service-icon-wrap {
+            width: 54px; height: 54px;
+            background: rgba(70,106,58,0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 22px;
+            transition: var(--transition);
+        }
+        .service-card:hover .service-icon-wrap { background: var(--secondary-green); }
+        .service-icon { font-size: 1.3rem; color: var(--secondary-green); transition: var(--transition); }
+        .service-card:hover .service-icon { color: var(--white); }
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            margin-bottom: 14px;
+        }
+        .service-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+        .service-card .service-arrow {
+            position: absolute; bottom: 28px; right: 28px;
+            width: 36px; height: 36px;
+            border: 1px solid rgba(112,201,240,0.5);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            transition: var(--transition);
+        }
+        .service-card:hover .service-arrow { background: var(--accent-blue); color: var(--dark); border-color: var(--accent-blue); }
+
+        /* =========================================
+           SOBRE
+        ========================================= */
+        #sobre { background: var(--white); overflow: hidden; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+        .about-image-side {
+            position: relative;
+            min-height: 600px;
+            overflow: hidden;
+        }
+        .about-image-side img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.8s ease;
+        }
+        .about-image-side:hover img { transform: scale(1.04); }
+        .about-image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 32px;
+            background: linear-gradient(to top, rgba(75,54,33,0.85), transparent);
+        }
+        .about-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--accent-blue);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 2px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .about-content-side {
+            background: var(--bg-light);
+            padding: 80px 70px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .about-content-side p {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.85;
+            margin-bottom: 22px;
+        }
+        .about-content-side p:last-of-type { margin-bottom: 40px; }
+        .about-stats {
+            display: flex; gap: 40px;
+            padding-top: 36px;
+            border-top: 1px solid rgba(75,54,33,0.15);
+        }
+        .about-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            line-height: 1;
+            display: block;
+        }
+        .about-stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 6px;
+            display: block;
+        }
+        .cta-link {
+            display: inline-flex; align-items: center; gap: 12px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--secondary-green);
+            margin-top: 36px;
+            transition: var(--transition);
+        }
+        .cta-link:hover { gap: 20px; color: var(--primary-brown); }
+        .cta-link i { font-size: 0.9rem; }
+
+        /* =========================================
+           PROJETOS
+        ========================================= */
+        #projetos { background: var(--primary-brown); }
+        #projetos .section-label { color: var(--accent-blue); }
+        #projetos .section-label::before { background: var(--accent-blue); }
+        #projetos .section-header h2 { color: var(--white); }
+        #projetos .section-header p { color: rgba(255,255,255,0.65); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 280px 280px;
+            gap: 3px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item:first-child { grid-row: 1 / 3; }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.7s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(75,54,33,0.85) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex; align-items: flex-end;
+            padding: 24px;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-label {
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        /* =========================================
+           PROCESSO / DIFERENCIAIS
+        ========================================= */
+        #processo { background: var(--bg-light); }
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            margin-top: 60px;
+        }
+        .process-item {
+            padding: 50px 44px;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .process-item:hover { background: var(--primary-brown); }
+        .process-item:hover .process-title { color: var(--white); }
+        .process-item:hover .process-text { color: rgba(255,255,255,0.7); }
+        .process-item:hover .process-num { color: rgba(201,168,108,0.25); }
+        .process-item:hover .process-icon { color: var(--sand); }
+        .process-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: rgba(75,54,33,0.05);
+            line-height: 1;
+            position: absolute;
+            top: 20px; right: 30px;
+            transition: var(--transition);
+        }
+        .process-icon { font-size: 1.6rem; color: var(--secondary-green); margin-bottom: 20px; transition: var(--transition); }
+        .process-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            margin-bottom: 14px;
+            position: relative; z-index: 1;
+            transition: var(--transition);
+        }
+        .process-text {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.75;
+            position: relative; z-index: 1;
+            transition: var(--transition);
+        }
+
+        /* =========================================
+           CONTATO
+        ========================================= */
+        #contato { background: var(--white); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 2.6rem;
+            font-weight: 300;
+            color: var(--primary-brown);
+            margin-bottom: 24px;
+            line-height: 1.15;
+        }
+        .contact-info h3 em { font-style: italic; color: var(--secondary-green); }
+        .contact-info p { font-size: 0.95rem; color: var(--text-light); line-height: 1.75; margin-bottom: 40px; }
+        .contact-details { display: flex; flex-direction: column; gap: 22px; }
+        .contact-row {
+            display: flex; align-items: flex-start; gap: 18px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(75,54,33,0.08);
+        }
+        .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .contact-icon-wrap {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--bg-light);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            color: var(--secondary-green); font-size: 1rem;
+        }
+        .contact-row-text span {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .contact-row-text strong { font-size: 0.95rem; color: var(--text-dark); font-weight: 500; }
+
+        /* FORMULÁRIO */
+        .contact-form-wrap {
+            background: var(--bg-light);
+            padding: 54px 50px;
+            border-radius: 4px;
+        }
+        .contact-form-wrap h4 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            margin-bottom: 32px;
+        }
+        .form-group { margin-bottom: 22px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .form-group label {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--white);
+            border: 1px solid rgba(75,54,33,0.2);
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-green);
+            box-shadow: 0 0 0 3px rgba(70,106,58,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 130px; }
+        .btn-form {
+            width: 100%;
+            background: var(--primary-brown);
+            color: var(--white);
+            border: none;
+            padding: 17px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+        .btn-form:hover { background: var(--secondary-green); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(70,106,58,0.3); }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+        footer { background: #1a1a1a; padding: 80px 0 0; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-brand p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.8;
+            margin-top: 18px;
+            max-width: 280px;
+        }
+        .footer-logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+        .footer-col h5 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+        .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+        .footer-col a {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.5);
+            transition: var(--transition);
+        }
+        .footer-col a:hover { color: var(--accent-blue); }
+        .footer-social {
+            display: flex; gap: 14px; margin-top: 20px;
+        }
+        .social-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .social-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .copyright {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+        }
+
+        /* =========================================
+           MOBILE NAV
+        ========================================= */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            z-index: 900;
+            padding: 120px 40px 60px;
+            gap: 28px;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .mobile-nav.open { transform: translateX(0); display: flex; }
+        .mobile-nav .nav-link { font-size: 2.2rem; font-family: 'Cormorant Garamond', serif; font-weight: 300; color: var(--primary-brown); }
+        .mobile-close {
+            position: absolute; top: 28px; right: 28px;
+            background: none; border: none;
+            font-size: 1.4rem;
+            color: var(--primary-brown); cursor: pointer;
+        }
+
+        /* =========================================
+           RESPONSIVO
+        ========================================= */
+        @media (max-width: 1100px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image-side { min-height: 400px; }
+            .about-content-side { padding: 60px 40px; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .gallery-item:first-child { grid-row: auto; }
+            .gallery-item { height: 220px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-stats { display: none; }
+            .process-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: flex; align-items: center; }
+            .mobile-nav { display: flex; }
+            .hero h1 { font-size: 2.4rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            section { padding: 80px 0; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item { height: 240px; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-form-wrap { padding: 36px 28px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5573936180464" class="btn-whatsapp" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER -->
+    <header id="main-header">
+        <div class="container nav-content">
+            <a href="#home" class="logo">
+                <img src="logo-vertente.png" alt="Logo da Vertente Geotecnia e Meio Ambiente" class="logo-img">
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                    <li><a href="https://wa.me/5573936180464" class="nav-link btn-nav" target="_blank">Orçamento</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="mobile-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <button class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></button>
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#projetos" class="nav-link">Projetos</a>
+        <a href="#contato" class="nav-link">Contato</a>
+        <a href="https://wa.me/5573936180464" class="btn-primary" style="text-align:center; margin-top:10px;" target="_blank">Orçamento</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content container">
+            <div class="hero-eyebrow">Sede em Porto Seguro - Bahia. Atendemos todo o Brasil</div>
+            <h1>Construindo o Futuro<br>com Base em <em>Solidez</em></h1>
+            <p>Especialistas em geotecnia, outorgas e licenciamento ambiental. Suporte técnico completo com rigor científico e compromisso ambiental.</p>
+            <div class="hero-actions">
+                <a href="#servicos" class="btn-primary">Nossos Serviços</a>
+                <a href="#contato" class="btn-outline">Solicitar Orçamento</a>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">100+</span>
+                <span class="stat-label">Projetos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5+</span>
+                <span class="stat-label">Anos de Exp.</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Conformidade</span>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- STRIP -->
+    <div class="strip">
+        <div class="strip-inner" id="strip-inner">
+            <span class="strip-item"><span class="strip-dot"></span>Geologia</span>
+            <span class="strip-item"><span class="strip-dot"></span>Geotecnia</span>
+            <span class="strip-item"><span class="strip-dot"></span>Licenciamento Ambiental</span>
+            <span class="strip-item"><span class="strip-dot"></span>Outorga de Recursos Hídricos</span>
+            <span class="strip-item"><span class="strip-dot"></span>EIA / RIMA</span>
+            <span class="strip-item"><span class="strip-dot"></span>Geoprocessamento</span>
+            <span class="strip-item"><span class="strip-dot"></span>Estabilidade de Taludes</span>
+            <span class="strip-item"><span class="strip-dot"></span>Prospecção Mineral</span>
+            <!-- duplicado -->
+            <span class="strip-item"><span class="strip-dot"></span>Geologia</span>
+            <span class="strip-item"><span class="strip-dot"></span>Geotecnia</span>
+            <span class="strip-item"><span class="strip-dot"></span>Licenciamento Ambiental</span>
+            <span class="strip-item"><span class="strip-dot"></span>Outorga de Recursos Hídricos</span>
+            <span class="strip-item"><span class="strip-dot"></span>EIA / RIMA</span>
+            <span class="strip-item"><span class="strip-dot"></span>Geoprocessamento</span>
+            <span class="strip-item"><span class="strip-dot"></span>Estabilidade de Taludes</span>
+            <span class="strip-item"><span class="strip-dot"></span>Prospecção Mineral</span>
+        </div>
+    </div>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Especialidades</div>
+                <h2>O que a <em>Vertente</em><br>oferece para você</h2>
+                <p>Suporte técnico completo em geologia, engenharia e consultoria ambiental para empreendimentos que buscam excelência e conformidade.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1">
+                    <span class="service-number">01</span>
+                    <div class="service-icon-wrap">
+                        <i class="fas fa-mountain service-icon"></i>
+                    </div>
+                    <h3>Geologia</h3>
+                    <p>Mapeamento Geológico, Prospecção Mineral, RAL, RAPP e DIPEM. Análise completa do subsolo para tomada de decisão segura.</p>
+                    <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-2">
+                    <span class="service-number">02</span>
+                    <div class="service-icon-wrap">
+                        <i class="fas fa-hard-hat service-icon"></i>
+                    </div>
+                    <h3>Geotecnia</h3>
+                    <p>Estabilidade de Taludes e Projetos de Contenção de Solo. Segurança estrutural com embasamento técnico rigoroso.</p>
+                    <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-3">
+                    <span class="service-number">03</span>
+                    <div class="service-icon-wrap">
+                        <i class="fas fa-leaf service-icon"></i>
+                    </div>
+                    <h3>Meio Ambiente</h3>
+                    <p>Licenciamento Ambiental, Outorgas, Ensaios em Poços Artesianos, EIA/RIMA e Monitoramento Ambiental completo.</p>
+                    <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-4">
+                    <span class="service-number">04</span>
+                    <div class="service-icon-wrap">
+                        <i class="fas fa-map-marked-alt service-icon"></i>
+                    </div>
+                    <h3>Mapeamento</h3>
+                    <p>Geoprocessamento avançado e projetos executivos detalhados com tecnologia de ponta para precisão máxima.</p>
+                    <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <div class="about-grid">
+            <div class="about-image-side reveal">
+                <img src="foto-quem-somos.jpeg" alt="Equipe da Vertente Geotecnia e Meio Ambiente em campo">
+                <div class="about-image-overlay">
+                    <div class="about-badge">       
+                    </div>
+                </div>
+            </div>
+            <div class="about-content-side reveal reveal-delay-1">
+                <div class="section-label" style="margin-bottom: 12px;">Quem somos</div>
+                <h2 style="font-size:2.6rem; font-weight:300; color:var(--primary-brown); margin-bottom:28px; line-height:1.15;">
+                    Compromisso com a <em style="font-style:italic; color:var(--secondary-green);">Precisão</em>
+                </h2>
+                <p>Sob o comando da <strong>Eng. Geóloga Amanda Alves</strong>, a Vertente Geotecnia e Meio Ambiente é uma consultoria técnica especializada que oferece serviços abrangentes em geologia, licenciamento ambiental e engenharia geotécnica.</p>
+                <p>Fornecemos suporte essencial para mineração, exploração de água mineral e geoprocessamento, garantindo que nossos clientes atendam aos mais rigorosos padrões regulatórios e à conformidade legal.</p>
+                <div class="about-stats">
+                    <div>
+                        <span class="about-stat-num">100+</span>
+                        <span class="about-stat-label">Projetos Concluídos</span>
+                    </div>
+                    <div>
+                        <span class="about-stat-num">5+</span>
+                        <span class="about-stat-label">Anos de Experiência</span>
+                    </div>
+                    <div>
+                        <span class="about-stat-num">BA</span>
+                        <span class="about-stat-label">Porto Seguro</span>
+                    </div>
+                </div>
+                <a href="#contato" class="cta-link">
+                    Fale com nossa equipe <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+        <div class="container">
+            <div class="section-header centered reveal">
+                <div class="section-label">Portfólio</div>
+                <h2 style="color:var(--white);">Nossos <em style="color:var(--accent-blue);">Projetos</em></h2>
+                <p>Confira alguns de nossos trabalhos recentes no campo — da geologia ao licenciamento ambiental.</p>
+            </div>
+
+            <div class="gallery-grid reveal">
+                <div class="gallery-item">
+                    <img src="projeto-geologia-1.jpeg" alt="Mapeamento geológico em campo">
+                    <div class="gallery-overlay"><span class="gallery-label">Mapeamento Geológico</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="projeto-obra-2.jpeg" alt="Obra com acompanhamento geotécnico" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label">Estabilidade de Taludes</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="projeto-ambiental-3.jpeg" alt="Trabalho de licenciamento ambiental em campo">
+                    <div class="gallery-overlay"><span class="gallery-label">Licenciamento Ambiental</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="projeto-obra-3.jpeg" alt="Contenção de solo em obra" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label">Contenção de Solo</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="projeto-obra-4.jpeg" alt="Estabilidade de taludes em obra" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label">Geoprocessamento</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="processo">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Por que a Vertente</div>
+                <h2>Nossos <em>Diferenciais</em></h2>
+                <p>O que nos torna a escolha certa para o seu empreendimento.</p>
+            </div>
+        </div>
+        <div class="process-grid">
+            <div class="process-item reveal reveal-delay-1">
+                <span class="process-num">01</span>
+                <div class="process-icon"><i class="fas fa-certificate"></i></div>
+                <div class="process-title">Excelência Técnica</div>
+                <p class="process-text">Profissionais altamente qualificados com formação acadêmica sólida e vasta experiência prática em projetos de grande porte na região.</p>
+            </div>
+            <div class="process-item reveal reveal-delay-2">
+                <span class="process-num">02</span>
+                <div class="process-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="process-title">Conformidade Legal</div>
+                <p class="process-text">Garantimos que cada projeto atenda plenamente às exigências dos órgãos reguladores, evitando riscos legais e licenças cassadas.</p>
+            </div>
+            <div class="process-item reveal reveal-delay-3">
+                <span class="process-num">03</span>
+                <div class="process-icon"><i class="fas fa-leaf"></i></div>
+                <div class="process-title">Responsabilidade Ambiental</div>
+                <p class="process-text">Cada projeto é desenvolvido com consciência ambiental, preservando os recursos naturais e garantindo sustentabilidade a longo prazo.</p>
+            </div>
+            <div class="process-item reveal reveal-delay-4">
+                <span class="process-num">04</span>
+                <div class="process-icon"><i class="fas fa-handshake"></i></div>
+                <div class="process-title">Atendimento Personalizado</div>
+                <p class="process-text">Cada cliente recebe atenção dedicada. Entendemos suas necessidades específicas e desenvolvemos soluções sob medida para seu projeto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="section-label">Contato</div>
+                    <h3>Vamos <em>conversar?</em></h3>
+                    <p>Entre em contato e descubra como a Vertente pode apoiar o seu empreendimento com rigor técnico e compromisso ambiental.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-row">
+                            <div class="contact-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-row-text">
+                                <span>Endereço</span>
+                                <strong>Rua Oswaldo Cruz, nº 107, Lagoa Grande<br>Porto Seguro — BA</strong>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="contact-icon-wrap"><i class="fas fa-phone-alt"></i></div>
+                            <div class="contact-row-text">
+                                <span>Telefone / WhatsApp</span>
+                                <strong>(73) 93618-0464</strong>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-row-text">
+                                <span>E-mail</span>
+                                <strong>vertentegeotecniaemeioambiente@gmail.com</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap reveal reveal-delay-2">
+                    <h4>Fale Conosco</h4>
+                    <form id="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nome</label>
+                                <input type="text" placeholder="Seu nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefone</label>
+                                <input type="tel" placeholder="(00) 00000-0000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Serviço de Interesse</label>
+                            <select>
+                                <option value="">Selecione um serviço</option>
+                                <option>Geologia</option>
+                                <option>Geotecnia</option>
+                                <option>Licenciamento Ambiental</option>
+                                <option>Outorga de Recursos Hídricos</option>
+                                <option>EIA / RIMA</option>
+                                <option>Geoprocessamento</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensagem</label>
+                            <textarea placeholder="Descreva brevemente seu projeto ou necessidade..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-form">Enviar Mensagem <i class="fas fa-paper-plane" style="margin-left:10px;"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo-text">Vertente</div>
+                    <p>Consultoria técnica especializada em geologia, licenciamento ambiental e engenharia geotécnica. Excelência técnica a serviço do seu empreendimento.</p>
+                    <div class="footer-social" style="margin-top:28px;">
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/5573936180464" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Navegação</h5>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#projetos">Projetos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Serviços</h5>
+                    <ul>
+                        <li><a href="#servicos">Geologia</a></li>
+                        <li><a href="#servicos">Geotecnia</a></li>
+                        <li><a href="#servicos">Meio Ambiente</a></li>
+                        <li><a href="#servicos">Geoprocessamento</a></li>
+                        <li><a href="#servicos">EIA / RIMA</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contato</h5>
+                    <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.7;">
+                        Rua Oswaldo Cruz, nº 107<br>
+                        Lagoa Grande, Porto Seguro — BA<br><br>
+                        <a href="tel:+5573936180464" style="color:var(--accent-blue);">(73) 93618-0464</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Vertente Geotecnia e Meio Ambiente. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================
+           HEADER SCROLL
+        ========================================= */
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        /* =========================================
+           MOBILE NAV
+        ========================================= */
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileClose = document.getElementById('mobile-close');
+
+        mobileToggle.addEventListener('click', () => { mobileNav.classList.add('open'); });
+        mobileClose.addEventListener('click', () => { mobileNav.classList.remove('open'); });
+
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { mobileNav.classList.remove('open'); });
+        });
+
+        /* =========================================
+           SCROLL REVEAL
+        ========================================= */
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        /* =========================================
+           CONTADOR ANIMADO
+        ========================================= */
+        function animateCount(el, target, suffix = '') {
+            let count = 0;
+            const step = target / 60;
+            const timer = setInterval(() => {
+                count += step;
+                if (count >= target) { count = target; clearInterval(timer); }
+                el.textContent = Math.floor(count) + suffix;
+            }, 24);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.stat-number').forEach(el => {
+                        const text = el.textContent.trim();
+                        if (text.includes('+')) animateCount(el, parseInt(text), '+');
+                        else if (text.includes('%')) animateCount(el, parseInt(text), '%');
+                    });
+                    statsObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) statsObserver.observe(heroStats);
+
+        /* =========================================
+           FORMULÁRIO
+        ========================================= */
+        document.getElementById('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-form');
+            btn.innerHTML = '<i class="fas fa-check" style="margin-right:10px;"></i> Mensagem Enviada!';
+            btn.style.background = 'var(--secondary-green)';
+            setTimeout(() => {
+                btn.innerHTML = 'Enviar Mensagem <i class="fas fa-paper-plane" style="margin-left:10px;"></i>';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3500);
+        });
+
+        /* =========================================
+           ACTIVE NAV ON SCROLL
+        ========================================= */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link:not(.btn-nav)');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 200) current = s.id;
+            });
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--secondary-green)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>H
