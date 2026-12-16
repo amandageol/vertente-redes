@@ -58,6 +58,7 @@ def deslizado(x,y):
     for cx in (70,105):
         o+=f'<path d="M{x+cx},{y+190} l6,14 l6,-14" stroke-width="2.4"/>'
     o+=house(x+60,y+98,9,True)
+    o+=f'<text x="{x+30}" y="{y+462}" class="fs">FS = 1,1</text>'
     # arvore tombada
     o+=f'<path d="M{x+300},{y+312} L{x+352},{y+282}" stroke-width="4"/>'
     o+=f'<path d="M{x+350},{y+282} c10,-22 40,-20 42,0 c18,4 14,30 -6,30 c-6,14 -34,10 -36,-6 c-16,-2 -14,-20 0,-24" stroke-width="2.6"/>'
@@ -80,6 +81,14 @@ def seguro(x,y):
             o+=f'<path d="M{gx:.0f},{gy:.0f} l-4,-12 M{gx:.0f},{gy:.0f} l2,-14 M{gx:.0f},{gy:.0f} l8,-10" stroke-width="2.2"/>'
     # drenagem de topo e casa recuada da crista
     o+=f'<path d="M{x+118},{y+190} q8,12 16,0" stroke-width="2.4"/>'
+    # solo grampeado: grampos inclinados com placa na face e revestimento
+    for (a,b),(c,d) in [((140,190),(195,262)),((250,262),(305,334)),((360,334),(415,406))]:
+        o+=f'<path d="M{x+a-5},{y+b+4} L{x+c-5},{y+d+4}" stroke-width="2.2"/>'
+        for t in (0.3,0.72):
+            gx=x+a+(c-a)*t; gy=y+b+(d-b)*t
+            o+=f'<path d="M{gx:.0f},{gy:.0f} l-78,22" stroke-width="2.6"/>'
+            o+=f'<rect x="{gx-6:.0f}" y="{gy-6:.0f}" width="12" height="12" fill="#ECE7DE" stroke-width="2.4"/>'
+    o+=f'<text x="{x+30}" y="{y+462}" class="fs">FS = 1,5</text>'
     o+=house(x+25,y+100,0,False)
     # sol
     o+=f'<circle cx="{x+360}" cy="{y+150}" r="26"/>'
@@ -104,6 +113,6 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox
 {L}{R}
 </g>
 <text x="{W-80}" y="{H-58}" class="sig">@vertentegeotecniameioambiente</text>
-<style>text{{font-family:'Patrick Hand',cursive;fill:#1f1f1f;stroke:none}}.big{{font-size:112px;letter-spacing:3px}}.lab{{font-size:62px;text-anchor:middle}}.tag{{font-size:40px;text-anchor:middle}}.sig{{font-size:26px;text-anchor:end;fill:#6a6a6a}}</style>
+<style>text{{font-family:'Patrick Hand',cursive;fill:#1f1f1f;stroke:none}}.big{{font-size:112px;letter-spacing:3px}}.lab{{font-size:62px;text-anchor:middle}}.tag{{font-size:40px;text-anchor:middle}}.fs{{font-size:46px}}.sig{{font-size:26px;text-anchor:end;fill:#6a6a6a}}</style>
 </svg>'''
 open('/tmp/claude-0/-home-user/248d058b-69c1-5b48-b7d9-e9de249e01c8/scratchpad/trend/t.html','w').write(f'''<html><head><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet"><style>body{{margin:0}}</style></head><body>{svg}</body></html>''')
