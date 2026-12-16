@@ -47,6 +47,13 @@ MATERIAIS = {
                     "Se alguma resposta for \"não\" ou \"não sei\", podemos orientar. Informe por aqui a cidade, o estado "
                     "e o tipo de obra, ou fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
     },
+    "TERRENO": {
+        "publica": "Deixamos uma mensagem no seu direct.",
+        "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Os mapas de que todo projeto precisa\": "
+                    + CDN + "materiais/checklist-terreno.pdf\n\n"
+                    "Se faltou algum mapa no seu projeto, podemos orientar. Informe por aqui a cidade, o estado e o tipo "
+                    "de empreendimento, ou fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
+    },
 }
 
 
