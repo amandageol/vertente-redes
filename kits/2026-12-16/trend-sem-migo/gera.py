@@ -38,11 +38,56 @@ def strata(cx,cy,rx,ry):
     out+='</g>'+f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" stroke-width="3.5"/>'
     return out
 pw,ph=440,500; y0=640; x1,x2=75,565
-L=f'<rect x="{x1}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x1+pw/2}" y="{y0+70}" class="lab">SEM MIGO</text>'+head(x1+20,y0+20,True)+scribble(x1+262,y0+212,118,92)
-R=f'<rect x="{x2}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x2+pw/2}" y="{y0+70}" class="lab">COM MIGO</text>'+head(x2+20,y0+20,False)+strata(x2+268,y0+215,100,82)
-tx,ty=x2+250,y0+372
-R+=f'<path d="M{x2+290},{y0+295} C{x2+300},{y0+330} {x2+300},{y0+350} {tx+10},{ty}" stroke-width="3"/>'
-R+=f'<g transform="rotate(-14 {tx+60} {ty+50})"><rect x="{tx-20}" y="{ty}" width="200" height="110" rx="4" fill="#ECE7DE"/><circle cx="{tx+10}" cy="{ty+14}" r="8"/><text x="{tx+82}" y="{ty+48}" class="tag">ERA O</text><text x="{tx+82}" y="{ty+92}" class="tag">SOLO</text></g>'
+def house(x,y,ang=0,cracks=False):
+    g=f'<g transform="rotate({ang} {x+40} {y+60})"><rect x="{x}" y="{y+30}" width="80" height="60"/><path d="M{x-8},{y+32} L{x+40},{y} L{x+88},{y+32}"/><rect x="{x+30}" y="{y+58}" width="20" height="32"/><rect x="{x+10}" y="{y+42}" width="14" height="12"/>'
+    if cracks: g+=f'<path d="M{x+62},{y+34} l-6,12 l8,8 l-7,12 l6,10" stroke-width="2.5"/>'
+    return g+'</g>'
+def deslizado(x,y):
+    o=''
+    o+=f'<path d="M{x+10},{y+190} L{x+150},{y+190}"/>'
+    # cicatriz (escarpa)
+    o+=f'<path d="M{x+150},{y+190} C{x+165},{y+220} {x+170},{y+255} {x+195},{y+280}"/>'
+    # massa deslizada com lombadas
+    o+=f'<path d="M{x+195},{y+280} C{x+225},{y+295} {x+245},{y+318} {x+272},{y+318} C{x+300},{y+316} {x+305},{y+322} {x+325},{y+328} C{x+350},{y+336} {x+360},{y+352} {x+378},{y+366} C{x+400},{y+384} {x+420},{y+420} {x+432},{y+452}"/>'
+    # superficie original tracejada
+    o+=f'<path d="M{x+150},{y+190} L{x+432},{y+452}" stroke-dasharray="10 10" stroke-width="2.4"/>'
+    # blocos e torroes
+    for bx,by in [(250,306),(290,306),(330,318),(360,340),(388,362),(405,392),(415,420)]:
+        o+=f'<path d="M{x+bx},{y+by} l12,-6 l10,8 l-6,10 l-14,-2 z" stroke-width="2.4"/>'
+    # trincas de tracao no topo
+    for cx in (70,105):
+        o+=f'<path d="M{x+cx},{y+190} l6,14 l6,-14" stroke-width="2.4"/>'
+    o+=house(x+60,y+98,9,True)
+    # arvore tombada
+    o+=f'<path d="M{x+300},{y+312} L{x+352},{y+282}" stroke-width="4"/>'
+    o+=f'<path d="M{x+350},{y+282} c10,-22 40,-20 42,0 c18,4 14,30 -6,30 c-6,14 -34,10 -36,-6 c-16,-2 -14,-20 0,-24" stroke-width="2.6"/>'
+    # chuva
+    for rx in range(210,420,38):
+        for ry in (120,155):
+            o+=f'<path d="M{x+rx+(ry%2)*12},{y+ry} l-8,16" stroke-width="2.2"/>'
+    return o
+def seguro(x,y):
+    o=''
+    pts=[(10,190),(140,190),(195,262),(250,262),(305,334),(360,334),(415,406),(432,406)]
+    o+='<path d="M'+' L'.join(f'{x+a},{y+b}' for a,b in pts)+'"/>'
+    # canaletas nas bermas
+    for bx,by in [(222,262),(332,334)]:
+        o+=f'<path d="M{x+bx-11},{y+by} q11,16 22,0" stroke-width="2.6"/>'
+    # grama nos taludes
+    for (a,b),(c,d) in [((140,190),(195,262)),((250,262),(305,334)),((360,334),(415,406))]:
+        for t in (0.2,0.45,0.7):
+            gx=x+a+(c-a)*t; gy=y+b+(d-b)*t
+            o+=f'<path d="M{gx:.0f},{gy:.0f} l-4,-12 M{gx:.0f},{gy:.0f} l2,-14 M{gx:.0f},{gy:.0f} l8,-10" stroke-width="2.2"/>'
+    # drenagem de topo e casa recuada da crista
+    o+=f'<path d="M{x+118},{y+190} q8,12 16,0" stroke-width="2.4"/>'
+    o+=house(x+25,y+100,0,False)
+    # sol
+    o+=f'<circle cx="{x+360}" cy="{y+150}" r="26"/>'
+    for k in range(8):
+        a=k*math.pi/4; o+=f'<path d="M{x+360+36*math.cos(a):.0f},{y+150+36*math.sin(a):.0f} L{x+360+50*math.cos(a):.0f},{y+150+50*math.sin(a):.0f}" stroke-width="2.4"/>'
+    return o
+L=f'<rect x="{x1}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x1+pw/2}" y="{y0+70}" class="lab">SEM MIGO</text>'+deslizado(x1,y0)
+R=f'<rect x="{x2}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x2+pw/2}" y="{y0+70}" class="lab">COM MIGO</text>'+seguro(x2,y0)
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.06 0"/></filter></defs>
