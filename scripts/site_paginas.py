@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as páginas de serviço (site/servicos/) e de região (site/regioes/) do site da Vertente,
+"""Gera as páginas de serviço (site/servicos/), de região (site/regioes/) e os artigos (site/artigos/, a partir de conteudo/artigos/*.json) do site da Vertente,
 com SEO local para um raio de 500 km de Porto Seguro (BA). Atualiza o sitemap.
 
 Uso: python3 scripts/site_paginas.py   (depois: python3 scripts/site_deploy.py --confirmo)
@@ -152,7 +152,7 @@ def pagina(caminho, titulo_tag, desc, corpo, ld):
 <header><div class="wrap"><a href="{base}index.html"><img src="{base}logo-vertente.png" alt="Logo da Vertente Geotecnia e Meio Ambiente"></a><a class="btn" href="{WHATS}" target="_blank" rel="noopener">Solicitar orçamento</a></div></header>
 {corpo}
 <footer><div class="wrap">Vertente Geotecnia e Meio Ambiente · Sede em Porto Seguro (BA) · Atendimento em todo o Brasil · <a href="tel:+5573936180464">(73) 93618-0464</a><br>
-<a href="{base}index.html">Página inicial</a> · <a href="{base}servicos/index.html">Serviços</a> · <a href="{base}regioes/index.html">Regiões atendidas</a></div></footer></body></html>"""
+<a href="{base}index.html">Página inicial</a> · <a href="{base}servicos/index.html">Serviços</a> · <a href="{base}regioes/index.html">Regiões atendidas</a> · <a href="{base}artigos/">Artigos</a></div></footer></body></html>"""
     destino = os.path.join(RAIZ, caminho)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     open(destino, "w", encoding="utf-8").write(doc)
@@ -166,6 +166,43 @@ def trilha(*itens):
 
 def cta(base):
     return f"""<div class="cta"><h2>Solicite uma avaliação técnica</h2><p>Informe a cidade, o estado e o tipo de obra ou de uso pelo WhatsApp <a href="{WHATS}" target="_blank" rel="noopener">(73) 93618-0464</a>. Atendimento no {e(REGIAO)}.</p></div>"""
+
+
+def artigos():
+    """Gera site/artigos/<slug>.html a partir de conteudo/artigos/*.json e o índice site/artigos/index.html."""
+    pasta = os.path.join(RAIZ, "..", "conteudo", "artigos")
+    lista = []
+    for n in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        if n.endswith(".json"):
+            lista.append(json.load(open(os.path.join(pasta, n), encoding="utf-8")))
+    lista.sort(key=lambda a: a["data"], reverse=True)
+    urls = []
+    for a in lista:
+        cam = f"artigos/{a['slug']}.html"
+        sec = ""
+        for x in a["secoes"]:
+            fig = (f'<figure style="margin:16px 0"><img src="img/{x["img"]}" alt="{e(x["alt"])}" loading="lazy" style="width:100%;max-width:520px;border-radius:8px;display:block;margin:0 auto"></figure>' if x.get("img") else "")
+            sec += f"<section><h2>{e(x['h2'])}</h2>" + "".join(f"<p>{e(t)}</p>" for t in x["p"]) + fig + "</section>"
+        links = "".join(f'<a href="{u}">{e(t)}</a>' for t, u in a.get("links", []))
+        dt = "/".join(reversed(a["data"].split("-")))
+        corpo = f"""<div class="hero"><div class="wrap"><div class="eyebrow">Artigos · {dt}</div><h1>{e(a['titulo'])}</h1><p>{e(a['intro'])}</p></div></div>
+<main class="wrap">{sec}<section><h2>Conclusão</h2>{''.join(f'<p>{e(t)}</p>' for t in a['fecho'])}</section>
+<section><p class="fontes">Fontes: {e(a['fontes'])} Conteúdo informativo; não substitui a análise técnica do caso.</p></section>
+{cta('../')}<section><h2>Saiba mais</h2><div class="links">{links}<a href="index.html">Todos os artigos</a></div></section></main>"""
+        img = URL + "artigos/img/" + a["secoes"][0]["img"] if a["secoes"][0].get("img") else URL + "projeto-geologia-1.jpeg"
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Article", "headline": a["titulo"], "description": a["desc"], "datePublished": a["data"], "dateModified": a["data"],
+             "image": img, "author": {"@type": "Organization", "name": ORG["name"], "url": URL},
+             "publisher": {"@type": "Organization", "name": ORG["name"], "logo": {"@type": "ImageObject", "url": URL + "logo-vertente.png"}},
+             "mainEntityOfPage": URL + cam, "inLanguage": "pt-BR"},
+            trilha(("Início", URL), ("Artigos", URL + "artigos/"), (a["titulo"], URL + cam))]}
+        urls.append(pagina(cam, a["title_tag"], a["desc"], corpo, ld))
+    itens = "".join(f'<li><a href="{a["slug"]}.html"><b>{e(a["titulo"])}</b></a><br>{e(a["resumo"])}</li>' for a in lista)
+    urls.append(pagina("artigos/index.html", "Artigos sobre geologia, geotecnia e meio ambiente | Vertente Geotecnia e Meio Ambiente",
+        "Artigos da Vertente sobre geologia, geotecnia, água subterrânea e meio ambiente, com casos reais na Bahia, no Espírito Santo e em Minas Gerais.",
+        f'<div class="hero"><div class="wrap"><div class="eyebrow">Vertente</div><h1>Artigos</h1><p>Geologia, geotecnia, água subterrânea e meio ambiente, com casos reais e orientações técnicas.</p></div></div><main class="wrap"><section><ul class="lst">{itens}</ul></section>{cta("../")}</main>',
+        {"@context": "https://schema.org", "@graph": [ORG]}).replace("index.html", ""))
+    return urls
 
 
 def main():
@@ -212,9 +249,7 @@ def main():
         f'<div class="hero"><div class="wrap"><div class="eyebrow">Vertente</div><h1>Regiões atendidas</h1><p>Sede em Porto Seguro (BA). Atendimento num raio de 500 km e em todo o Brasil.</p></div></div><main class="wrap"><section><ul class="lst">{lr}</ul></section>{cta("../")}</main>',
         {"@context": "https://schema.org", "@graph": [ORG]}).replace("index.html", ""))
     # sitemap (mantém artigos já existentes)
-    art = os.path.join(RAIZ, "artigos")
-    if os.path.isdir(art):
-        urls += [URL + "artigos/" + ("" if n == "index.html" else n) for n in sorted(os.listdir(art)) if n.endswith(".html")]
+    urls += artigos()
     sm = "".join(f"  <url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in dict.fromkeys(urls))
     open(os.path.join(RAIZ, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
     print(len(urls), "URLs no sitemap")

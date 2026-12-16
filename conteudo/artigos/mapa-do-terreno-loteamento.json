@@ -1,0 +1,29 @@
+{
+ "slug": "mapa-do-terreno-antes-do-loteamento",
+ "data": "2026-12-16",
+ "title_tag": "Mapa do terreno antes do loteamento: onde ocupar e onde preservar | Vertente Geotecnia e Meio Ambiente",
+ "desc": "Caso real: como relevo, declividade, APP e vegetação, cruzados num só mapa, definem onde ocupar e onde preservar antes do projeto de um empreendimento.",
+ "titulo": "Mapa do terreno antes do loteamento: como definir onde ocupar e onde preservar",
+ "resumo": "Caso real entregue pela Vertente: a caracterização de uma área em quatro etapas, do relevo ao estudo de corte e aterro.",
+ "intro": "Antes de qualquer projeto de loteamento, condomínio ou empreendimento, o terreno precisa ser lido. A vista bonita e o preço do lote não informam onde a encosta é íngreme demais, onde passa a faixa de preservação do rio ou que parte da vegetação não pode ser suprimida. Este artigo apresenta, a partir de um trabalho real entregue pela Vertente, as quatro etapas da caracterização de uma área e o que cada uma evita para o empreendedor.",
+ "secoes": [
+  {"h2": "1. Relevo: altitude e declividade", "img": "mapa-terreno-8.jpg", "alt": "Mapa tridimensional de declividade do terreno, com classes de 0 a 10 graus até acima de 30 graus",
+   "p": ["A primeira etapa usa o modelo digital do terreno (MDT) com resolução de 1 metro, obtido do levantamento planialtimétrico. Na área estudada, as altitudes variam de 10 a 62 metros.",
+         "A partir do MDT, o mapa de declividade separa o terreno em classes de inclinação. As áreas mais íngremes, destacadas em vermelho, indicam onde a ocupação exige estudo de estabilidade e onde cortes e aterros tendem a ser maiores e mais caros."]},
+  {"h2": "2. Formas do relevo e água", "img": "mapa-terreno-17.jpg", "alt": "Mapa tridimensional das formas do relevo, com topo do tabuleiro, vertentes e faixa de APP do curso d'água",
+   "p": ["A segunda etapa identifica as formas do relevo: o topo do tabuleiro, as vertentes e os rebordos, e os vales por onde a água escoa. Cada forma tem um comportamento diferente diante da chuva e da obra. Paisagens de tabuleiros e encostas são frequentes no litoral sul da Bahia e no norte do Espírito Santo.",
+         "Nessa etapa também se delimita a Área de Preservação Permanente (APP) ao longo do curso d'água. Para cursos d'água com menos de 10 metros de largura, a faixa é de 30 metros, conforme a Lei nº 12.651/2012, art. 4º, I, a. Na faixa de APP, a regra é não ocupar."]},
+  {"h2": "3. Restrições e aptidão: tudo num só mapa", "img": "mapa-terreno-24.jpg", "alt": "Carta de restrições e aptidão com mata em estágio avançado e médio, APP, declividade acima de 30 graus e área com supressão autorizada",
+   "p": ["A terceira etapa cruza o relevo, a água e a vegetação do inventário florestal da área. O resultado é a carta de restrições e aptidão, que mostra numa única imagem a mata em estágio avançado, a mata em estágio médio, a APP, as declividades acima de 30 graus e a área com supressão autorizada.",
+         "Na Mata Atlântica, a supressão de vegetação em estágio médio ou avançado de regeneração segue regras específicas da Lei nº 11.428/2006. Por isso, a carta orienta o projetista desde o início: onde é possível ocupar e onde é necessário preservar."]},
+  {"h2": "4. Corte e aterro: o terreno muda só onde o projeto precisa", "img": "mapa-terreno-30.jpg", "alt": "Mapa de corte e aterro comparando o terreno natural com o projeto de terraplenagem",
+   "p": ["A última etapa compara o MDT natural com o MDT do projeto de terraplenagem. Em vermelho, os trechos de corte, onde o solo sai; em azul, os trechos de aterro, onde o solo entra; no restante, o terreno natural é mantido.",
+         "Esse estudo permite verificar se a movimentação de terra está concentrada apenas onde é necessária, o que reduz custos de obra e o risco de instabilidade em cortes e aterros."]}
+ ],
+ "fecho": [
+  "Feita antes do projeto, a caracterização do terreno evita a obra no lugar errado: o empreendedor define a implantação com as restrições já conhecidas, reduz a movimentação de terra e chega ao licenciamento ambiental com os estudos que o órgão costuma solicitar.",
+  "Os mapas deste artigo usam exagero vertical de duas vezes para facilitar a leitura do relevo. O estudo de caso é real e não identifica o cliente."
+ ],
+ "links": [["Caracterização de terreno para loteamento", "../servicos/caracterizacao-de-terreno-para-loteamento.html"], ["Licenciamento ambiental", "../servicos/licenciamento-ambiental.html"], ["Atendimento na Bahia", "../regioes/bahia.html"]],
+ "fontes": "MDT de 1 m do levantamento planialtimétrico; carta de restrições e aptidão e projeto de terraplenagem elaborados pela Vertente (2026); Lei nº 12.651/2012, art. 4º; Lei nº 11.428/2006."
+}
