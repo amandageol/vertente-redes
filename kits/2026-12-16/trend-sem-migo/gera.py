@@ -4,7 +4,7 @@ W,H=1080,1350
 def head(ox,oy,sad):
     # perfil voltado para a esquerda, coordenadas relativas ao painel
     p=f"M{ox+150},{oy+470} C{ox+150},{oy+420} {ox+140},{oy+400} {ox+120},{oy+390} C{ox+95},{oy+380} {ox+70},{oy+385} {ox+68},{oy+365} C{ox+66},{oy+352} {ox+75},{oy+345} {ox+72},{oy+335} C{ox+60},{oy+330} {ox+62},{oy+318} {ox+72},{oy+312} C{ox+60},{oy+300} {ox+40},{oy+290} {ox+62},{oy+262} C{ox+75},{oy+245} {ox+85},{oy+230} {ox+90},{oy+200} C{ox+95},{oy+110} {ox+170},{oy+60} {ox+255},{oy+62} C{ox+350},{oy+64} {ox+410},{oy+140} {ox+405},{oy+235} C{ox+400},{oy+320} {ox+350},{oy+360} {ox+345},{oy+400} C{ox+342},{oy+430} {ox+350},{oy+455} {ox+360},{oy+470}"
-    eye=f'<circle cx="{ox+110}" cy="{oy+262}" r="6" fill="#222"/>'
+    eye=f'<circle cx="{ox+110}" cy="{oy+262}" r="6" fill="#214215"/>'
     if sad: m=f'<path d="M{ox+92},{oy+335} q14,-16 28,0" />'
     else: m=f'<path d="M{ox+95},{oy+318} q16,16 34,-2" />'
     return f'<path d="{p}"/>'+eye+m
@@ -27,7 +27,7 @@ def strata(cx,cy,rx,ry):
         if i in (0,3):  # areia: pontos
             for _ in range(60):
                 x=random.uniform(cx-rx,cx+rx); y=random.uniform(y0,y1)
-                out+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2" fill="#222" stroke="none"/>'
+                out+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2" fill="#214215" stroke="none"/>'
         elif i in (1,4):  # argila: traços horizontais
             for _ in range(22):
                 x=random.uniform(cx-rx,cx+rx-20); y=random.uniform(y0,y1)
@@ -87,7 +87,7 @@ def seguro(x,y):
         for t in (0.3,0.72):
             gx=x+a+(c-a)*t; gy=y+b+(d-b)*t
             o+=f'<path d="M{gx:.0f},{gy:.0f} l-78,22" stroke-width="2.6"/>'
-            o+=f'<rect x="{gx-6:.0f}" y="{gy-6:.0f}" width="12" height="12" fill="#ECE7DE" stroke-width="2.4"/>'
+            o+=f'<rect x="{gx-6:.0f}" y="{gy-6:.0f}" width="12" height="12" fill="#F3EFE6" stroke-width="2.4"/>'
     o+=f'<text x="{x+30}" y="{y+462}" class="fs">FS = 1,5</text>'
     o+=house(x+25,y+100,0,False)
     # sol
@@ -100,10 +100,10 @@ R=f'<rect x="{x2}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x2+pw/2}" 
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.06 0"/></filter></defs>
-<rect width="{W}" height="{H}" fill="#6b5240"/>
-<rect x="38" y="30" width="{W-60}" height="{H-60}" rx="34" fill="#ECE7DE"/>
+<rect width="{W}" height="{H}" fill="#3E7028"/>
+<rect x="38" y="30" width="{W-60}" height="{H-60}" rx="34" fill="#F3EFE6"/>
 <rect x="38" y="30" width="{W-60}" height="{H-60}" rx="34" filter="url(#paper)"/>
-<g fill="none" stroke="#1f1f1f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+<g fill="none" stroke="#214215" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
 <text x="95" y="175" class="big">CANSEI DE ANÚNCIO</text>
 <text x="95" y="285" class="big">FEITO COM IA.</text>
 <text x="95" y="395" class="big">AQUI ESTÁ O MEU:</text>
@@ -113,6 +113,6 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox
 {L}{R}
 </g>
 <text x="{W-80}" y="{H-58}" class="sig">@vertentegeotecniameioambiente</text>
-<style>text{{font-family:'Patrick Hand',cursive;fill:#1f1f1f;stroke:none}}.big{{font-size:112px;letter-spacing:3px}}.lab{{font-size:62px;text-anchor:middle}}.tag{{font-size:40px;text-anchor:middle}}.fs{{font-size:46px}}.sig{{font-size:26px;text-anchor:end;fill:#6a6a6a}}</style>
+<style>text{{font-family:'Patrick Hand',cursive;fill:#214215;stroke:none}}.big{{font-size:112px;letter-spacing:3px}}.lab{{font-size:62px;text-anchor:middle}}.tag{{font-size:40px;text-anchor:middle}}.fs{{font-size:46px}}.sig{{font-size:26px;text-anchor:end;fill:#3E7028}}</style>
 </svg>'''
 open('/tmp/claude-0/-home-user/248d058b-69c1-5b48-b7d9-e9de249e01c8/scratchpad/trend/t.html','w').write(f'''<html><head><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet"><style>body{{margin:0}}</style></head><body>{svg}</body></html>''')
