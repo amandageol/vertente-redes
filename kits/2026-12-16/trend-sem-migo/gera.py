@@ -87,7 +87,7 @@ def seguro(x,y):
         a=k*math.pi/4; o+=f'<path d="M{x+360+36*math.cos(a):.0f},{y+150+36*math.sin(a):.0f} L{x+360+50*math.cos(a):.0f},{y+150+50*math.sin(a):.0f}" stroke-width="2.4"/>'
     return o
 L=f'<rect x="{x1}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x1+pw/2}" y="{y0+70}" class="lab">SEM MIGO</text>'+deslizado(x1,y0)
-R=f'<rect x="{x2}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x2+pw/2}" y="{y0+70}" class="lab">COM MIGO</text>'+seguro(x2,y0)
+R=f'<rect x="{x2}" y="{y0}" width="{pw}" height="{ph}"/>'+f'<text x="{x2+pw/2}" y="{y0+70}" class="lab">COMIGO</text>'+seguro(x2,y0)
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.06 0"/></filter></defs>
