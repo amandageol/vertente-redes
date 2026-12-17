@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#214215;overflow:hidden;font-family:Inter;color:#F3EFE6}
+#bg{position:absolute;inset:0;background-image:linear-gradient(rgba(243,239,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(243,239,230,.05) 1px,transparent 1px);background-size:60px 60px}
+#top{position:absolute;left:70px;right:70px;top:120px}
+#serie{font:700 30px 'Space Grotesk';letter-spacing:.18em;color:#6EC4DB}
+#bar{position:relative;height:14px;background:rgba(243,239,230,.18);border-radius:7px;margin-top:26px}
+#fill{position:absolute;left:0;top:0;bottom:0;background:#F3EFE6;border-radius:7px}
+.tick{position:absolute;top:-34px;transform:translateX(-50%);font:700 24px 'Space Grotesk';color:rgba(243,239,230,.5)}
+.tick.on{color:#F3EFE6}
+.dot{position:absolute;top:-5px;width:24px;height:24px;border-radius:50%;transform:translateX(-50%);background:#214215;border:4px solid rgba(243,239,230,.45)}
+.dot.on{background:#9E703C;border-color:#F3EFE6}
+#titulo{position:absolute;left:70px;right:70px;top:250px;font:700 64px/1.1 'Space Grotesk';min-height:150px}
+#titulo small{display:block;font:700 30px 'Space Grotesk';letter-spacing:.14em;color:#6EC4DB;margin-bottom:12px}
+#cena{position:absolute;left:60px;top:470px;width:960px;height:860px}
+#leg{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font:700 58px/1.25 'Space Grotesk'}
+#leg b{background:#9E703C;color:#F3EFE6;padding:0 14px;border-radius:10px}
+#rod{position:absolute;left:0;right:0;bottom:0;height:16px;display:flex}#rod i{flex:1}
+</style></head><body><div id="bg"></div>
+<div id="top"><div id="serie">4 PERGUNTAS ANTES DE CONSTRUIR</div><div id="bar"><div id="fill"></div></div></div>
+<div id="titulo"></div><svg id="cena" viewBox="0 0 960 860"></svg><div id="leg"></div>
+<div id="rod"><i style="background:#9E703C"></i><i style="background:#3E7028"></i><i style="background:#6EC4DB"></i></div>
+<script>
+const T={"t0": 0.4, "tf": 84.0, "bl": [0.4, 9.0, 20.0, 39.0, 45.2, 56.9, 62.6, 79.8], "marcos": [{"t": 20.5}, {"t": 30.0}, {"t": 45.2}, {"t": 62.6}], "titulos": [{"a": 0.4, "h": "<small>ANTES DE CONSTRUIR</small>4 perguntas que definem se o terreno aguenta a obra"}, {"a": 9.0, "h": "<small>O QUE A NORMA EXIGE</small>Investigação geotécnica no projeto de fundações"}, {"a": 20.0, "h": "<small>PERGUNTA 1</small>Que solo existe embaixo?"}, {"a": 30.0, "h": "<small>PERGUNTA 2</small>Onde está a água?"}, {"a": 39.0, "h": "<small>ATENÇÃO</small>A pergunta que mais gente esquece"}, {"a": 45.2, "h": "<small>PERGUNTA 3</small>O entorno é estável?"}, {"a": 56.9, "h": "<small>A ÚLTIMA</small>Só tem resposta com as três primeiras"}, {"a": 62.6, "h": "<small>PERGUNTA 4</small>Que fundação o projeto pede?"}, {"a": 74.76, "h": "<small>RESULTADO</small>Sem recalque, trinca ou reforço depois"}, {"a": 79.8, "h": "<small>MATERIAL GRATUITO</small>Checklist Antes de construir"}], "leg": [{"a": 0.5, "b": 1.92, "h": "Antes de <b>construir,</b>"}, {"a": 1.92, "b": 4.15, "h": "quatro <b>perguntas</b> definem se um"}, {"a": 4.15, "b": 6.17, "h": "terreno é capaz de <b>suportar</b>"}, {"a": 6.17, "b": 9.0, "h": "a <b>implantação</b> de uma determinada obra."}, {"a": 9.0, "b": 11.23, "h": "A NBR 6122 exige <b>investigação</b>"}, {"a": 11.23, "b": 13.38, "h": "<b>geotécnica</b> para o projeto de"}, {"a": 13.38, "b": 15.46, "h": "<b>fundações.</b> E quem pula essa"}, {"a": 15.46, "b": 17.69, "h": "etapa <b>costuma</b> pagar caro pelo"}, {"a": 17.69, "b": 20.0, "h": "<b>reforço</b> depois da obra pronta."}, {"a": 20.0, "b": 22.08, "h": "Então, a <b>primeira</b> pergunta:"}, {"a": 22.08, "b": 23.92, "h": "que solo existe <b>embaixo?</b>"}, {"a": 23.92, "b": 25.77, "h": "A <b>sondagem</b> SPT mostra as"}, {"a": 25.77, "b": 27.46, "h": "<b>camadas</b> de solo e onde"}, {"a": 27.46, "b": 30.0, "h": "está o horizonte mais <b>resistente.</b>"}, {"a": 30.0, "b": 32.69, "h": "Segunda <b>pergunta:</b> onde está a"}, {"a": 32.69, "b": 34.64, "h": "água? O <b>nível</b> da água"}, {"a": 34.64, "b": 37.05, "h": "muda a <b>resistência</b> do solo"}, {"a": 37.05, "b": 39.0, "h": "e a forma de <b>escavar.</b>"}, {"a": 39.0, "b": 40.33, "h": "A <b>terceira</b> pergunta é a"}, {"a": 40.33, "b": 41.72, "h": "que muita gente <b>esquece,</b>"}, {"a": 41.72, "b": 42.99, "h": "e é <b>justamente</b> ela que"}, {"a": 42.99, "b": 44.9, "h": "derruba a fundação mal <b>calculada.</b>"}, {"a": 45.2, "b": 47.63, "h": "<b>Terceira</b> pergunta: o entorno é"}, {"a": 47.63, "b": 49.33, "h": "<b>estável?</b> Uma encosta,"}, {"a": 49.33, "b": 51.03, "h": "um corte ou um <b>aterro</b>"}, {"a": 51.03, "b": 54.11, "h": "vizinho podem <b>comprometer</b> uma fundação"}, {"a": 54.11, "b": 56.3, "h": "bem <b>feita</b> sobre o solo bom."}, {"a": 56.9, "b": 58.54, "h": "E a última <b>pergunta</b> só"}, {"a": 58.54, "b": 60.26, "h": "tem <b>resposta</b> se as três"}, {"a": 60.26, "b": 62.35, "h": "primeiras foram <b>respondidas.</b>"}, {"a": 62.6, "b": 65.36, "h": "Quarta <b>pergunta:</b> que fundação o"}, {"a": 65.36, "b": 67.4, "h": "<b>projeto</b> pede? Com solo,"}, {"a": 67.4, "b": 69.71, "h": "água e entorno <b>conhecidos,</b>"}, {"a": 69.71, "b": 72.02, "h": "o <b>projetista</b> define o tipo"}, {"a": 72.02, "b": 74.6, "h": "de fundação e a <b>profundidade.</b>"}, {"a": 74.76, "b": 76.81, "h": "Quatro <b>perguntas</b> antes da obra"}, {"a": 76.81, "b": 79.6, "h": "evitam <b>recalque,</b> trinca e reforço depois."}, {"a": 79.8, "b": 81.53, "h": "Comente <b>SONDAGEM</b> que eu te"}, {"a": 81.53, "b": 84.0, "h": "envio o <b>checklist</b> Antes de construir."}]};
+const C='#F3EFE6',A='#6EC4DB',M='#9E703C';
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const prog=(t,a,d)=>ease((t-a)/d);
+// barra
+const bar=document.getElementById('bar');
+T.marcos.forEach((m,i)=>{const x=(m.t-T.t0)/(T.tf-T.t0)*100;bar.insertAdjacentHTML('beforeend',`<div class="dot" id="d${i}" style="left:${x}%"></div><div class="tick" id="k${i}" style="left:${x}%">${i+1}</div>`)});
+function perfil(t){
+  let s='';
+  // camadas
+  const L=[[300,380,'ATERRO'],[380,540,'ARGILA MOLE'],[540,690,'AREIA'],[690,860,'CAMADA RESISTENTE']];
+  s+=`<rect x="0" y="300" width="960" height="560" fill="rgba(243,239,230,.04)"/>`;
+  L.forEach(([a,b,n],i)=>{s+=`<line x1="0" y1="${a}" x2="960" y2="${a}" stroke="${C}" stroke-width="${i?2:5}" stroke-opacity="${i?.5:1}"/>`;
+    s+=`<text x="944" y="${a+40}" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="26" fill="${C}" fill-opacity=".75">${n}</text>`});
+  // texturas leves
+  for(let i=0;i<40;i++){const x=(i*97)%900+20,y=400+((i*53)%120);s+=`<line x1="${x}" y1="${y}" x2="${x+26}" y2="${y}" stroke="${C}" stroke-opacity=".25" stroke-width="3"/>`}
+  for(let i=0;i<70;i++){const x=(i*131)%920+15,y=560+((i*37)%110);s+=`<circle cx="${x}" cy="${y}" r="3" fill="${C}" fill-opacity=".3"/>`}
+  for(let i=0;i<24;i++){const x=(i*173)%880+30,y=720+((i*61)%110);s+=`<path d="M${x},${y} l26,-10 l20,14 l-10,18 l-28,-2z" fill="none" stroke="${C}" stroke-opacity=".3" stroke-width="3"/>`}
+  // predio
+  s+=`<rect x="230" y="120" width="220" height="180" fill="#214215" stroke="${C}" stroke-width="5"/>`;
+  for(let r=0;r<2;r++)for(let c=0;c<4;c++)s+=`<rect x="${252+c*50}" y="${142+r*72}" width="30" height="40" fill="none" stroke="${C}" stroke-width="3"/>`;
+  return s;
+}
+function render(t){
+  const P=T.tf-T.t0;document.getElementById('fill').style.width=(cl((t-T.t0)/P,0,1)*100)+'%';
+  T.marcos.forEach((m,i)=>{const on=t>=m.t;document.getElementById('d'+i).className='dot'+(on?' on':'');document.getElementById('k'+i).className='tick'+(on?' on':'')});
+  // titulo
+  let tit='';for(const b of T.titulos){if(t>=b.a)tit=b.h}
+  document.getElementById('titulo').innerHTML=tit;
+  // legenda
+  let lg='';for(const c of T.leg){if(t>=c.a&&t<c.b){lg=c.h;break}}
+  document.getElementById('leg').innerHTML=lg;
+  // cena
+  let s=perfil(t);
+  const q=T.marcos;
+  // gancho: 4 circulos numerados
+  if(t<T.bl[1]){const p=prog(t,T.t0,1.2);[0,1,2,3].forEach(i=>{const pi=prog(t,T.t0+0.5+i*0.5,0.6);s+=`<g opacity="${pi}"><circle cx="${150+i*220}" cy="${560}" r="${70*pi}" fill="#214215" stroke="${M}" stroke-width="8"/><text x="${150+i*220}" y="${585}" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="74" fill="${C}">${i+1}</text></g>`})}
+  // lead: selo da norma
+  if(t>=T.bl[1]&&t<T.bl[2]){const p=prog(t,T.bl[1],0.8);s+=`<g opacity="${p}" transform="translate(480 ${560-20*p})"><rect x="-260" y="-90" width="520" height="180" rx="24" fill="#214215" stroke="${A}" stroke-width="6"/><text y="-12" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="70" fill="${C}">NBR 6122</text><text y="50" text-anchor="middle" font-family="Inter" font-weight="700" font-size="32" fill="${A}">INVESTIGAÇÃO GEOTÉCNICA</text></g>`}
+  // Q1: furo de sondagem descendo
+  if(t>=q[0].t){const p=prog(t,q[0].t,4);const y=300+560*p;s+=`<line x1="620" y1="270" x2="620" y2="${y}" stroke="${A}" stroke-width="10" stroke-dasharray="18 10"/><path d="M596,268 l24,-40 l24,40z" fill="${A}"/>`;
+    if(p>.9)s+=`<rect x="640" y="760" width="250" height="56" rx="10" fill="${M}"/><text x="765" y="798" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="30" fill="${C}">CAMADA FIRME</text>`}
+  // Q2: nivel d'agua
+  if(t>=q[1].t){const p=prog(t,q[1].t,1.5);s+=`<line x1="0" y1="470" x2="${960*p}" y2="470" stroke="${A}" stroke-width="6" stroke-dasharray="24 12"/>`;
+    if(p>.8)s+=`<path d="M40,446 l18,0 l-9,16z" fill="${A}"/><text x="70" y="462" font-family="Space Grotesk" font-weight="700" font-size="28" fill="${A}">NÍVEL D'ÁGUA</text>`}
+  // loop 1 e 2: interrogação
+  const loop=(a,b,txt)=>{if(t>=a&&t<b){const p=prog(t,a,.6);s+=`<g opacity="${p}"><circle cx="120" cy="95" r="${70+5*Math.sin(t*4)}" fill="${M}"/><text x="120" y="128" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="96" fill="${C}">?</text></g>`}};
+  loop(T.bl[3],T.bl[4]);loop(T.bl[5],T.bl[6]);
+  // Q3: encosta e corte vizinhos
+  if(t>=q[2].t){const p=prog(t,q[2].t,1.5);s+=`<g opacity="${p}"><path d="M960,40 L960,300 L720,300 C780,240 840,150 960,40z" fill="#214215" stroke="${C}" stroke-width="5"/><path d="M0,300 L0,200 L110,200 L150,300z" fill="#214215" stroke="${C}" stroke-width="5"/>`;
+    if(t>=q[2].t+1.5)s+=`<path d="M760,250 q40,-60 90,-120" fill="none" stroke="${M}" stroke-width="8" stroke-dasharray="14 10"/><text x="700" y="30" font-family="Space Grotesk" font-weight="700" font-size="30" fill="${M}">ENCOSTA</text><text x="10" y="185" font-family="Space Grotesk" font-weight="700" font-size="30" fill="${M}">CORTE</text>`;
+    s+=`</g>`}
+  // Q4: estacas
+  if(t>=q[3].t){const p=prog(t,q[3].t+2,3);[260,340,420].forEach(x=>{s+=`<rect x="${x-10}" y="300" width="20" height="${420*p}" fill="${C}"/>`});
+    if(p>.95)s+=`<rect x="230" y="560" width="230" height="56" rx="10" fill="${M}"/><text x="345" y="598" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="30" fill="${C}">ESTACAS</text>`}
+  // CTA
+  if(t>=T.bl[7]){const p=prog(t,T.bl[7],.8);s+=`<g opacity="${p}"><rect x="130" y="380" width="700" height="300" rx="30" fill="#214215" stroke="${C}" stroke-width="6"/><text x="480" y="470" text-anchor="middle" font-family="Inter" font-weight="700" font-size="38" fill="${A}">COMENTE</text><text x="480" y="560" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="96" fill="${C}">SONDAGEM</text><text x="480" y="630" text-anchor="middle" font-family="Inter" font-weight="700" font-size="32" fill="${C}" fill-opacity=".85">e receba o checklist no direct</text></g>`}
+  document.getElementById('cena').innerHTML=s;
+}
+</script></body></html>
