@@ -35,7 +35,7 @@ const capacete=(sc)=>`<g transform="scale(${sc})"><path d="M-34,6 C-34,-28 34,-2
 // barra
 const bar=document.getElementById('bar');
 T.marcos.forEach((m,i)=>{const x=(m.t-T.t0)/(T.tf-T.t0)*100;bar.insertAdjacentHTML('beforeend',`<div class="dot" id="d${i}" style="left:${x}%"></div><div class="tick" id="k${i}" style="left:${x}%">${i+1}</div>`)});
-document.getElementById('mas').innerHTML='<g id="masg">'+capacete(.62)+'</g>';
+document.getElementById('mas').innerHTML='<g id="masg"></g>';
 // ---------- 3D ----------
 const W=1080,H=1920;
 const ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
