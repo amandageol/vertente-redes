@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#214215;font-family:Inter;color:#F3EFE6}
+canvas{position:absolute;inset:0}
+#top{position:absolute;left:70px;right:70px;top:120px;z-index:2}
+#serie{font:700 30px 'Space Grotesk';letter-spacing:.18em;color:#6EC4DB}
+#bar{position:relative;height:14px;background:rgba(243,239,230,.18);border-radius:7px;margin-top:26px}
+#fill{position:absolute;left:0;top:0;bottom:0;background:#F3EFE6;border-radius:7px}
+.tick{position:absolute;top:-36px;transform:translateX(-50%);font:700 26px 'Space Grotesk';color:rgba(243,239,230,.5)}
+.tick.on{color:#F3EFE6}
+.dot{position:absolute;top:-5px;width:24px;height:24px;border-radius:50%;transform:translateX(-50%);background:#214215;border:4px solid rgba(243,239,230,.45)}
+.dot.on{background:#9E703C;border-color:#F3EFE6}
+#titulo{position:absolute;left:70px;right:70px;top:250px;font:700 64px/1.1 'Space Grotesk';z-index:2;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+#titulo small{display:block;font:700 30px 'Space Grotesk';letter-spacing:.14em;color:#6EC4DB;margin-bottom:12px}
+#leg{position:absolute;left:60px;right:60px;top:1440px;text-align:center;font:700 60px/1.25 'Space Grotesk';z-index:2;text-shadow:0 4px 16px rgba(0,0,0,.5)}
+#leg b{background:#9E703C;color:#F3EFE6;padding:0 14px;border-radius:10px;text-shadow:none}
+#ov{position:absolute;inset:0;z-index:3;pointer-events:none}
+#rod{position:absolute;left:0;right:0;bottom:0;height:16px;display:flex;z-index:2}#rod i{flex:1}
+</style>
+<script>window.DADOS={"t0": 0.4, "tf": 84.0, "bl": [0.4, 9.0, 20.0, 39.0, 45.2, 56.9, 62.6, 79.8], "marcos": [{"t": 20.5}, {"t": 30.0}, {"t": 45.2}, {"t": 62.6}], "titulos": [{"a": 0.4, "h": "<small>ATENÇÃO</small>Alvará na mão não garante que o terreno aguenta a obra."}, {"a": 4.2, "h": "<small>ANTES DE CONSTRUIR</small>4 perguntas que definem se o terreno aguenta a obra"}, {"a": 9.0, "h": "<small>O QUE A NORMA EXIGE</small>Investigação geotécnica no projeto de fundações"}, {"a": 20.0, "h": "<small>PERGUNTA 1</small>Que solo existe embaixo?"}, {"a": 30.0, "h": "<small>PERGUNTA 2</small>Onde está a água?"}, {"a": 39.0, "h": "<small>ATENÇÃO</small>A pergunta que mais gente esquece"}, {"a": 45.2, "h": "<small>PERGUNTA 3</small>O entorno é estável?"}, {"a": 56.9, "h": "<small>A ÚLTIMA</small>Só tem resposta com as três primeiras"}, {"a": 62.6, "h": "<small>PERGUNTA 4</small>Que fundação o projeto pede?"}, {"a": 74.76, "h": "<small>RESULTADO</small>Sem recalque, trinca ou reforço depois"}, {"a": 79.8, "h": "<small>MATERIAL GRATUITO</small>Checklist Antes de construir"}], "leg": [{"a": 0.5, "b": 1.92, "h": "Antes de <b>construir,</b>"}, {"a": 1.92, "b": 4.15, "h": "quatro <b>perguntas</b> definem se um"}, {"a": 4.15, "b": 6.17, "h": "terreno é capaz de <b>suportar</b>"}, {"a": 6.17, "b": 9.0, "h": "a <b>implantação</b> de uma determinada obra."}, {"a": 9.0, "b": 11.23, "h": "A NBR 6122 exige <b>investigação</b>"}, {"a": 11.23, "b": 13.38, "h": "<b>geotécnica</b> para o projeto de"}, {"a": 13.38, "b": 15.46, "h": "<b>fundações.</b> E quem pula essa"}, {"a": 15.46, "b": 17.69, "h": "etapa <b>costuma</b> pagar caro pelo"}, {"a": 17.69, "b": 20.0, "h": "<b>reforço</b> depois da obra pronta."}, {"a": 20.0, "b": 22.08, "h": "Então, a <b>primeira</b> pergunta:"}, {"a": 22.08, "b": 23.92, "h": "que solo existe <b>embaixo?</b>"}, {"a": 23.92, "b": 25.77, "h": "A <b>sondagem</b> SPT mostra as"}, {"a": 25.77, "b": 27.46, "h": "<b>camadas</b> de solo e onde"}, {"a": 27.46, "b": 30.0, "h": "está o horizonte mais <b>resistente.</b>"}, {"a": 30.0, "b": 32.69, "h": "Segunda <b>pergunta:</b> onde está a"}, {"a": 32.69, "b": 34.64, "h": "água? O <b>nível</b> da água"}, {"a": 34.64, "b": 37.05, "h": "muda a <b>resistência</b> do solo"}, {"a": 37.05, "b": 39.0, "h": "e a forma de <b>escavar.</b>"}, {"a": 39.0, "b": 40.33, "h": "A <b>terceira</b> pergunta é a"}, {"a": 40.33, "b": 41.72, "h": "que muita gente <b>esquece,</b>"}, {"a": 41.72, "b": 42.99, "h": "e é <b>justamente</b> ela que"}, {"a": 42.99, "b": 44.9, "h": "derruba a fundação mal <b>calculada.</b>"}, {"a": 45.2, "b": 47.63, "h": "<b>Terceira</b> pergunta: o entorno é"}, {"a": 47.63, "b": 49.33, "h": "<b>estável?</b> Uma encosta,"}, {"a": 49.33, "b": 51.03, "h": "um corte ou um <b>aterro</b>"}, {"a": 51.03, "b": 54.11, "h": "vizinho podem <b>comprometer</b> uma fundação"}, {"a": 54.11, "b": 56.3, "h": "bem <b>feita</b> sobre o solo bom."}, {"a": 56.9, "b": 58.54, "h": "E a última <b>pergunta</b> só"}, {"a": 58.54, "b": 60.26, "h": "tem <b>resposta</b> se as três"}, {"a": 60.26, "b": 62.35, "h": "primeiras foram <b>respondidas.</b>"}, {"a": 62.6, "b": 65.36, "h": "Quarta <b>pergunta:</b> que fundação o"}, {"a": 65.36, "b": 67.4, "h": "<b>projeto</b> pede? Com solo,"}, {"a": 67.4, "b": 69.71, "h": "água e entorno <b>conhecidos,</b>"}, {"a": 69.71, "b": 72.02, "h": "o <b>projetista</b> define o tipo"}, {"a": 72.02, "b": 74.6, "h": "de fundação e a <b>profundidade.</b>"}, {"a": 74.76, "b": 76.81, "h": "Quatro <b>perguntas</b> antes da obra"}, {"a": 76.81, "b": 79.6, "h": "evitam <b>recalque,</b> trinca e reforço depois."}, {"a": 79.8, "b": 81.53, "h": "Comente <b>SONDAGEM</b> que eu te"}, {"a": 81.53, "b": 84.0, "h": "envio o <b>checklist</b> Antes de construir."}]};</script><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<div id="top"><div id="serie">4 PERGUNTAS ANTES DE CONSTRUIR</div><div id="bar"><div id="fill"></div><svg style="position:absolute;left:0;top:10px;overflow:visible" width="940" height="60"><g id="mas"></g></svg></div></div>
+<div id="titulo"></div><div id="leg"></div><svg id="ov" viewBox="0 0 1080 1920"></svg>
+<div id="rod"><i style="background:#9E703C"></i><i style="background:#3E7028"></i><i style="background:#6EC4DB"></i></div>
+<script type="module">
+import * as THREE from 'three';
+const T=window.DADOS;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const prog=(t,a,d)=>ease((t-a)/d);
+const pop=(t,a,d=.5)=>{let x=cl((t-a)/d,0,1);const c1=1.70158,c3=c1+1;return x<=0?0:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const capacete=(sc)=>`<g transform="scale(${sc})"><path d="M-34,6 C-34,-28 34,-28 34,6 Z" fill="#9E703C" stroke="#F3EFE6" stroke-width="4"/><rect x="-44" y="4" width="88" height="12" rx="6" fill="#9E703C" stroke="#F3EFE6" stroke-width="4"/><rect x="-5" y="-26" width="10" height="24" rx="4" fill="#F3EFE6"/></g>`;
+// barra
+const bar=document.getElementById('bar');
+T.marcos.forEach((m,i)=>{const x=(m.t-T.t0)/(T.tf-T.t0)*100;bar.insertAdjacentHTML('beforeend',`<div class="dot" id="d${i}" style="left:${x}%"></div><div class="tick" id="k${i}" style="left:${x}%">${i+1}</div>`)});
+document.getElementById('mas').innerHTML='<g id="masg"></g>';
+// ---------- 3D ----------
+const W=1080,H=1920;
+const ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ren.setSize(W,H);ren.setPixelRatio(1);ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ren.outputColorSpace=THREE.SRGBColorSpace;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
+document.body.prepend(ren.domElement);
+const sc=new THREE.Scene();
+// fundo em degradê verde
+const cv=document.createElement('canvas');cv.width=8;cv.height=512;const g2=cv.getContext('2d');const gr=g2.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2f5a20');gr.addColorStop(.55,'#214215');gr.addColorStop(1,'#132a0c');g2.fillStyle=gr;g2.fillRect(0,0,8,512);
+sc.background=new THREE.CanvasTexture(cv);sc.background.colorSpace=THREE.SRGBColorSpace;
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,200);
+sc.add(new THREE.HemisphereLight(0xf3efe6,0x1a3010,1.1));
+const sun=new THREE.DirectionalLight(0xfff4e0,2.2);sun.position.set(8,14,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});sc.add(sun);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
+const raiz=new THREE.Group();sc.add(raiz);
+// camadas do bloco
+const BX=9,BZ=5.5;
+const camadas=[['grama',.18,'#3E7028'],['aterro',.55,'#B8936A'],['argila',1.35,'#8A5A2E'],['areia',1.15,'#D6BE8C'],['rocha',2.0,'#5F6A5C']];
+let y=0;const topoY={};
+for(const [n,h,c] of camadas){const m=new THREE.Mesh(new THREE.BoxGeometry(BX,h,BZ),mat(c));m.position.y=y-h/2;m.castShadow=m.receiveShadow=true;raiz.add(m);topoY[n]=y;y-=h;
+  // listra clara de contato
+  const e=new THREE.Mesh(new THREE.BoxGeometry(BX+.01,.025,BZ+.01),mat('#F3EFE6',{roughness:.5}));e.position.y=y;raiz.add(e);}
+const fundoY=y;
+// textura: seixos na rocha e grãos na areia
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+for(let i=0;i<46;i++){const r=.08+rnd()*.14;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),mat('#4a5448'));const f=rnd();
+  if(f<.5)m.position.set(-BX/2+rnd()*BX,topoY.rocha-.2-rnd()*1.6,BZ/2+.02);else m.position.set(BX/2+.02,topoY.rocha-.2-rnd()*1.6,-BZ/2+rnd()*BZ);raiz.add(m)}
+// predio
+const pred=new THREE.Group();raiz.add(pred);pred.position.set(-2.2,.18,BZ/2-1.15);
+const corpo=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.6,2.2),mat('#F3EFE6',{roughness:.6}));corpo.position.y=1.3;corpo.castShadow=corpo.receiveShadow=true;pred.add(corpo);
+for(let r=0;r<3;r++)for(let c=0;c<3;c++){const w=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.04),mat('#214215',{roughness:.3}));w.position.set(-.75+c*.75,.55+r*.75,1.11);pred.add(w);const w2=w.clone();w2.rotation.y=Math.PI/2;w2.position.set(1.21,.55+r*.75,-.75+c*.75);pred.add(w2)}
+const laje=new THREE.Mesh(new THREE.BoxGeometry(2.6,.16,2.4),mat('#9E703C'));laje.position.y=2.68;pred.add(laje);
+// trincas (aparecem no lead)
+const trincas=new THREE.Group();pred.add(trincas);
+[[[-.9,2.1],[-.7,1.7],[-.85,1.4],[-.6,.9]],[[.6,1.8],[.4,1.4],[.55,1.05]]].forEach(pts=>{for(let i=0;i<pts.length-1;i++){const [a,b]=[pts[i],pts[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const m=new THREE.Mesh(new THREE.BoxGeometry(.05,L,.03),mat('#3a2410'));m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,1.13);m.rotation.z=Math.atan2(b[0]-a[0],b[1]-a[1])*-1;trincas.add(m)}});
+trincas.visible=false;
+// torre de sondagem (tripé) e haste
+const SX=1.8,SZ=BZ/2-.35;
+const torre=new THREE.Group();raiz.add(torre);torre.position.set(SX,.18,SZ);
+[[.7,0],[-.35,.6],[-.35,-.6]].forEach(([x,z])=>{const len=2.6;const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,len,8),mat('#9E703C'));m.position.set(x/2,len/2*.95,z/2);m.lookAt(0,len*.95,0);m.rotateX(Math.PI/2);m.castShadow=true;torre.add(m)});
+const haste=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1,12),mat('#6EC4DB',{emissive:'#2a6f88',emissiveIntensity:.6}));raiz.add(haste);
+// furo visto na face frontal: faixa azul na face
+const furoFace=new THREE.Mesh(new THREE.BoxGeometry(.16,1,.02),mat('#6EC4DB',{emissive:'#2a6f88',emissiveIntensity:.8}));raiz.add(furoFace);
+// nivel d'agua
+const agua=new THREE.Mesh(new THREE.BoxGeometry(BX+.06,.07,BZ+.06),mat('#6EC4DB',{emissive:'#3a9cc0',emissiveIntensity:.9,transparent:true,opacity:.95}));agua.position.y=topoY.argila-.75;raiz.add(agua);
+const espelho=new THREE.Mesh(new THREE.PlaneGeometry(BX+3,BZ+3),mat('#6EC4DB',{transparent:true,opacity:.25}));espelho.rotation.x=-Math.PI/2;espelho.position.y=agua.position.y;raiz.add(espelho);
+// encosta vizinha (cunha) à direita
+const enc=new THREE.Group();raiz.add(enc);
+const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(3.4,0);sh.lineTo(3.4,3.2);sh.bezierCurveTo(2.2,3.0,1.0,1.2,0,0);
+const eg=new THREE.ExtrudeGeometry(sh,{depth:BZ,bevelEnabled:false});const em=new THREE.Mesh(eg,mat('#3E7028'));em.castShadow=em.receiveShadow=true;em.position.set(BX/2,.18,-BZ/2);enc.add(em);
+const ebase=new THREE.Mesh(new THREE.BoxGeometry(3.4,-fundoY+.18,BZ),mat('#5F6A5C'));ebase.position.set(BX/2+1.7,(fundoY+.18)/2,0);enc.add(ebase);
+const pedras=[];for(let i=0;i<4;i++){const p=new THREE.Mesh(new THREE.DodecahedronGeometry(.22+i*.05,0),mat('#D6BE8C'));p.castShadow=true;enc.add(p);pedras.push(p)}
+// estacas
+const estacas=[];[-.9,0,.9].forEach(x=>{[0].forEach(z=>{const e=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,1,14),mat('#F3EFE6',{roughness:.5}));e.position.set(-2.2+x,0,BZ/2+.08);raiz.add(e);estacas.push(e)})});
+const pontaY=topoY.rocha-.5;
+// ---------- overlays 2D ----------
+const ov=document.getElementById('ov');
+function render(t){
+  const P=T.tf-T.t0;document.getElementById('fill').style.width=(cl((t-T.t0)/P,0,1)*100)+'%';
+  T.marcos.forEach((m,i)=>{const on=t>=m.t;const fim=(i<3?T.marcos[i+1].t:T.bl[7]);document.getElementById('d'+i).className='dot'+(on?' on':'');const k=document.getElementById('k'+i);k.className='tick'+(on?' on':'');k.textContent=t>=fim?'✓':(i+1)});
+  document.getElementById('masg').setAttribute('transform',`translate(${cl((t-T.t0)/P,0,1)*940} 30) rotate(${Math.sin(t*9)*6})`);
+  let tit='';for(const b of T.titulos){if(t>=b.a)tit=b.h}document.getElementById('titulo').innerHTML=tit;
+  let lg='';for(const c of T.leg){if(t>=c.a&&t<c.b){lg=c.h;break}}document.getElementById('leg').innerHTML=lg;
+  const q=T.marcos,bl=T.bl;
+  // câmera: órbita lenta + aproximações
+  let ang=-0.5+0.8*cl((t-T.t0)/P,0,1)+0.04*Math.sin(t*.7), el=.5, dist=46, alvo=new THREE.Vector3(1.2,-0.6,0);
+  const foco=(a,d,v,dd)=>{const k=prog(t,a,1.2)*(1-prog(t,a+d,1.2));alvo.lerp(v,k);dist+= (dd-dist)*k};
+  foco(q[0].t,9,new THREE.Vector3(SX,-1.6,SZ),39);
+  foco(q[1].t,8,new THREE.Vector3(0.5,-1.2,0),38);
+  foco(q[2].t,11,new THREE.Vector3(3.5,0,0),40);
+  foco(q[3].t+1.5,10,new THREE.Vector3(-2.2,-1.2,1),39);
+  alvo.y-=2.2;
+  cam.position.set(alvo.x+dist*Math.sin(ang)*Math.cos(el),alvo.y+dist*Math.sin(el)+1.5,alvo.z+dist*Math.cos(ang)*Math.cos(el));cam.lookAt(alvo);
+  // gancho: bloco sobe girando
+  const ent=pop(t,T.t0,1.4);raiz.position.y=-6*(1-Math.min(ent,1));raiz.rotation.y=(1-Math.min(ent,1))*-.8;
+  // lead: predio afunda e trinca
+  const a2=bl[1]+5.5;const af=(t>=a2&&t<bl[2])?prog(t,a2,1.5):(t>=bl[2]?0:0);
+  pred.rotation.z=-.07*af;pred.position.y=.18-.25*af;trincas.visible=af>.3;
+  // Q1 haste
+  const p1=prog(t,q[0].t,4);torre.visible=t>=q[0].t-.3;torre.scale.setScalar(Math.min(pop(t,q[0].t-.3,.6),1.15)||0.0001);
+  const prof=(-fundoY-.3)*p1;haste.visible=furoFace.visible=p1>0;haste.scale.y=Math.max(prof,.001);haste.position.set(SX,.18-prof/2,SZ);
+  furoFace.scale.y=Math.max(prof,.001);furoFace.position.set(SX,.18-prof/2,BZ/2+.02);
+  // Q2 agua
+  const p2=prog(t,q[1].t,1.5);agua.visible=p2>0;espelho.visible=false;agua.scale.x=Math.max(p2,.001);espelho.material.opacity=.25*p2;
+  // Q3 encosta
+  const p3=pop(t,q[2].t,.9);enc.visible=p3>0;enc.scale.set(1,Math.max(Math.min(p3,1.08),.001),1);
+  pedras.forEach((p,i)=>{const a=q[2].t+1.4+i*.8;const k=cl((t-a)/1.8,0,1);p.visible=t>=a;p.position.set(BX/2+3.2-3.0*k,.18+3.0*(1-k)*(1-k)+.25,-1.5+i*1.0);p.rotation.set(k*9,0,k*12)});
+  // Q4 estacas
+  estacas.forEach((e,i)=>{const k=cl(pop(t,q[3].t+2+i*.45,.6),0,1.05);e.visible=k>0;const L=(.18-pontaY)*Math.min(k,1);e.scale.y=Math.max(L,.001);e.position.y=.18-L/2});
+  ren.render(sc,cam);
+  // overlays: numeros do gancho, moedas, interrogação, CTA
+  let s='';
+  if(t<bl[1]){[0,1,2,3].forEach(i=>{const pi=pop(t,T.t0+.9+i*.5,.55);const by=Math.sin((t-i*.3)*5)*8;s+=`<g transform="translate(${210+i*220} ${640+by}) scale(${pi})"><circle r="78" fill="#214215" fill-opacity=".85" stroke="#9E703C" stroke-width="9"/><text y="28" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="84" fill="#F3EFE6">${i+1}</text></g>`})}
+  if(t>=bl[1]&&t<a2){const p=pop(t,bl[1],.6);s+=`<g transform="translate(540 650) scale(${p})"><rect x="-270" y="-95" width="540" height="190" rx="26" fill="#214215" fill-opacity=".9" stroke="#6EC4DB" stroke-width="7"/><text y="-10" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="74" fill="#F3EFE6">NBR 6122</text><text y="54" text-anchor="middle" font-family="Inter" font-weight="700" font-size="32" fill="#6EC4DB">INVESTIGAÇÃO GEOTÉCNICA</text></g>`}
+  if(t>=a2&&t<bl[2]){for(let i=0;i<7;i++){const a3=a2+.8+i*.35;if(t<a3)continue;const yy=Math.min(cl((t-a3)/1,0,1)**2*700,700)+480;const x=560+((i*83)%380);s+=`<g transform="translate(${x} ${yy}) rotate(${(t-a3)*90})"><circle r="40" fill="#9E703C" stroke="#F3EFE6" stroke-width="5"/><text y="14" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="36" fill="#F3EFE6">R$</text></g>`}}
+  const loop=(a,b)=>{if(t>=a&&t<b){const p=pop(t,a,.6);s+=`<g transform="translate(860 ${560-Math.abs(Math.sin(t*5))*26}) rotate(${Math.sin(t*3)*10}) scale(${p})"><circle r="90" fill="#9E703C" stroke="#F3EFE6" stroke-width="6"/><text y="42" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="124" fill="#F3EFE6">?</text></g>`}};
+  loop(bl[3],bl[4]);loop(bl[5],bl[6]);
+  if(t>=bl[7]){const p=pop(t,bl[7],.6)*(1+.04*Math.sin(t*6));s+=`<g transform="translate(540 1130) scale(${p})"><rect x="-360" y="-150" width="720" height="300" rx="34" fill="#214215" fill-opacity=".92" stroke="#F3EFE6" stroke-width="7"/><text y="-60" text-anchor="middle" font-family="Inter" font-weight="700" font-size="40" fill="#6EC4DB">COMENTE</text><text y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="104" fill="#F3EFE6">SONDAGEM</text><text y="104" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" fill="#F3EFE6" fill-opacity=".85">e receba o checklist no direct</text></g><path transform="translate(540 ${1310+Math.abs(Math.sin(t*5))*30})" d="M0,0 l-44,-44 h28 v-54 h32 v54 h28z" fill="#9E703C"/>`}
+  ov.innerHTML=s;
+}
+window.render=render;window.pronto=true;
+</script></body></html>
