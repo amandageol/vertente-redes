@@ -1,0 +1,64 @@
+{
+ "svg2": "<path class='t' d='M0,290 C300,330 700,420 1080,500'/><text class='rot' x='420' y='250' text-anchor='middle'>SOLO SUPERFICIAL NA CRISTA</text><path class='t' d='M200,620 V900 m-16,-20 l16,22 l16,-22'/><path class='t' d='M480,600 V900 m-16,-20 l16,22 l16,-22'/><path class='t' d='M800,640 V920 m-16,-20 l16,22 l16,-22'/><text class='rot' x='480' y='990' text-anchor='middle'>SULCOS DE EROSÃO</text><path class='t tr fino' d='M0,1040 C300,1030 700,1060 1080,1040'/>",
+ "svg3": "<path class='t' d='M0,300 C300,340 700,430 1080,510 M0,326 C300,366 700,456 1080,536'/><g opacity='.6'><path class='t fino' d='M0,600 H1080 M0,800 H1080 M0,1000 H1080 M200,350 V1040 M450,390 V1040 M700,430 V1040 M950,480 V1040'/></g><text class='rot' x='330' y='265' text-anchor='middle'>CANALETA DE CRISTA</text><text class='rot' x='540' y='780' text-anchor='middle'>PROTEÇÃO SUPERFICIAL</text>",
+ "render_ops": [
+  {
+   "op": "grama",
+   "poly": [
+    [
+     0,
+     318
+    ],
+    [
+     300,
+     358
+    ],
+    [
+     700,
+     448
+    ],
+    [
+     1080,
+     528
+    ],
+    [
+     1080,
+     1050
+    ],
+    [
+     0,
+     1050
+    ]
+   ]
+  },
+  {
+   "op": "canaleta",
+   "linha": [
+    [
+     0,
+     312
+    ],
+    [
+     300,
+     352
+    ],
+    [
+     700,
+     442
+    ],
+    [
+     1080,
+     522
+    ]
+   ],
+   "largura": 28
+  }
+ ],
+ "svg_render": "<text class='rot' x='330' y='265' text-anchor='middle'>CANALETA DE CRISTA</text><text class='rot' x='540' y='780' text-anchor='middle'>PROTEÇÃO SUPERFICIAL E REVEGETAÇÃO</text>",
+ "cta": {
+  "titulo": "A chuva está abrindo *sulcos* no seu corte?",
+  "texto": "Nossa equipe projeta a drenagem e a proteção superficial do talude.",
+  "palavra": "TALUDE"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um corte de estrada com grama no topo. Na leitura geológica, a água que vem da crista escoa pela face sem proteção e abre sulcos de erosão, que tendem a se aprofundar a cada chuva.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém com um corte de terreno exposto à chuva? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+}

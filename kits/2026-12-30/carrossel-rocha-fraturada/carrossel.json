@@ -1,0 +1,65 @@
+{
+ "svg2": "<rect class='t tr fino' x='660' y='320' width='260' height='280' rx='24'/><rect class='t tr fino' x='200' y='460' width='260' height='200' rx='24'/><rect class='t tr fino' x='600' y='780' width='240' height='260' rx='24'/><text class='rot' x='540' y='280' text-anchor='middle'>BLOCOS DELIMITADOS POR FRATURAS</text><path class='t fino' d='M430,560 L430,720'/><text class='rot' x='430' y='760' text-anchor='middle'>VEGETAÇÃO NAS FRATURAS</text><path class='t' d='M960,520 q-14,40 0,80 t0,80 t0,80 t0,80 t0,80 t0,80'/><text class='rot' x='1040' y='1150' text-anchor='end'>PERCOLAÇÃO DE ÁGUA</text>",
+ "svg3": "<defs><clipPath id='q'><rect x='0' y='40' width='1080' height='1120'/></clipPath></defs><g clip-path='url(#q)' opacity='.75'><path class='t fino' d='M-400,40 l1120,1120 M-200,40 l1120,1120 M0,40 l1120,1120 M200,40 l1120,1120 M400,40 l1120,1120 M600,40 l1120,1120 M1480,40 l-1120,1120 M1280,40 l-1120,1120 M1080,40 l-1120,1120 M880,40 l-1120,1120 M680,40 l-1120,1120 M480,40 l-1120,1120'/></g><circle class='t fino' cx='255' cy='250' r='12'/><circle class='t fino' cx='540' cy='420' r='12'/><circle class='t fino' cx='825' cy='250' r='12'/><circle class='t fino' cx='255' cy='820' r='12'/><circle class='t fino' cx='825' cy='820' r='12'/><path class='t' d='M0,1185 L1080,1170'/><text class='rot' x='540' y='560' text-anchor='middle'>TELA METÁLICA COM CHUMBADORES</text><text class='rot' x='540' y='1150' text-anchor='middle'>CANALETA DE PÉ</text>",
+ "render_ops": [
+  {
+   "op": "tela",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     1080,
+     0
+    ],
+    [
+     1080,
+     1165
+    ],
+    [
+     0,
+     1180
+    ]
+   ],
+   "passo": 46
+  },
+  {
+   "op": "barbacas",
+   "pontos": [
+    [
+     960,
+     700
+    ],
+    [
+     960,
+     950
+    ],
+    [
+     300,
+     1000
+    ]
+   ]
+  },
+  {
+   "op": "canaleta",
+   "linha": [
+    [
+     0,
+     1190
+    ],
+    [
+     1080,
+     1175
+    ]
+   ]
+  }
+ ],
+ "svg_render": "<text class='rot' x='540' y='560' text-anchor='middle'>TELA METÁLICA COM CHUMBADORES</text><path class='t fino' d='M960,725 V880'/><text class='rot' x='940' y='900' text-anchor='end'>DRENOS</text><text class='rot' x='540' y='1150' text-anchor='middle'>CANALETA DE PÉ</text>",
+ "cta": {
+  "titulo": "Tem rocha fraturada junto à *via*?",
+  "texto": "Nossa equipe identifica os blocos instáveis e projeta a estabilização do talude.",
+  "palavra": "TALUDE"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um paredão de rocha com vegetação junto à via. Na leitura geológica, as fraturas delimitam blocos que podem se soltar, a vegetação cresce dentro das fraturas e há sinais de percolação de água na face.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém responsável por vias, condomínios ou obras junto a encostas rochosas? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+}

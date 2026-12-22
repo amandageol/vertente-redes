@@ -1,0 +1,92 @@
+{
+ "svg2": "<path class='t' d='M60,620 C250,700 450,690 600,640 S900,520 1080,470'/><text class='rot' x='540' y='450' text-anchor='middle'>SOLO E VEGETAÇÃO EM BALANÇO NA CRISTA</text><path class='t' d='M300,760 V1000 m-16,-20 l16,22 l16,-22'/><path class='t' d='M640,720 V960 m-16,-20 l16,22 l16,-22'/><path class='t' d='M900,650 V890 m-16,-20 l16,22 l16,-22'/><text class='rot' x='640' y='1060' text-anchor='middle'>SULCOS DE EROSÃO NA FACE</text>",
+ "svg3": "<path class='t' d='M0,615 C250,695 450,695 600,650 S900,525 1080,475'/><path class='t' d='M0,640 C250,720 450,720 600,675 S900,550 1080,500'/><path class='t tr fino' d='M0,930 L1080,820'/><g opacity='.6'><path class='t fino' d='M0,760 H1080 M0,1060 H1080 M200,700 V1150 M450,700 V1150 M700,640 V1150 M950,560 V1150'/></g><text class='rot' x='300' y='580' text-anchor='middle'>CANALETA DE CRISTA</text><text class='rot' x='760' y='800' text-anchor='middle'>BERMA COM CANALETA</text><text class='rot' x='540' y='1110' text-anchor='middle'>PROTEÇÃO SUPERFICIAL</text>",
+ "render_ops": [
+  {
+   "op": "grama",
+   "poly": [
+    [
+     0,
+     615
+    ],
+    [
+     250,
+     695
+    ],
+    [
+     450,
+     695
+    ],
+    [
+     600,
+     650
+    ],
+    [
+     900,
+     525
+    ],
+    [
+     1080,
+     475
+    ],
+    [
+     1080,
+     1350
+    ],
+    [
+     0,
+     1350
+    ]
+   ]
+  },
+  {
+   "op": "canaleta",
+   "linha": [
+    [
+     0,
+     622
+    ],
+    [
+     250,
+     702
+    ],
+    [
+     450,
+     702
+    ],
+    [
+     600,
+     657
+    ],
+    [
+     900,
+     532
+    ],
+    [
+     1080,
+     482
+    ]
+   ]
+  },
+  {
+   "op": "canaleta",
+   "linha": [
+    [
+     0,
+     935
+    ],
+    [
+     1080,
+     825
+    ]
+   ]
+  }
+ ],
+ "svg_render": "<path class='t fino' d='M300,590 V640'/><text class='rot' x='300' y='575' text-anchor='middle'>CANALETA DE CRISTA</text><path class='t fino' d='M760,815 V860'/><text class='rot' x='760' y='800' text-anchor='middle'>BERMA COM CANALETA</text><text class='rot' x='540' y='1080' text-anchor='middle'>TALUDE RETALUDADO E REVEGETADO</text>",
+ "cta": {
+  "titulo": "A crista do seu talude está em *balanço*?",
+  "texto": "Nossa equipe avalia a estabilidade e define o retaludamento, a drenagem e a proteção da face.",
+  "palavra": "TALUDE"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um corte com vegetação no topo. Na leitura geológica, o solo e a vegetação da crista estão em balanço sobre a face, e a água que escoa da crista abre sulcos de erosão no solo e na rocha alterada.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém com um corte assim no terreno? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+}

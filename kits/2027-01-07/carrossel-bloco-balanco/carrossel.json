@@ -1,0 +1,117 @@
+{
+ "svg2": "<path class='t' d='M460,200 L840,180 L860,340 L800,660 L660,680 L520,500 Z'/><text class='rot' x='650' y='140' text-anchor='middle'>BLOCO EM BALANÇO</text><path class='t tr fino' d='M360,440 C420,560 560,600 660,680'/><text class='rot' x='330' y='620' text-anchor='middle'>BASE ERODIDA</text><ellipse class='t fino' cx='920' cy='700' rx='150' ry='170'/><text class='rot' x='1060' y='920' text-anchor='end'>MATERIAL DESPRENDIDO</text><path class='t fino' d='M0,820 L1080,900'/><text class='rot' x='160' y='880' text-anchor='middle'>BERMA</text>",
+ "svg3": "<path class='t' d='M460,200 L840,180 L860,340 L860,700 L660,720 L430,560 L400,420 Z'/><circle class='t fino' cx='560' cy='290' r='10'/><circle class='t fino' cx='680' cy='290' r='10'/><circle class='t fino' cx='800' cy='290' r='10'/><circle class='t fino' cx='560' cy='420' r='10'/><circle class='t fino' cx='680' cy='420' r='10'/><circle class='t fino' cx='800' cy='420' r='10'/><circle class='t fino' cx='560' cy='550' r='10'/><circle class='t fino' cx='680' cy='550' r='10'/><circle class='t fino' cx='800' cy='550' r='10'/><circle class='t fino' cx='620' cy='650' r='10'/><circle class='t fino' cx='740' cy='660' r='10'/><path class='t' d='M0,830 L1080,910 M0,856 L1080,936'/><text class='rot' x='560' y='140' text-anchor='middle'>SOLO GRAMPEADO COM CONCRETO PROJETADO</text><text class='rot' x='300' y='800' text-anchor='middle'>CANALETA NA BERMA</text>",
+ "render_ops": [
+  {
+   "op": "concreto",
+   "poly": [
+    [
+     460,
+     200
+    ],
+    [
+     840,
+     180
+    ],
+    [
+     860,
+     340
+    ],
+    [
+     860,
+     700
+    ],
+    [
+     660,
+     720
+    ],
+    [
+     430,
+     560
+    ],
+    [
+     400,
+     420
+    ]
+   ],
+   "juntas": false,
+   "cor": [
+    160,
+    154,
+    144
+   ],
+   "luz": true,
+   "borda": true
+  },
+  {
+   "op": "barbacas",
+   "pontos": [
+    [
+     560,
+     290
+    ],
+    [
+     680,
+     290
+    ],
+    [
+     800,
+     290
+    ],
+    [
+     560,
+     420
+    ],
+    [
+     680,
+     420
+    ],
+    [
+     800,
+     420
+    ],
+    [
+     560,
+     550
+    ],
+    [
+     680,
+     550
+    ],
+    [
+     800,
+     550
+    ],
+    [
+     620,
+     650
+    ],
+    [
+     740,
+     660
+    ]
+   ]
+  },
+  {
+   "op": "canaleta",
+   "linha": [
+    [
+     0,
+     826
+    ],
+    [
+     1080,
+     906
+    ]
+   ],
+   "largura": 28
+  }
+ ],
+ "svg_render": "<text class='rot' x='560' y='140' text-anchor='middle'>SOLO GRAMPEADO COM CONCRETO PROJETADO</text><text class='rot' x='880' y='460' text-anchor='start'>DRENOS</text><text class='rot' x='300' y='800' text-anchor='middle'>CANALETA NA BERMA</text>",
+ "cta": {
+  "titulo": "Tem um bloco em *balanço* no seu talude?",
+  "texto": "Nossa equipe avalia o risco e define a estabilização do talude.",
+  "palavra": "TALUDE"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um corte de estrada com vegetação. Na leitura geológica, um bloco de material está em balanço porque a base foi erodida, há material desprendido ao lado e a berma recebe o que cai do talude. Uma das soluções possíveis é o solo grampeado com concreto projetado e drenos, associado à drenagem da berma.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém responsável por estradas ou cortes de terreno? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+}

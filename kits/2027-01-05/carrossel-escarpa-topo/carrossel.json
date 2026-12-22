@@ -1,0 +1,110 @@
+{
+ "svg2": "<path class='t' d='M0,95 C300,75 600,115 1080,140'/><text class='rot' x='540' y='200' text-anchor='middle'>ESCARPA JUNTO ÀS EDIFICAÇÕES</text><path class='t tr fino' d='M20,150 L1050,175 L1040,520 L700,660 L300,560 L20,520 Z'/><text class='rot' x='500' y='420' text-anchor='middle'>LONAS RASGADAS</text><path class='t' d='M300,720 L320,960 m-19,-17 l19,19 l13,-24'/><path class='t' d='M520,740 L540,980 m-19,-17 l19,19 l13,-24'/><text class='rot' x='420' y='1060' text-anchor='middle'>SOLO EXPOSTO</text><text class='rot' x='930' y='850' text-anchor='middle'>VEGETAÇÃO PRESERVADA</text>",
+ "svg3": "<path class='t' d='M0,100 L1080,140 L1080,330 L0,300 Z'/><g opacity='.6'><path class='t fino' d='M0,500 H700 M0,700 H700 M0,900 H780 M0,1100 H800 M150,300 V1340 M350,300 V1340 M550,310 V1340'/></g><path class='t' d='M610,330 L650,1340 M640,330 L680,1340'/><text class='rot' x='540' y='235' text-anchor='middle'>CONTENÇÃO NO TOPO</text><text class='rot' x='600' y='1000' text-anchor='end'>DESCIDA D’ÁGUA</text><text class='rot' x='300' y='800' text-anchor='middle'>REVEGETAÇÃO</text>",
+ "render_ops": [
+  {
+   "op": "concreto",
+   "poly": [
+    [
+     0,
+     95
+    ],
+    [
+     1080,
+     135
+    ],
+    [
+     1080,
+     330
+    ],
+    [
+     0,
+     300
+    ]
+   ]
+  },
+  {
+   "op": "barbacas",
+   "pontos": [
+    [
+     120,
+     270
+    ],
+    [
+     300,
+     276
+    ],
+    [
+     480,
+     282
+    ],
+    [
+     660,
+     288
+    ],
+    [
+     840,
+     294
+    ],
+    [
+     1000,
+     300
+    ]
+   ]
+  },
+  {
+   "op": "grama",
+   "poly": [
+    [
+     0,
+     300
+    ],
+    [
+     1080,
+     330
+    ],
+    [
+     1080,
+     460
+    ],
+    [
+     660,
+     700
+    ],
+    [
+     800,
+     900
+    ],
+    [
+     820,
+     1350
+    ],
+    [
+     0,
+     1350
+    ]
+   ]
+  },
+  {
+   "op": "escada",
+   "linha": [
+    [
+     625,
+     335
+    ],
+    [
+     665,
+     1345
+    ]
+   ],
+   "largura": 34
+  }
+ ],
+ "svg_render": "<text class='rot' x='540' y='235' text-anchor='middle'>CONTENÇÃO COM DRENOS NO TOPO</text><text class='rot' x='610' y='1000' text-anchor='end'>DESCIDA D’ÁGUA EM DEGRAUS</text><text class='rot' x='300' y='800' text-anchor='middle'>TALUDE REVEGETADO</text>",
+ "cta": {
+  "titulo": "A encosta perto da sua obra já *deslizou*?",
+  "texto": "Nossa equipe investiga a causa e projeta a contenção e a drenagem.",
+  "palavra": "TALUDE"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, uma encosta de terra com lonas rasgadas. Na leitura geológica, a escarpa do deslizamento chegou junto às edificações do topo, as lonas eram uma proteção provisória e o solo exposto segue sujeito à erosão.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém que mora ou constrói perto de uma encosta assim? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+}

@@ -1,0 +1,45 @@
+{
+ "svg2": "<rect class='t fino' x='525' y='585' width='165' height='290' rx='14'/><path class='t fino' d='M610,880 L640,985'/><text class='rot' x='640' y='1015' text-anchor='middle'>REVESTIMENTO DO POÇO</text><ellipse class='t tr fino' cx='600' cy='880' rx='240' ry='85'/><text class='rot' x='600' y='1080' text-anchor='middle'>SOLO E VEGETAÇÃO JUNTO À BOCA</text><path class='t tr fino' d='M690,480 L1080,600'/><text class='rot' x='700' y='420' text-anchor='middle'>LAJE NÃO ENVOLVE O REVESTIMENTO</text>",
+ "svg3": "<path class='t' d='M330,770 L820,750 L880,960 L300,980 Z'/><g opacity='.6'><path class='t fino' d='M420,766 L400,976 M520,762 L510,973 M720,754 L740,966 M330,870 L850,855'/></g><text class='rot' x='590' y='1060' text-anchor='middle'>LAJE DE PROTEÇÃO SANITÁRIA</text>",
+ "render_ops": [
+  {
+   "op": "concreto",
+   "poly": [
+    [
+     330,
+     770
+    ],
+    [
+     820,
+     750
+    ],
+    [
+     880,
+     960
+    ],
+    [
+     300,
+     980
+    ]
+   ],
+   "juntas": false,
+   "frente": 26
+  },
+  {
+   "op": "colar",
+   "caixa": [
+    525,
+    560,
+    665,
+    860
+   ]
+  }
+ ],
+ "svg_render": "<text class='rot' x='590' y='1070' text-anchor='middle'>LAJE DE PROTEÇÃO SANITÁRIA</text>",
+ "cta": {
+  "titulo": "A boca do seu poço está *protegida*?",
+  "texto": "Nossa equipe avalia o poço e orienta a proteção sanitária e a regularização.",
+  "palavra": "POÇO"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, a boca de um poço com a tubulação de saída. Na leitura técnica, o revestimento está cercado de solo e vegetação, e a laje existente não envolve a boca do poço.\n\nA laje de proteção sanitária ao redor do revestimento evita que a água superficial escoe para dentro do poço e contamine o aquífero. A ABNT NBR 12244 trata da construção de poço tubular para captação de água subterrânea, incluindo a proteção sanitária.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém que usa água de poço? Mande este post para essa pessoa.\n\nComente POÇO e enviaremos, por mensagem direta, o checklist \"Seu poço está regular?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#ÁguaSubterrânea #Poços #QualidadeDaÁgua"
+}

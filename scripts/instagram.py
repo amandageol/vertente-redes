@@ -65,7 +65,10 @@ def publicar(manifesto, confirmo):
     if tipo == "carrossel":
         filhos = []
         for u in midias:
-            c = api("POST", f"{IG_ID}/media", image_url=u, is_carousel_item="true")["id"]
+            if u.lower().endswith((".mp4", ".mov")):
+                c = api("POST", f"{IG_ID}/media", media_type="VIDEO", video_url=u, is_carousel_item="true")["id"]
+            else:
+                c = api("POST", f"{IG_ID}/media", image_url=u, is_carousel_item="true")["id"]
             esperar(c); filhos.append(c)
         pai = api("POST", f"{IG_ID}/media", media_type="CAROUSEL",
                   children=",".join(filhos), caption=legenda)["id"]
