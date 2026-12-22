@@ -100,11 +100,11 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox
 <rect x="38" y="30" width="{W-60}" height="{H-60}" rx="34" fill="#F3EFE6"/>
 <rect x="38" y="30" width="{W-60}" height="{H-60}" rx="34" filter="url(#paper)"/>
 <g fill="none" stroke="#214215" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
-<text x="95" y="175" class="big">MESMO PRÉDIO,</text>
-<text x="95" y="285" class="big">MESMO TERRENO.</text>
-<text x="95" y="395" class="big">A DIFERENÇA ESTÁ</text>
-<text x="95" y="525" class="big">NA SONDAGEM.</text>
-<path d="M95,548 Q400,540 720,550" />
+<text x="95" y="175" class="big">ECONOMIZEI NA</text>
+<text x="95" y="285" class="big">SONDAGEM.</text>
+<text x="95" y="395" class="big">GASTEI NO</text>
+<text x="95" y="525" class="big">REFORÇO.</text>
+<path d="M95,548 Q320,540 560,550" />
 <path d="M150,600 Q540,592 960,600" />
 {L}{R}
 </g>
