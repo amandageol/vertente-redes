@@ -20,7 +20,7 @@ svg .fino{stroke-width:2.4}svg .tr{stroke-dasharray:14 12}
 .n{position:absolute;left:40px;top:44px;color:#F3EFE6;font:600 26px Inter;background:rgba(33,66,21,.7);padding:6px 16px;border-radius:30px}
 </style></head><body><div class="f"></div>
 <svg viewBox="0 0 1080 1350" width="1080" height="1350">${s.svg || ''}</svg>
-<div class="lg"><img src="${logo}"></div><div class="n">${s.n}/${cfg.slides.length}</div>
+<div class="lg"><img src="${logo}"></div><div class="n">${s.num || s.n}/${cfg.total || cfg.slides.length}</div>
 <div class="tx">${s.texto.replace(s.destaque, `<i>${s.destaque}</i>`)}</div>
 <script>
 const tr=[...document.querySelectorAll('svg .t')];tr.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1;p.style.strokeDasharray=p.classList.contains('tr')?'14 12':L;p.dataset.L=L});
