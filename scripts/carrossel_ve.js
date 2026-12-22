@@ -1,7 +1,7 @@
 // Carrossel "Como você vê / Como a geóloga vê / Como fica com o projeto" (1080x1350).
 // Uso: node scripts/carrossel_ve.js config.json pasta_saida
 // config: {"foto": "base.jpg", "slides": [{"texto": "COMO VOCÊ VÊ", "destaque": "VÊ", "svg": "<path .../>", "animar": false}, ...]}
-// Cada slide gera slide-N.jpg; com "animar": true também slide-N.mp4 (traços desenhados em 2,5 s e 2 s parados).
+// Cada slide gera slide-N.jpg; com "animar": true também slide-N-mudo.mp4 (traços começam no primeiro quadro; "quadros" = duração do desenho, padrão 45 = 1,5 s; "parado" = quadros parados no fim, padrão 75).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
 const [, , cfgPath, out] = process.argv; const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const b64 = f => fs.readFileSync(f).toString('base64');
@@ -22,22 +22,22 @@ svg .fino{stroke-width:2.4}svg .tr{stroke-dasharray:14 12}
 <svg viewBox="0 0 1080 1350" width="1080" height="1350">${s.svg || ''}</svg>
 <div class="lg"><img src="${logo}"></div><div class="n">${s.num || s.n}/${cfg.total || cfg.slides.length}</div>
 <div class="tx">${s.texto.replace(s.destaque, `<i>${s.destaque}</i>`)}</div>
-<script>
+<script>{
 const tr=[...document.querySelectorAll('svg .t')];tr.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1;p.style.strokeDasharray=p.classList.contains('tr')?'14 12':L;p.dataset.L=L});
 const rot=[...document.querySelectorAll('svg .rot, svg .fx')];
-window.prog=t=>{tr.forEach((p,i)=>{const a=Math.min(1,Math.max(0,(t*tr.length-i*0.6)/1.2));if(p.classList.contains('tr')){p.style.opacity=a>0?1:0;p.style.clipPath='inset(0 '+(100-a*100)+'% 0 0)'}else p.style.strokeDashoffset=p.dataset.L*(1-a)});
-rot.forEach(r=>r.style.opacity=Math.min(1,Math.max(0,(t-0.55)/0.3)))};window.prog(1);
+window.prog=t=>{tr.forEach((p,i)=>{const a=Math.min(1,Math.max(0,(t-i*0.04)/0.55));if(p.classList.contains('tr')){p.style.opacity=a>0?1:0;p.style.clipPath='inset(0 '+(100-a*100)+'% 0 0)'}else p.style.strokeDashoffset=p.dataset.L*(1-a)});
+rot.forEach(r=>r.style.opacity=Math.min(1,Math.max(0,(t-0.45)/0.3)))};window.prog(1);}
 </script></body></html>`;
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } }); p.on('pageerror', e => console.error('ERRO NA PÁGINA:', e.message));
   for (let i = 0; i < cfg.slides.length; i++) {
     const s = { ...cfg.slides[i], n: i + 1 };
     await p.setContent(pagina(s)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(out, `slide-${i + 1}.jpg`), type: 'jpeg', quality: 92 });
     if (s.animar) {
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-movflags', '+faststart', path.join(out, `slide-${i + 1}-mudo.mp4`)]);
-      const N = 75, H = 60;
-      for (let f = 0; f < N + H; f++) { await p.evaluate(t => window.prog(t), Math.min(1, f / N)); ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: 90 })); }
+      const N = s.quadros || 45, H = s.parado ?? 75;
+      for (let f = 0; f < N + H; f++) { await p.evaluate(t => new Promise(r => { window.prog(t); requestAnimationFrame(() => requestAnimationFrame(r)); }), Math.min(1, f / N)); ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: 90 })); }
       ff.stdin.end(); await new Promise(r => ff.on('close', r));
     }
   }
