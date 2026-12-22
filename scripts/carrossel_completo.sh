@@ -8,7 +8,7 @@ import json, sys
 k, t = sys.argv[1], sys.argv[2]; c = json.load(open(f"{k}/carrossel.json", encoding="utf-8"))
 json.dump(c["render_ops"], open(f"{t}/ops.json", "w"), ensure_ascii=False)
 json.dump({"foto": f"{k}/base.jpg", "slides": [
-  {"texto": "COMO VOCÊ VÊ", "destaque": "VÊ"},
+  {"texto": "COMO VOCÊ VÊ", "destaque": "VÊ", "dica": True},
   {"texto": "COMO A GEÓLOGA VÊ", "destaque": "GEÓLOGA", "animar": True, "quadros": 45, "parado": 75, "svg": c["svg2"]},
   {"texto": "COMO FICA COM O PROJETO", "destaque": "PROJETO", "animar": True, "quadros": 24, "parado": 6, "svg": c["svg3"]}]},
   open(f"{t}/a.json", "w"), ensure_ascii=False)
