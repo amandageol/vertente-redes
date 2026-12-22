@@ -1,0 +1,45 @@
+// Carrossel "Como você vê / Como a geóloga vê / Como fica com o projeto" (1080x1350).
+// Uso: node scripts/carrossel_ve.js config.json pasta_saida
+// config: {"foto": "base.jpg", "slides": [{"texto": "COMO VOCÊ VÊ", "destaque": "VÊ", "svg": "<path .../>", "animar": false}, ...]}
+// Cada slide gera slide-N.jpg; com "animar": true também slide-N.mp4 (traços desenhados em 2,5 s e 2 s parados).
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
+const [, , cfgPath, out] = process.argv; const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const b64 = f => fs.readFileSync(f).toString('base64');
+const foto = 'data:image/jpeg;base64,' + b64(cfg.foto);
+const logo = 'data:image/png;base64,' + b64(path.join(__dirname, '..', 'assets', 'logo.png'));
+fs.mkdirSync(out, { recursive: true });
+const pagina = s => `<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0}body{width:1080px;height:1350px;overflow:hidden;background:#214215;font-family:Inter}
+.f{position:absolute;inset:0;background:url(${foto}) center/cover}
+svg{position:absolute;inset:0}svg .t{fill:none;stroke:#F3EFE6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.65))}
+svg .fino{stroke-width:2.4}svg .tr{stroke-dasharray:14 12}
+.rot{font:600 27px Inter;letter-spacing:1.5px;fill:#F3EFE6;paint-order:stroke;stroke:rgba(20,30,15,.75);stroke-width:5px}
+.tx{position:absolute;left:0;right:0;top:1200px;text-align:center;color:#F3EFE6;font:800 44px Inter;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.tx i{font-style:italic;color:#F3EFE6;background:#9E703C;padding:0 12px;border-radius:8px}
+.lg{position:absolute;right:36px;top:36px;background:rgba(243,239,230,.92);border-radius:16px;padding:10px 16px}.lg img{height:54px;display:block}
+.n{position:absolute;left:40px;top:44px;color:#F3EFE6;font:600 26px Inter;background:rgba(33,66,21,.7);padding:6px 16px;border-radius:30px}
+</style></head><body><div class="f"></div>
+<svg viewBox="0 0 1080 1350" width="1080" height="1350">${s.svg || ''}</svg>
+<div class="lg"><img src="${logo}"></div><div class="n">${s.n}/${cfg.slides.length}</div>
+<div class="tx">${s.texto.replace(s.destaque, `<i>${s.destaque}</i>`)}</div>
+<script>
+const tr=[...document.querySelectorAll('svg .t')];tr.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1;p.style.strokeDasharray=p.classList.contains('tr')?'14 12':L;p.dataset.L=L});
+const rot=[...document.querySelectorAll('svg .rot, svg .fx')];
+window.prog=t=>{tr.forEach((p,i)=>{const a=Math.min(1,Math.max(0,(t*tr.length-i*0.6)/1.2));if(p.classList.contains('tr')){p.style.opacity=a>0?1:0;p.style.clipPath='inset(0 '+(100-a*100)+'% 0 0)'}else p.style.strokeDashoffset=p.dataset.L*(1-a)});
+rot.forEach(r=>r.style.opacity=Math.min(1,Math.max(0,(t-0.55)/0.3)))};window.prog(1);
+</script></body></html>`;
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+  for (let i = 0; i < cfg.slides.length; i++) {
+    const s = { ...cfg.slides[i], n: i + 1 };
+    await p.setContent(pagina(s)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+    await p.screenshot({ path: path.join(out, `slide-${i + 1}.jpg`), type: 'jpeg', quality: 92 });
+    if (s.animar) {
+      const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-movflags', '+faststart', path.join(out, `slide-${i + 1}-mudo.mp4`)]);
+      const N = 75, H = 60;
+      for (let f = 0; f < N + H; f++) { await p.evaluate(t => window.prog(t), Math.min(1, f / N)); ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: 90 })); }
+      ff.stdin.end(); await new Promise(r => ff.on('close', r));
+    }
+  }
+  await b.close();
+})();
