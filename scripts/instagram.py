@@ -62,6 +62,7 @@ def publicar(manifesto, confirmo):
     if not confirmo:
         print("SIMULAÇÃO: nada foi publicado. Use --confirmo após a aprovação da Amanda.")
         return
+    extra = {"collaborators": json.dumps(m["colaboradores"])} if m.get("colaboradores") else {}
     if tipo == "carrossel":
         filhos = []
         for u in midias:
@@ -71,9 +72,9 @@ def publicar(manifesto, confirmo):
                 c = api("POST", f"{IG_ID}/media", image_url=u, is_carousel_item="true")["id"]
             esperar(c); filhos.append(c)
         pai = api("POST", f"{IG_ID}/media", media_type="CAROUSEL",
-                  children=",".join(filhos), caption=legenda)["id"]
+                  children=",".join(filhos), caption=legenda, **extra)["id"]
     elif tipo == "imagem":
-        pai = api("POST", f"{IG_ID}/media", image_url=midias[0], caption=legenda)["id"]
+        pai = api("POST", f"{IG_ID}/media", image_url=midias[0], caption=legenda, **extra)["id"]
     elif tipo == "story":
         campo = "video_url" if midias[0].lower().endswith((".mp4", ".mov")) else "image_url"
         pai = api("POST", f"{IG_ID}/media", media_type="STORIES", **{campo: midias[0]})["id"]
@@ -86,7 +87,7 @@ def publicar(manifesto, confirmo):
     elif tipo == "reel":
         pai = api("POST", f"{IG_ID}/media", media_type="REELS", video_url=midias[0],
                   caption=legenda, share_to_feed="true",
-                  thumb_offset=str(m.get("capa_ms", 0)))["id"]
+                  thumb_offset=str(m.get("capa_ms", 0)), **extra)["id"]
     else:
         sys.exit(f"Tipo desconhecido: {tipo}")
     esperar(pai)
