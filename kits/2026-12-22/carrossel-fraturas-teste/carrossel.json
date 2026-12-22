@@ -1,0 +1,12 @@
+{
+ "svg2": "<path class='t' d='M26,328 L170,1211'/><path class='t' d='M210,112 L448,1067'/><path class='t' d='M513,88 L847,1305'/><text class='rot' x='540' y='70' text-anchor='middle'>FAMÍLIA DE FRATURAS PARALELAS</text><text class='rot' x='600' y='640' text-anchor='start'>MESMA DIREÇÃO</text>",
+ "svg3": "<path class='t' d='M26,328 L170,1211'/><path class='t' d='M210,112 L448,1067'/><path class='t' d='M513,88 L847,1305'/><circle class='t' cx='774' cy='1037' r='42'/><path class='t fino' d='M774,982 V1092 M719,1037 H829'/><text class='rot' x='330' y='620' text-anchor='middle'>ZONA FRATURADA</text><text class='rot' x='700' y='1130' text-anchor='middle'>PONTO LOCADO PARA O POÇO</text>",
+ "render_ops": [],
+ "svg_render": "<path class='t' d='M26,328 L170,1211'/><path class='t' d='M210,112 L448,1067'/><path class='t' d='M513,88 L847,1305'/><circle class='t' cx='774' cy='1037' r='42'/><path class='t fino' d='M774,982 V1092 M719,1037 H829'/><text class='rot' x='700' y='1130' text-anchor='middle'>PONTO LOCADO PARA O POÇO</text><text class='rot' x='700' y='1170' text-anchor='middle'>NA ZONA FRATURADA</text>",
+ "cta": {
+  "titulo": "Vai perfurar um poço sem *locação*?",
+  "texto": "Nossa equipe faz o estudo geológico e indica o ponto com maior potencial de água.",
+  "palavra": "POÇO"
+ },
+ "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um afloramento de rocha com uma caderneta de campo. Na leitura geológica, há uma família de fraturas paralelas, com a mesma direção.\n\nEm rochas cristalinas, a água subterrânea circula principalmente por fraturas abertas e conectadas. Na locação de um poço, a direção e a densidade das fraturas orientam a escolha do ponto, junto com o mapeamento geológico e, quando necessário, métodos geofísicos.\n\nO ponto mostrado na terceira imagem é ilustrativo: a locação depende do mapeamento geológico e da avaliação do local.\n\nConhece alguém que vai perfurar um poço? Mande este post para essa pessoa.\n\nComente POÇO e enviaremos, por mensagem direta, o checklist \"Seu poço está regular?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#ÁguaSubterrânea #Poços #Geologia"
+}
