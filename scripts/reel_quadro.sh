@@ -1,0 +1,11 @@
+#!/bin/bash
+# Reel de quadro parado: 8 s da imagem + logo animada, trilha padrão a -3 dB.
+# Uso: scripts/reel_quadro.sh imagem.jpg saida.mp4
+set -e
+IMG="$1"; OUT="$2"; R=$(cd "$(dirname "$0")/.." && pwd)
+T=$(mktemp -d)
+ffmpeg -v error -y -loop 1 -framerate 30 -t 8 -i "$IMG" -i "$R/assets/outro-logo-animada.mp4" -filter_complex "[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2:color=0x3E7028,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -c:v libx264 -crf 20 -preset veryfast -r 30 "$T/v.mp4"
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$T/v.mp4")
+ffmpeg -v error -y -i /home/user/vertente-banco/trilha-padrao-reels.m4a -af "atrim=0:$D,volume=-3dB,afade=t=in:d=0.4,afade=t=out:st=$(echo "$D-1.5"|bc):d=1.5,alimiter=limit=0.89" -c:a aac -b:a 192k -ar 48000 "$T/a.m4a"
+ffmpeg -v error -y -i "$T/v.mp4" -i "$T/a.m4a" -c copy -shortest -movflags +faststart "$OUT"
+rm -rf "$T"
