@@ -85,8 +85,27 @@
  "svg_render": "<path class='t fino' d='M300,590 V640'/><text class='rot' x='300' y='575' text-anchor='middle'>CANALETA DE CRISTA</text><path class='t fino' d='M760,815 V860'/><text class='rot' x='760' y='800' text-anchor='middle'>BERMA COM CANALETA</text><text class='rot' x='540' y='1080' text-anchor='middle'>TALUDE RETALUDADO E REVEGETADO</text>",
  "cta": {
   "titulo": "A crista do seu talude está em *balanço*?",
-  "texto": "Nossa equipe avalia a estabilidade e define o retaludamento, a drenagem e a proteção da face.",
+  "texto": "Quais sinais o seu talude já dá? Receba o nosso checklist e confira.",
   "palavra": "TALUDE"
  },
- "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um corte com vegetação no topo. Na leitura geológica, o solo e a vegetação da crista estão em balanço sobre a face, e a água que escoa da crista abre sulcos de erosão no solo e na rocha alterada.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém com um corte assim no terreno? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+ "legenda": "A vegetação cobre o topo deste corte. A crista está firme?\n\nO solo e a vegetação da crista estão em balanço sobre a face, e a água que escoa da crista abre sulcos de erosão no solo e na rocha alterada.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém com um corte assim no terreno? Mande este post para essa pessoa.\n\nQuais sinais o seu talude já dá? Comente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando há uma rodovia no pé do talude? No próximo carrossel.\n\n#Taludes #Geotecnia #Engenharia",
+ "frases": {
+  "abertura": {
+   "texto": "<small>A vegetação cobre o topo deste corte.</small>A crista está firme?",
+   "destaque": "firme?",
+   "topo": 800
+  },
+  "drible": {
+   "texto": "A crista está em balanço. A água abre sulcos logo abaixo.",
+   "destaque": "em balanço."
+  },
+  "gancho": {
+   "texto": "Como estabilizar esta crista?",
+   "destaque": "estabilizar"
+  },
+  "ganho": {
+   "texto": "Crista protegida, água conduzida.",
+   "destaque": "água conduzida."
+  }
+ }
 }

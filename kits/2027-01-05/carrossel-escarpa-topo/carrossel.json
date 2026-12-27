@@ -103,8 +103,27 @@
  "svg_render": "<text class='rot' x='540' y='235' text-anchor='middle'>CONTENÇÃO COM DRENOS NO TOPO</text><text class='rot' x='610' y='1000' text-anchor='end'>DESCIDA D’ÁGUA EM DEGRAUS</text><text class='rot' x='300' y='800' text-anchor='middle'>TALUDE REVEGETADO</text>",
  "cta": {
   "titulo": "A encosta perto da sua obra já *deslizou*?",
-  "texto": "Nossa equipe investiga a causa e projeta a contenção e a drenagem.",
+  "texto": "Quais sinais o seu talude já dá? Receba o nosso checklist e confira.",
   "palavra": "TALUDE"
  },
- "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, uma encosta de terra com lonas rasgadas. Na leitura geológica, a escarpa do deslizamento chegou junto às edificações do topo, as lonas eram uma proteção provisória e o solo exposto segue sujeito à erosão.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém que mora ou constrói perto de uma encosta assim? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+ "legenda": "Há edificações no topo desta encosta. O terreno ainda dá apoio?\n\nA escarpa do deslizamento chegou junto às edificações do topo, as lonas eram uma proteção provisória e o solo exposto segue sujeito à erosão.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém que mora ou constrói perto de uma encosta assim? Mande este post para essa pessoa.\n\nQuais sinais o seu talude já dá? Comente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando a base do talude é erodida? No próximo carrossel.\n\n#Taludes #Geotecnia #Engenharia",
+ "frases": {
+  "abertura": {
+   "texto": "<small>Há edificações no topo desta encosta.</small>O terreno ainda dá apoio?",
+   "destaque": "apoio?",
+   "topo": 740
+  },
+  "drible": {
+   "texto": "A escarpa chegou junto às edificações. A lona era provisória.",
+   "destaque": "junto às edificações."
+  },
+  "gancho": {
+   "texto": "Como proteger o topo da encosta?",
+   "destaque": "proteger"
+  },
+  "ganho": {
+   "texto": "Topo contido, água conduzida.",
+   "destaque": "água conduzida."
+  }
+ }
 }

@@ -57,8 +57,27 @@
  "svg_render": "<text class='rot' x='330' y='265' text-anchor='middle'>CANALETA DE CRISTA</text><text class='rot' x='540' y='780' text-anchor='middle'>PROTEÇÃO SUPERFICIAL E REVEGETAÇÃO</text>",
  "cta": {
   "titulo": "A chuva está abrindo *sulcos* no seu corte?",
-  "texto": "Nossa equipe projeta a drenagem e a proteção superficial do talude.",
+  "texto": "Quais sinais o seu talude já dá? Receba o nosso checklist e confira.",
   "palavra": "TALUDE"
  },
- "legenda": "Como você vê. Como a geóloga vê. Como fica com o projeto.\n\nNa primeira imagem, um corte de estrada com grama no topo. Na leitura geológica, a água que vem da crista escoa pela face sem proteção e abre sulcos de erosão, que tendem a se aprofundar a cada chuva.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém com um corte de terreno exposto à chuva? Mande este post para essa pessoa.\n\nComente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#Taludes #Geotecnia #Engenharia"
+ "legenda": "A água escoa pela face deste corte. São só marcas de chuva?\n\nA água que vem da crista escoa pela face sem proteção e abre sulcos de erosão, que tendem a se aprofundar a cada chuva.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém com um corte de terreno exposto à chuva? Mande este post para essa pessoa.\n\nQuais sinais o seu talude já dá? Comente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando há edificações no topo da encosta? No próximo carrossel.\n\n#Taludes #Geotecnia #Engenharia",
+ "frases": {
+  "abertura": {
+   "texto": "<small>A água escoa pela face deste corte.</small>São só marcas de chuva?",
+   "destaque": "chuva?",
+   "topo": 840
+  },
+  "drible": {
+   "texto": "São sulcos de erosão. Tendem a se aprofundar a cada chuva.",
+   "destaque": "sulcos de erosão."
+  },
+  "gancho": {
+   "texto": "O que interrompe esse processo?",
+   "destaque": "interrompe"
+  },
+  "ganho": {
+   "texto": "Água desviada, face protegida.",
+   "destaque": "face protegida."
+  }
+ }
 }
