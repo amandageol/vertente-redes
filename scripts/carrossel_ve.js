@@ -1,6 +1,7 @@
 // Carrossel "Como você vê / Como a geóloga vê / Como fica com o projeto" (1080x1350).
 // Uso: node scripts/carrossel_ve.js config.json pasta_saida
 // config: {"foto": "base.jpg", "slides": [{"texto": "COMO VOCÊ VÊ", "destaque": "VÊ", "svg": "<path .../>", "animar": false}, ...]}
+// "classe": "gr" (pergunta grande de abertura) ou "fr" (frase em caixa no rodapé); sem ela, título curto padrão.
 // Cada slide gera slide-N.jpg; com "animar": true também slide-N-mudo.mp4 (traços começam no primeiro quadro; "quadros" = duração do desenho, padrão 45 = 1,5 s; "parado" = quadros parados no fim, padrão 75).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
 const [, , cfgPath, out] = process.argv; const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
@@ -16,13 +17,16 @@ svg .fino{stroke-width:3.6}svg .tr{stroke-dasharray:14 12}
 .rot{font:700 27px Inter;letter-spacing:1.2px;fill:#F3EFE6;paint-order:stroke;stroke:rgba(16,28,12,.92);stroke-width:9px;stroke-linejoin:round}
 .tx{position:absolute;left:0;right:0;top:1200px;text-align:center;color:#F3EFE6;font:800 44px Inter;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .tx i{font-style:italic;color:#F3EFE6;background:#9E703C;padding:0 12px;border-radius:8px}
+.fr{position:absolute;left:50px;right:50px;bottom:64px;text-align:center;color:#F3EFE6;font:800 46px/1.28 Inter;background:rgba(16,28,12,.84);border-radius:22px;padding:24px 34px}
+.gr{position:absolute;left:60px;right:60px;top:430px;color:#F3EFE6;font:800 78px/1.16 Inter;letter-spacing:-1px;background:rgba(16,28,12,.80);border-radius:28px;padding:46px 50px}
+.gr i,.fr i{font-style:italic;background:#9E703C;padding:0 12px;border-radius:8px}.gr small{display:block;font:600 50px/1.25 Inter;letter-spacing:0;margin-bottom:22px}
 .dica{position:absolute;left:0;right:0;top:1272px;text-align:center}.dica span{display:inline-flex;align-items:center;gap:12px;background:rgba(243,239,230,.94);color:#214215;font:700 26px Inter;letter-spacing:1px;padding:10px 22px;border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.dica b{font-size:30px;line-height:1}
 .lg{position:absolute;right:36px;top:36px;background:rgba(243,239,230,.92);border-radius:16px;padding:10px 16px}.lg img{height:54px;display:block}
 .n{position:absolute;left:40px;top:44px;color:#F3EFE6;font:600 26px Inter;background:rgba(33,66,21,.7);padding:6px 16px;border-radius:30px}
 </style></head><body><div class="f"></div>${s.svg ? '<div style="position:absolute;inset:0;background:rgba(14,24,10,.22)"></div>' : ''}
 <svg viewBox="0 0 1080 1350" width="1080" height="1350">${s.svg || ''}</svg>
 <div class="lg"><img src="${logo}"></div>
-<div class="tx">${s.texto.replace(s.destaque, `<i>${s.destaque}</i>`)}</div>${s.dica ? '<div class="dica"><span>ARRASTE PARA O LADO <b>&#8594;</b></span></div>' : ''}
+<div class="${s.classe || 'tx'}">${s.texto.replace(s.destaque, `<i>${s.destaque}</i>`)}</div>${s.dica ? '<div class="dica"><span>ARRASTE PARA O LADO <b>&#8594;</b></span></div>' : ''}
 <script>{
 const tr=[...document.querySelectorAll('svg .t')];tr.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():1;p.style.strokeDasharray=p.classList.contains('tr')?'14 12':L;p.dataset.L=L});
 window.caixas=()=>document.querySelectorAll('svg .rot').forEach(t=>{const b=t.getBBox();const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',b.x-12);r.setAttribute('y',b.y-6);r.setAttribute('width',b.width+24);r.setAttribute('height',b.height+12);r.setAttribute('rx',10);r.setAttribute('fill','rgba(16,28,12,.78)');r.classList.add('fx');t.parentNode.insertBefore(r,t);rot.push(r)});
