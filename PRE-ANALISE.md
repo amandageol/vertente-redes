@@ -8,3 +8,7 @@ Nenhum Reel é mostrado à Amanda sem passar por aqui. Ela dá o "pode" final; a
 LIMITE: a nota não prevê alcance. Nos Reels antigos a parte medida NÃO acompanhou as curtidas: o mais curtido desde dezembro (trend, 35) é parado e receberia alerta. Por enquanto serve para tirar defeitos.
 
 Números reais por post: python3 scripts/insights.py 12 --gravar (alcance, envios, segundos assistidos, taxa de pulo).
+
+LEIS (Amanda, 28/12/2026: "Não esqueça de colocar todas as leis que sustentem os argumentos dos videos"): todo Reel mostra, na cena do argumento, a lei ou norma com artigo, e a legenda termina com a lista. Conferir cada artigo em fonte antes de citar; o que não for confirmado não entra. Norma ABNT é norma técnica, não lei.
+Conferidas em 28/12: Lei 12.651/2012, art. 4º, I (APP de curso d'água); Lei 6.766/1979, art. 3º, parágrafo único, I (área sujeita a inundação) e III (declividade de 30% ou mais, cerca de 17°), que tratam de parcelamento do solo; ABNT NBR 11682 (encostas); ABNT NBR 5681 (controle de aterros).
+MOSTRAR SÓ APROVADO (Amanda, 28/12: "so me mostre aqui depois que os agentes aprovarem a nota do video"): vídeo reprovado pela banca não vai para ela; vai só o aviso com a nota real.
