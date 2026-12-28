@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf8><style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;position:relative;background:#0f1d14}canvas{position:absolute;inset:0}
+#real{position:absolute;inset:0;overflow:hidden}#real img{position:absolute;left:0;top:0;transform-origin:0 0}
+#flash{position:absolute;inset:0;background:#8fd6ea;opacity:0}
+#veu{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(#0f2214ee,#0f2214aa 55%,#0f221400)}
+#cap{position:absolute;left:60px;right:60px;top:285px;text-align:center;font:800 76px/1.16 Inter;color:#F3EFE6;text-shadow:0 5px 22px #000a;text-wrap:balance}#cap i{font-style:normal}
+#cap b{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#9E703C;border-radius:14px;padding:0 14px;font-weight:800}
+.p{position:absolute;font:800 46px/76px Inter;color:#fff;background:#214215;border:5px solid #F3EFE6;border-radius:46px;min-width:86px;height:86px;text-align:center;padding:0 20px;white-space:nowrap;box-shadow:0 10px 26px #0008}
+.r{position:absolute;font:800 34px/1.15 Inter;color:#fff;border-radius:16px;padding:12px 16px;text-align:center;box-shadow:0 10px 26px #0009;white-space:nowrap}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:560px;background:#F3EFE6f5;color:#214215;border-radius:20px;padding:16px 28px;font:800 40px/1.2 Inter;white-space:nowrap;text-align:center;box-shadow:0 10px 30px #0007}
+.tag small{font:700 31px Inter;color:#7a4f22}
+#logo{position:absolute;left:60px;top:1420px;background:#F3EFE6ee;border-radius:18px;padding:12px 20px}#logo img{height:58px;display:block}#mod{position:absolute;left:60px;top:1366px;font:600 27px Inter;color:#F3EFE6;background:#0008;border-radius:12px;padding:10px 16px}</style>
+<div id=real><img id=v></div><div id=flash></div><div id=veu></div><div id=pins></div><div class=tag id=t1>Um destes três copos tem <span style="color:#b3261e">E. coli</span></div><div class=tag id=t2>Portaria GM/MS nº 888/2021<br><small>Padrão: E. coli ausente na água</small></div><div class=tag id=t3>teste</div><div id=cap></div><div id=logo><img src=logo.png></div><div id=mod></div>
+<script src=tempo.js></script><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script><script type=module src=cena.js></script>
