@@ -126,12 +126,12 @@
  "legenda": "Há uma rodovia no pé deste talude. A lona é suficiente?\n\nA lona no topo é uma proteção provisória. A água que desce a encosta já abriu sulcos de erosão na cicatriz do deslizamento, e a via está logo abaixo.\n\nUma solução duradoura conduz a água e protege a superfície: canaletas, descida d’água e revegetação, definidas em projeto.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém responsável por estradas, loteamentos ou encostas? Mande este post para essa pessoa.\n\nQuais sinais o seu talude já dá? Comente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando o talude é de rocha? No próximo carrossel.\n\n#Taludes #Geotecnia #Engenharia",
  "frases": {
   "abertura": {
-   "texto": "<small>Há uma rodovia no pé deste talude.</small>A lona é suficiente?",
-   "destaque": "suficiente?"
+   "texto": "<small>Se este talude romper de novo,</small>onde a terra para?",
+   "destaque": "para?"
   },
   "drible": {
-   "texto": "A lona é provisória. A água já abriu sulcos na encosta.",
-   "destaque": "provisória."
+   "texto": "Pode parar na rodovia. A água já abriu sulcos na encosta.",
+   "destaque": "na rodovia."
   },
   "gancho": {
    "texto": "O que protege a via de forma duradoura?",
@@ -141,5 +141,6 @@
    "texto": "Água conduzida, encosta protegida.",
    "destaque": "encosta protegida."
   }
- }
+ },
+ "svg1": "<path class=\"t gr\" d=\"M470 300 C 500 560, 520 820, 592 1096 L 530 1035 L 592 1096 L 630 1018\"/>"
 }
