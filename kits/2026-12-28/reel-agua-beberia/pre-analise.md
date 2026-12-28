@@ -3,3 +3,4 @@ Rascunho sem voz: 7, 6, 5, 4, 4, 6 (média 5,3). Com a voz e a regra da regulari
 Falta: voz da Amanda na frase da obrigatoriedade; confirmar etiquetas da foto e autorização das imagens; "pode" dela.
 Depois da segunda nota: frase da obrigatoriedade gravada por ela, imagem nova e logo mais curta. Sem nova nota.
 Aprovado pela Amanda em 28/12 ("eu gostei, pode programar esse"): 07/01 às 18h.
+Etiquetas confirmadas pelo áudio original da coleta (PET de 500 ml: química; outro frasco: microbiológica).
