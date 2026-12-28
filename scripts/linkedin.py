@@ -96,6 +96,8 @@ def publicar(manifesto, confirmo):
     if len(texto) > 3000:
         sys.exit("Texto acima de 3.000 caracteres: reduza.")
     from formato import conferir; conferir([m["arquivo"]] if m.get("arquivo") else [])
+    if tipo == "video":
+        from portao import verificar; verificar(m, manifesto)
     if not confirmo:
         print("SIMULAÇÃO: nada foi publicado. Use --confirmo após a aprovação da Amanda."); return
     post = {"author": AUTOR, "commentary": escapar(texto), "visibility": "PUBLIC",
