@@ -10,13 +10,14 @@
 - Qui 28/01 18h: Reel curto, edificações no topo
 - Qui 04/02 18h: Reel curto, bloco em balanço
 STORIES COM AS ARTES DISPENSADAS (Amanda, 28/12: "Todas as artes pra cada um dos casos de reels vc aproveita pra colocar em stories"; "Digo as artes q vc dispensou"), 18h, só Instagram, scripts/story_caso.js: 12/01 rodovia (sinais); 13/01 e 15/01 rocha; 20/01 e 22/01 sulcos; 27/01 e 29/01 topo; 03/02 e 05/02 bloco. Véspera = pergunta e sinais; dia seguinte = solução ilustrativa. Se o Reel mudar de data, o story muda junto. Solução da rodovia fica fora: mostrava canaletas de berma sem berma.
+DESENHOS "SEM E COM" COMO STORY (Amanda, 28/12: "Até aquelas artes do com e sem. Não descarte q ela fica de stories"), 12h, só Instagram, 8,9 s, lei na tela: 08/01 água; 18/01 risco; 25/01 corte; 01/02 licença; 15/02 APP; 22/02 condicionantes; 01/03 bombeamento (kits/<data>/story-semcom-*/story.json). Nunca voltam para o feed nem para o LinkedIn.
 Os cinco Reels (12,9 s, scripts/reel_loop.js) substituem os carrosséis de mesmo tema e saem só no Instagram: publicar reel.json, nunca post.json. Não há carrossel agendado.
 Voz da Amanda: pedir a gravação nesta conversa, com texto pronto e uns 3 dias de antecedência. O áudio precisa entrar antes de publicar; a versão com voz exige novo "pode". Primeiro pedido: 11/01, para o Reel de 14/01.
 VERSÕES DESCARTADAS VIRAM STORY (Amanda, 28/12: "As q vc descartou, deixe pra publicar como story"): saem na véspera do Reel do mesmo tema. Versão com erro técnico não sai. Não apagar os vídeos usados nos stories.
 Máximo 2 posts por semana no Instagram e 1 no LinkedIn. Nada em 31/12 nem de 08 a 12/02.
-PAUSADOS em 28/12 (kits prontos, não republicar sem pedido): Reels de quadro parado risco, água, licença, taludes, APP, condicionantes e bombeamento.
+PAUSADOS em 28/12 (só como story, ver acima; nunca no feed): Reels de quadro parado risco, água, licença, taludes, APP, condicionantes e bombeamento.
 Trilha padrão recuperada: assets/trilha/.
-ENCERRADO em 28/12 (Amanda: "Não é pra fazer, não tá entregando"): modelo de desenho em quadro parado, tipo "sem e com" (ex.: "Meu poço é pequeno. A multa não foi."). Não criar, não reativar e não sugerir de novo, no Instagram nem no LinkedIn.
+ENCERRADO em 28/12 (Amanda: "Não é pra fazer, não tá entregando"): modelo de desenho em quadro parado, tipo "sem e com" (ex.: "Meu poço é pequeno. A multa não foi."). Não criar novos nem publicar no feed do Instagram ou no LinkedIn. Exceção pedida por ela em 28/12: os já prontos saem como story.
 VOZ CLONADA: testada e REPROVADA pela Amanda em 28/12. Modelo, testes e acessos removidos. Não usar nem sugerir de novo; narração só com a voz gravada por ela.
 PADRÃO DOS REELS CURTOS (Amanda, 28/12: "Coloca as legendas também"; "Use motions suaves e orgânicos que prendem o espectador"): voz gravada por ela (scripts/narracao.py), legenda palavra por palavra e movimentos suaves (scripts/reel_vivo.js, campos fala, camera, terra, agua e fluxo do carrossel.json). O vídeo com a voz só entra no repositório depois do "pode". Reel da rodovia aprovado em 28/12.
 PRÉ-ANÁLISE obrigatória antes de mostrar qualquer Reel à Amanda: ver PRE-ANALISE.md. Organograma: AGENTES.md.
