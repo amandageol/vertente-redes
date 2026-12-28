@@ -16,3 +16,4 @@ Base: três métricas citadas pelo chefe do Instagram (tempo assistido, curtidas
 7. Convidar a conferir ("olhe o muro da sua casa"), com verificação simples e segura.
 Medir por Reel: tempo médio assistido, curtidas, comentários e envios divididos pelo alcance.
 8. Loop aberto do começo ao fim: a pergunta da abertura só se resolve no final; cada resposta parcial abre a próxima dúvida; o último quadro emenda no primeiro. Preferir pergunta em que a pessoa escolhe ("qual você escolheria?"). Conferir isso no texto ANTES de pedir a gravação à Amanda.
+9. Mudo primeiro (Amanda, 28/12/2026: "tem gente q assiste no mudo e nem ouve. Tudo tem q ser audiovisual"): o loop tem que funcionar só com a imagem (pergunta na tela, placar ou elemento que evolui, resposta visível só no fim) e o som reforça. A banca avalia primeiro SEM som.

@@ -28,6 +28,10 @@ def pedras(at,d,k,g,dens=None):
 def estalo(at,g):u=U(.22);put(at,hp(nz(.22),1100)*np.exp(-u*60)+.8*bp(nz(.22),250,900)*np.exp(-u*32),g,R.uniform(-.3,.3))
 # 0 abertura: pancada e água subindo
 boom(0,.5,55,1.3);whoosh(0,2.4,.13,120,520,.85,-.3,.3)
+for i in range(4):v=U(.16);put(.5+i*.42,(np.sin(2*np.pi*(520+70*i)*v)+.4*bp(nz(.16),1500,4000))*np.exp(-v*32),.24,-.4+i*.27)
+for t in (3.15,6.85,10.35,13.0):
+    v=U(.35)
+    for j,f in enumerate((440,660)):put(t+.09*j,np.sin(2*np.pi*f*v)*np.exp(-v*13)*np.minimum(1,v*300),.13)
 # rio
 whoosh(2.55,1.25,.34);mapa(3.15);boom(3.75,.22,70,.5)
 u=U(2.3);ag=bp(nz(2.3),180,1100)*(.55+.45*np.sin(2*np.pi*1.7*u)**2)*env(2.3,.6,.7);put(4.25,ag,.27,-.4,.3)
@@ -48,7 +52,7 @@ carimbo(11.23,.4);v=U(1.2);put(11.15,lp(nz(1.2),240)*env(1.2,.25,.6),.42);pedras
 # corte e aterro: ambiente limpa, terra sendo nivelada, casa assenta
 whoosh(12.35,1.1,.3,300,2600,.6,.5,-.5);mapa(13.05,.13)
 v=U(1.35);put(13.5,bp(nz(1.35),160,900)*env(1.35,.2,.3)*(.6+.4*np.sign(np.sin(2*np.pi*3*v))*.5),.26,.5,-.5);pedras(13.55,1.1,22,.08)
-whoosh(14.5,.55,.16,400,2400,.8);boom(15.02,.42,78,.5)
+whoosh(13.95,1.0,.24,300,3200,.92);boom(15.02,.42,78,.5)
 for i,f in enumerate((659,988,1319)):v=U(.9);put(15.08+i*.075,np.sin(2*np.pi*f*v)*np.exp(-v*6)*np.minimum(1,v*300),.13)
 # mapas se separam: quatro folhas subindo de tom
 whoosh(15.75,1.2,.26,200,1500,.7)
