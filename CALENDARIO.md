@@ -1,11 +1,12 @@
-# Calendário (vigente desde 28/12/2026; esta é a fonte oficial, a rotina da manhã lê daqui)
+# Calendário (vigente desde 28/12/2026; fonte oficial, prevalece sobre o texto da rotina)
 - Seg 04/01 12h: mapa institucional (Instagram e LinkedIn)
-- Qui 14/01 18h: carrossel cicatriz junto à via
-- Qui 28/01 18h: carrossel rocha fraturada
-- Qui 18/02 18h: carrossel sulcos no corte
-- Qui 04/03 18h: carrossel escarpa no topo
-- Qui 18/03 18h: carrossel bloco em balanço
-Carrosséis só no Instagram, um a cada duas semanas ou mais, nesta ordem (a legenda de cada um anuncia o seguinte).
-Espaços livres (segundas 12h e quintas sem carrossel): Reels de 15 a 20 s com a voz da Amanda, em roteiro de loop, no Instagram e no LinkedIn. Só entram com o áudio dela e o "pode" depois de ver a edição.
+- Qui 07/01 18h: Reel curto, rodovia no pé do talude
+- Qui 14/01 18h: Reel curto, paredão de rocha
+- Qui 21/01 18h: Reel curto, sulcos no corte
+- Qui 28/01 18h: Reel curto, edificações no topo
+- Qui 04/02 18h: Reel curto, bloco em balanço
+Os cinco Reels (12,9 s, scripts/reel_loop.js) substituem os carrosséis de mesmo tema e saem só no Instagram: publicar reel.json, nunca post.json. Não há carrossel agendado.
+Voz da Amanda: pedir a gravação nesta conversa, com texto pronto e uns 3 dias de antecedência. O áudio precisa entrar antes de publicar; a versão com voz exige novo "pode". Primeiro pedido: 11/01, para o Reel de 14/01.
 Máximo 2 posts por semana no Instagram e 1 no LinkedIn. Nada em 31/12 nem de 08 a 12/02.
 PAUSADOS em 28/12 (kits prontos, não republicar sem pedido): Reels de quadro parado risco, água, licença, taludes, APP, condicionantes e bombeamento.
+Trilha padrão recuperada: assets/trilha/.
