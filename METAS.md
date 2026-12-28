@@ -21,3 +21,11 @@ Acompanhar em todo Reel: alcance, envios, segundos assistidos e taxa de pulo (me
 Vídeos: quatro casas (30/12), água (07/01), rodovia (11/01). Padrão: pergunta no primeiro quadro, jogo ou suspense, resposta perto do fim, voz da Amanda, lei ou norma na tela, imagem real (quatro casas: só mapas).
 Medir 3 dias após cada um. BOM = alcance de 242 ou mais (mediana dos 18 Reels) E pelo menos um: 3 envios ou mais, ou taxa de pulo de 52% ou menos (melhor marca até hoje).
 Decisão em 14/01: 2 ou 3 bons = repetir o padrão nos próximos temas; 1 bom = repetir só o que diferencia o vencedor; nenhum = não repetir, avisar e propor mudança. Amostra pequena: tratar como indício, não prova. Comentários da própria equipe não contam.
+
+### Se passar no teste: ciclo de cada vídeo novo (Amanda, 28/12: "se esse conteúdo engajar, vc repete o formato, coloca o loop, monta arte pra eu gravar e passa pela aprovação da banca")
+1. Tema e pergunta, partindo de foto real dela (sem foto adequada, pedir).
+2. Loop: pergunta no primeiro quadro, jogo ou suspense, resposta só no último terço; funciona no mudo; lei ou norma conferida na tela.
+3. Arte montada sem voz e banca no mudo (média 6, nenhuma nota abaixo de 5). Reprovou: corrigir antes de pedir a gravação, para ela não gravar duas vezes.
+4. Mandar a ela a arte com o texto pronto, com o tempo de cada frase; ela grava nesta conversa.
+5. Voz, legenda, efeitos e trilha; banca final.
+6. Mostrar aprovado; publicar só com o "pode". Artes dispensadas viram story.
