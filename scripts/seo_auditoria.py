@@ -1,7 +1,9 @@
 """Auditoria técnica do site: python3 scripts/seo_auditoria.py"""
 import glob, re, os, json
 R='site'; tit={}; sm=open(f'{R}/sitemap.xml').read(); n=0
+IGNORA='google574571d4c63bbe42.html'  # verificação do Search Console: não apagar
 for f in sorted(glob.glob(R+'/**/*.html',recursive=True)):
+    if f.endswith(IGNORA): continue
     h=open(f).read(); p=[]; b=os.path.relpath(f,R)
     t=re.search(r'<title>(.*?)</title>',h,re.S); t=t.group(1).strip() if t else ''
     dm=re.search(r'<meta[^>]+name="description"[^>]*>',h); de=re.search(r'content="([^"]*)"',dm.group(0)) if dm else None; de=de.group(1) if de else ''
