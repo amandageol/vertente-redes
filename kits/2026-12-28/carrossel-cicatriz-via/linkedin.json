@@ -1,0 +1,25 @@
+{
+ "tipo": "video",
+ "texto": "Se esta encosta romper de novo, onde a terra para: no acostamento, em meia pista ou na pista inteira?\n\nA água já abriu sulcos de erosão na cicatriz do deslizamento, e a rodovia passa logo abaixo. Com a chuva, o solo encharca e perde resistência.\n\nConduzir a água e proteger o solo faz parte da solução: canaleta de crista, berma com canaleta, descida d’água em degraus e proteção vegetal, definidas em projeto. Drenagem e vegetação, sozinhas, não garantem a estabilidade: ela exige investigação e análise técnica.\n\nSimulação e solução ilustrativas sobre foto real.\n\nPara gestores de rodovias, loteadores e construtoras, identificar os sinais antes da chuva permite planejar a intervenção com menos urgência.\n\nNa sua estrada, onde pararia: 1, 2 ou 3?\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nReferência técnica: ABNT NBR 11682 (Estabilidade de encostas).\n\n#Encostas #Geotecnia #Rodovias\n\nAmanda Alves, Geóloga | Vertente Geotecnia e Meio Ambiente",
+ "arquivo": "kits/2026-12-28/carrossel-cicatriz-via/reel-final.mp4",
+ "titulo": "Se esta encosta romper de novo, onde a terra para?",
+ "portao": {
+  "loop": "abre no primeiro quadro (onde a terra para: 1, 2 ou 3?), resposta em 6,5 s, segunda dúvida (o que protege a via?) até o fim",
+  "entrega": {
+   "pergunta_no_primeiro_quadro": true,
+   "funciona_no_mudo": true,
+   "algo_novo_a_cada_3s": true,
+   "resposta_no_fim": true,
+   "destinatario_do_envio": true,
+   "original_sem_marca": true,
+   "leis_na_tela": true,
+   "horario_e_intervalo": true
+  },
+  "banca": {
+   "media": 6.2,
+   "minima": 5,
+   "nota": "dada antes dos dois ajustes finais"
+  },
+  "amanda": "28/12/2026: \"Aprovo todos\" (11/01, 12h, Instagram e LinkedIn)"
+ }
+}

@@ -1,11 +1,27 @@
 {
  "tipo": "reel",
- "legenda": "Se esta encosta romper de novo, onde a terra para?\n\nPode parar na rodovia, que passa logo no pé da encosta.\n\nA lona no topo é uma proteção provisória. A água que desce a encosta já abriu sulcos de erosão na cicatriz do deslizamento, e a via está logo abaixo.\n\nUma solução duradoura conduz a água e protege a superfície: canaletas, descida d’água e revegetação, definidas em projeto.\n\nA obra mostrada no final do vídeo é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém responsável por estradas, loteamentos ou encostas? Mande este post para essa pessoa.\n\nQuais sinais a sua encosta já dá? Comente ENCOSTA e enviaremos, por mensagem direta, o checklist \"Sua encosta dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando a encosta é de rocha? No próximo vídeo.\n\nReferência técnica: ABNT NBR 11682 (Estabilidade de encostas).\n\n#Encostas #Geotecnia #Engenharia",
+ "legenda": "Se esta encosta romper de novo, onde a terra para: no acostamento, em meia pista ou na pista inteira?\n\nA água já abriu sulcos de erosão na cicatriz do deslizamento, e a rodovia passa logo abaixo. Com a chuva, o solo encharca e perde resistência.\n\nConduzir a água e proteger o solo faz parte da solução: canaleta de crista, berma com canaleta, descida d’água em degraus e proteção vegetal, definidas em projeto. Drenagem e vegetação, sozinhas, não garantem a estabilidade: ela exige investigação e análise técnica.\n\nSimulação e solução ilustrativas sobre foto real.\n\nNa sua estrada, onde pararia: 1, 2 ou 3?\n\nEnvie para quem cuida de estrada ou loteamento. Para receber o checklist \"Sua encosta dá sinais?\", comente ENCOSTA.\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nReferência técnica: ABNT NBR 11682 (Estabilidade de encostas).\n\n#Encostas #Geotecnia #Rodovias",
  "arquivos": [
-  "kits/2026-12-28/carrossel-cicatriz-via/reel.mp4"
+  "kits/2026-12-28/carrossel-cicatriz-via/reel-final.mp4"
  ],
- "capa_ms": 2950,
+ "capa_ms": 0,
  "portao": {
-  "excecao": "aprovado pela Amanda em 28/12/2026, antes da regra (\"Deixe esse do jeito que está e programe para depois de amanhã\"); banca 4,7"
+  "loop": "abre no primeiro quadro (onde a terra para: 1, 2 ou 3?), resposta em 6,5 s, segunda dúvida (o que protege a via?) até o fim",
+  "entrega": {
+   "pergunta_no_primeiro_quadro": true,
+   "funciona_no_mudo": true,
+   "algo_novo_a_cada_3s": true,
+   "resposta_no_fim": true,
+   "destinatario_do_envio": true,
+   "original_sem_marca": true,
+   "leis_na_tela": true,
+   "horario_e_intervalo": true
+  },
+  "banca": {
+   "media": 6.2,
+   "minima": 5,
+   "nota": "dada antes dos dois ajustes finais"
+  },
+  "amanda": "28/12/2026: \"Aprovo todos\" (11/01, 12h, Instagram e LinkedIn)"
  }
 }

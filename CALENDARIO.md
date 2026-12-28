@@ -4,7 +4,7 @@
 - Qua 06/01 18h: STORY em vídeo, versão anterior da água (kits/2027-01-06/story-agua/story.json)
 - Qui 07/01 18h: Reel "Você beberia essa água?", versão final sobre imagem real (APROVADO em 28/12: "Aprovado"); kits/2026-12-28/reel-agua-beberia/reel.json (Instagram) e linkedin.json (LinkedIn)
 - Dom 10/01 18h: STORY em vídeo, versão anterior da rodovia (kits/2027-01-10/story-rodovia/story.json)
-- Seg 11/01 12h: Reel da rodovia, com a voz da Amanda (saiu de 30/12 por causa do intervalo de 48 h; usar a versão sobre a foto se for aprovada)
+- Seg 11/01 12h: Reel da rodovia, versão final sobre a foto (APROVADO em 28/12: "Aprovo todos"); kits/2026-12-28/carrossel-cicatriz-via/reel.json (Instagram) e linkedin.json (LinkedIn)
 - Qui 14/01 18h: Reel curto, paredão de rocha
 - Qui 21/01 18h: Reel curto, sulcos no corte
 - Qui 28/01 18h: Reel curto, edificações no topo
