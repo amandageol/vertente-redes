@@ -6,6 +6,7 @@ Uso: python3 scripts/site_paginas.py   (depois: python3 scripts/site_deploy.py -
 Para criar outra página, acrescente um item em SERVICOS ou REGIOES e rode de novo.
 """
 import html, json, os
+EM = {'Bahia': 'na Bahia', 'Espírito Santo': 'no Espírito Santo', 'Minas Gerais': 'em Minas Gerais'}
 
 URL = "https://vertentegeotecniaemeioambiente.netlify.app/"
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "site")
@@ -27,7 +28,7 @@ ORG = {"@type": "ProfessionalService", "name": "Vertente Geotecnia e Meio Ambien
 SERVICOS = [
  {"slug": "outorga-de-agua-subterranea", "curto": "Outorga de água subterrânea",
   "titulo": "Outorga de poço e de água subterrânea na Bahia, no Espírito Santo e em Minas Gerais",
-  "desc": "Outorga de poço e uso de água subterrânea: estudos, ensaios e documentação técnica para o pedido no INEMA, AGERH ou IGAM. Atendimento no raio de 500 km de Porto Seguro.",
+  "desc": "Outorga de poço e uso de água subterrânea: estudos, ensaios e documentação técnica para o pedido no INEMA, AGERH ou IGAM. Sede em Porto Seguro.",
   "intro": "A captação de água de poço para consumo final ou para processo produtivo depende, em regra, de outorga do órgão gestor de recursos hídricos. A Vertente reúne os estudos geológicos e a documentação técnica necessários para o pedido de outorga ou de dispensa, conforme os critérios de cada estado.",
   "faz": ["Avaliação da situação do poço e do uso pretendido da água", "Locação geológica de novos poços, com leitura de fraturas e da geologia local", "Acompanhamento de ensaios de bombeamento e interpretação dos resultados", "Elaboração da documentação técnica para outorga ou dispensa de outorga", "Orientação sobre renovação e condicionantes da outorga"],
   "quando": "Empresas, condomínios, indústrias, hotéis, propriedades rurais e empreendimentos que usam ou pretendem usar água subterrânea. A Lei nº 9.433/1997, art. 12, sujeita à outorga a extração de água de aquífero subterrâneo; usos considerados insignificantes podem ser dispensados, conforme os critérios definidos pelo órgão gestor de cada estado. A Vertente não perfura nem faz manutenção de poços: atua nos estudos e na regularização.",
@@ -37,7 +38,7 @@ SERVICOS = [
           ("A Vertente perfura o poço?", "Não. A Vertente faz a locação geológica, acompanha os ensaios e cuida da documentação técnica; a perfuração é feita por empresa especializada.")]},
  {"slug": "licenciamento-ambiental", "curto": "Licenciamento ambiental e EIA/RIMA",
   "titulo": "Licenciamento ambiental e EIA/RIMA no sul da Bahia, no Espírito Santo e em Minas Gerais",
-  "desc": "Licenciamento ambiental (LP, LI e LO), estudos ambientais e EIA/RIMA para empreendimentos no sul da Bahia, Espírito Santo e leste de Minas. Raio de 500 km de Porto Seguro.",
+  "desc": "Licenciamento ambiental (LP, LI e LO), estudos ambientais e EIA/RIMA para empreendimentos no sul da Bahia, Espírito Santo e leste de Minas. Sede em Porto Seguro.",
   "intro": "O licenciamento ambiental é o procedimento pelo qual o órgão competente autoriza a localização, a instalação e a operação de empreendimentos que utilizam recursos ambientais ou podem causar degradação. A Vertente elabora os estudos técnicos e acompanha o processo junto ao órgão municipal ou estadual.",
   "faz": ["Enquadramento do empreendimento e definição do órgão competente", "Estudos ambientais para Licença Prévia, de Instalação e de Operação", "EIA/RIMA e estudos simplificados, conforme o porte e o potencial de impacto", "Atendimento a condicionantes e monitoramento ambiental", "Mapeamento de restrições, como APP e áreas de declividade elevada"],
   "quando": "Loteamentos, condomínios, empreendimentos turísticos, indústrias, mineração, obras de infraestrutura e atividades listadas pelo órgão ambiental. Pela Resolução CONAMA nº 237/1997, art. 8º, o licenciamento pode ocorrer em três fases: Licença Prévia, Licença de Instalação e Licença de Operação. A Lei Complementar nº 140/2011 distribui a competência entre União, estados e municípios.",
@@ -47,7 +48,7 @@ SERVICOS = [
           ("Quanto tempo leva o licenciamento?", "Varia conforme o órgão, o tipo de licença e a qualidade dos estudos. Estudos completos desde o início evitam pedidos de complementação.")]},
  {"slug": "estabilidade-de-taludes-e-encostas", "curto": "Estabilidade de taludes e encostas",
   "titulo": "Estabilidade de taludes, encostas e contenção de solo na Bahia, no Espírito Santo e em Minas Gerais",
-  "desc": "Análise de estabilidade de taludes e encostas, mapeamento de risco e apoio a projetos de contenção de solo. Atendimento no raio de 500 km de Porto Seguro (BA).",
+  "desc": "Análise de estabilidade de taludes e encostas, mapeamento de risco e apoio a projetos de contenção de solo. Sede em Porto Seguro (BA).",
   "intro": "Cortes de estrada, aterros, encostas ocupadas e falésias podem perder estabilidade com a chuva, com a retirada de vegetação ou com obras sem estudo. A Vertente avalia os sinais de instabilidade, investiga o terreno e apoia a definição das soluções de contenção.",
   "faz": ["Vistoria técnica e identificação de sinais de instabilidade", "Mapeamento de áreas de risco geológico e geotécnico", "Análise de estabilidade de taludes e encostas", "Apoio a projetos de contenção de solo e de drenagem", "Acompanhamento técnico de obras em encostas"],
   "quando": "Condomínios e loteamentos em encostas, obras com cortes e aterros, rodovias, empreendimentos próximos a falésias e imóveis com trincas, abatimentos ou surgências de água no talude. A ABNT NBR 11682 trata da estabilidade de encostas.",
@@ -57,7 +58,7 @@ SERVICOS = [
           ("Vocês atendem fora da Bahia?", "Sim. A Vertente atende o Espírito Santo, o leste de Minas Gerais e todo o Brasil.")]},
  {"slug": "investigacao-geotecnica-e-sondagem", "curto": "Investigação geotécnica e sondagem",
   "titulo": "Investigação geotécnica e sondagem SPT para obras na Bahia, no Espírito Santo e em Minas Gerais",
-  "desc": "Programação e acompanhamento de sondagens SPT, caracterização do solo e apoio ao projeto de fundações. Atendimento no raio de 500 km de Porto Seguro (BA).",
+  "desc": "Programação e acompanhamento de sondagens SPT, caracterização do solo e apoio ao projeto de fundações. Sede em Porto Seguro (BA).",
   "intro": "A investigação do subsolo é a base do projeto de fundações e de contenções. A Vertente programa a campanha de sondagens, acompanha a execução em campo e interpreta os resultados para o projetista e a construtora.",
   "faz": ["Programação da quantidade e da posição dos furos de sondagem", "Acompanhamento técnico de sondagens SPT e a trado", "Caracterização do solo e identificação do nível d'água", "Relatório geotécnico para apoio ao projeto de fundações", "Acompanhamento da execução de fundações, como estaca raiz"],
   "quando": "Edificações, galpões, condomínios, pontes, muros de contenção e qualquer obra que precise de fundação dimensionada com segurança.",
@@ -77,7 +78,7 @@ SERVICOS = [
           ("A Vertente faz manutenção do poço?", "Não. A Vertente faz a coleta, o monitoramento e a orientação técnica.")]},
  {"slug": "caracterizacao-de-terreno-para-loteamento", "curto": "Caracterização de terreno",
   "titulo": "Caracterização de terreno para loteamentos e empreendimentos: mapas de restrição e aptidão",
-  "desc": "Mapas de declividade, relevo, APP, vegetação, restrições e aptidão e estudo de corte e aterro para loteamentos e empreendimentos. Raio de 500 km de Porto Seguro.",
+  "desc": "Mapas de declividade, relevo, APP, vegetação, restrições e aptidão e estudo de corte e aterro para loteamentos e empreendimentos. Sede em Porto Seguro.",
   "intro": "Antes do projeto, o terreno precisa ser lido. A Vertente produz os mapas que mostram onde ocupar, onde preservar e onde a obra exige cuidado, a partir do levantamento planialtimétrico e de dados ambientais.",
   "faz": ["Mapa de altitude (hipsometria) e de declividade", "Mapa de formas do relevo: topos, encostas e vales", "Hidrografia e faixas de Área de Preservação Permanente", "Carta de restrições e aptidão à ocupação", "Estudo de corte e aterro do projeto de terraplenagem"],
   "quando": "Loteamentos, condomínios, empreendimentos turísticos e projetos que precisam definir a implantação antes do licenciamento. A Lei nº 6.766/1979, art. 3º, restringe o parcelamento em terrenos com declividade igual ou superior a 30%, salvo exigências específicas atendidas, e a Lei nº 12.651/2012, art. 4º, define as APP.",
@@ -87,7 +88,7 @@ SERVICOS = [
           ("De que dados vocês precisam?", "Do levantamento planialtimétrico da área e dos dados ambientais disponíveis, como o inventário florestal.")]},
  {"slug": "mapeamento-geologico-e-geoprocessamento", "curto": "Mapeamento geológico e geoprocessamento",
   "titulo": "Mapeamento geológico, prospecção mineral e geoprocessamento na Bahia, no Espírito Santo e em Minas Gerais",
-  "desc": "Mapeamento geológico, apoio à pesquisa e prospecção mineral, relatórios para a ANM e geoprocessamento. Atendimento no raio de 500 km de Porto Seguro (BA).",
+  "desc": "Mapeamento geológico, apoio à pesquisa e prospecção mineral, relatórios para a ANM e geoprocessamento. Sede em Porto Seguro (BA).",
   "intro": "O mapeamento geológico e o geoprocessamento organizam a informação do terreno para decisões de mineração, de uso da água e de ocupação. A Vertente executa os levantamentos de campo e transforma os dados em mapas e relatórios técnicos.",
   "faz": ["Mapeamento geológico de campo", "Apoio a projetos de pesquisa e prospecção mineral", "Relatórios técnicos à ANM, como o Relatório Anual de Lavra (RAL)", "Geoprocessamento e bases cartográficas para projetos", "Mapas temáticos para licenciamento e planejamento"],
   "quando": "Mineradoras, titulares de processos minerários, empresas de água mineral, projetistas e empreendimentos que precisam de base geológica e cartográfica confiável.",
@@ -100,7 +101,7 @@ SERVICOS = [
 REGIOES = [
  {"slug": "bahia", "nome": "Bahia",
   "titulo": "Geologia, geotecnia e meio ambiente na Bahia: sul, extremo sul, sudoeste e Salvador",
-  "desc": "Consultoria em geotecnia, outorga de água e licenciamento ambiental na Bahia: Porto Seguro, Eunápolis, Teixeira de Freitas, Ilhéus, Itabuna, Vitória da Conquista e Salvador.",
+  "desc": "Geotecnia, outorga de água e licenciamento na Bahia: Porto Seguro, Eunápolis, Teixeira de Freitas, Ilhéus, Itabuna, Vitória da Conquista e Salvador.",
   "cidades": ["Porto Seguro", "Santa Cruz Cabrália", "Eunápolis", "Itamaraju", "Teixeira de Freitas", "Ilhéus", "Itabuna", "Vitória da Conquista", "Jequié", "Valença", "Santo Antônio de Jesus", "Salvador", "Camaçari", "Feira de Santana"],
   "orgaos": "Na Bahia, o INEMA (Instituto do Meio Ambiente e Recursos Hídricos) concede a outorga de uso de recursos hídricos e conduz o licenciamento ambiental estadual. Atividades de impacto local podem ser licenciadas pelo município, conforme a Lei Complementar nº 140/2011.",
   "contexto": "Com sede em Porto Seguro, a Vertente atende todo o território baiano. No litoral sul e extremo sul, são frequentes os tabuleiros e as falésias, a pressão de ocupação turística e as restrições de APP e de vegetação de Mata Atlântica, que tornam a caracterização do terreno e o licenciamento etapas decisivas do projeto."},
@@ -112,7 +113,7 @@ REGIOES = [
   "contexto": "A Vertente atende o norte capixaba e a Grande Vitória com estudos de estabilidade de encostas, investigação geotécnica, outorga de água subterrânea e licenciamento ambiental."},
  {"slug": "minas-gerais", "nome": "Minas Gerais",
   "titulo": "Geologia, geotecnia e meio ambiente no leste de Minas Gerais: Teófilo Otoni, Governador Valadares e Vale do Aço",
-  "desc": "Consultoria em geotecnia, mapeamento geológico, outorga de água e licenciamento ambiental no leste de Minas: Nanuque, Teófilo Otoni, Governador Valadares e Ipatinga.",
+  "desc": "Geotecnia, mapeamento geológico, outorga de água e licenciamento ambiental no leste de Minas: Nanuque, Teófilo Otoni, Governador Valadares e Ipatinga.",
   "cidades": ["Nanuque", "Teófilo Otoni", "Governador Valadares", "Ipatinga"],
   "orgaos": "Em Minas Gerais, o IGAM (Instituto Mineiro de Gestão das Águas) concede a outorga de uso de recursos hídricos, e o licenciamento ambiental estadual é conduzido pelo Sistema Estadual de Meio Ambiente (SEMAD). Atividades de impacto local podem ser licenciadas pelo município, conforme a Lei Complementar nº 140/2011.",
   "contexto": "A Vertente atende o leste mineiro, incluindo os vales do Mucuri e do Rio Doce, com mapeamento geológico, apoio a processos minerários, estabilidade de taludes, outorga de água e licenciamento ambiental."},
@@ -196,9 +197,9 @@ def artigos():
              "publisher": {"@type": "Organization", "name": ORG["name"], "logo": {"@type": "ImageObject", "url": URL + "logo-vertente.png"}},
              "mainEntityOfPage": URL + cam, "inLanguage": "pt-BR"},
             trilha(("Início", URL), ("Artigos", URL + "artigos/"), (a["titulo"], URL + cam))]}
-        urls.append(pagina(cam, a["title_tag"], a["desc"], corpo, ld))
+        urls.append(pagina(cam, a["title_tag"].replace(" | Vertente Geotecnia e Meio Ambiente", " | Vertente"), a["desc"], corpo, ld))
     itens = "".join(f'<li><a href="{a["slug"]}.html"><b>{e(a["titulo"])}</b></a><br>{e(a["resumo"])}</li>' for a in lista)
-    urls.append(pagina("artigos/index.html", "Artigos sobre geologia, geotecnia e meio ambiente | Vertente Geotecnia e Meio Ambiente",
+    urls.append(pagina("artigos/index.html", "Artigos de geologia, geotecnia e meio ambiente | Vertente",
         "Artigos da Vertente sobre geologia, geotecnia, água subterrânea e meio ambiente, com casos reais na Bahia, no Espírito Santo e em Minas Gerais.",
         f'<div class="hero"><div class="wrap"><div class="eyebrow">Vertente</div><h1>Artigos</h1><p>Geologia, geotecnia, água subterrânea e meio ambiente, com casos reais e orientações técnicas.</p></div></div><main class="wrap"><section><ul class="lst">{itens}</ul></section>{cta("../")}</main>',
         {"@context": "https://schema.org", "@graph": [ORG]}).replace("index.html", ""))
@@ -225,21 +226,21 @@ def main():
              "url": URL + cam},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]},
             trilha(("Início", URL), ("Serviços", URL + "servicos/"), (s["curto"], URL + cam))]}
-        urls.append(pagina(cam, f"{s['curto']} na BA, ES e MG | Vertente Geotecnia e Meio Ambiente", s["desc"], corpo, ld))
+        urls.append(pagina(cam, f"{s['curto']} | Vertente (BA, ES e MG)", s["desc"], corpo, ld))
     for r in REGIOES:
         cam = f"regioes/{r['slug']}.html"
         servs = "".join(f'<li><a href="../servicos/{s["slug"]}.html">{e(s["curto"])}</a></li>' for s in SERVICOS)
         corpo = f"""<div class="hero"><div class="wrap"><div class="eyebrow">Regiões atendidas · Vertente</div><h1>{e(r['titulo'])}</h1><p>{e(r['contexto'])}</p></div></div>
-<main class="wrap"><section><h2>Serviços em {e(r['nome'])}</h2><ul class="lst">{servs}</ul></section>
+<main class="wrap"><section><h2>Serviços {EM[r['nome']]}</h2><ul class="lst">{servs}</ul></section>
 <section><h2>Órgãos ambientais e de recursos hídricos</h2><p>{e(r['orgaos'])}</p></section>
 <section><h2>Cidades atendidas</h2><p>{e(', '.join(r['cidades']))} e demais municípios num raio de 500 km de Porto Seguro. Atendimento em todo o Brasil.</p></section>
 {cta('../')}</main>"""
         ld = {"@context": "https://schema.org", "@graph": [dict(ORG, description=r["desc"], areaServed=[{"@type": "State", "name": r["nome"]}] + [{"@type": "City", "name": c} for c in r["cidades"]]),
               trilha(("Início", URL), ("Regiões atendidas", URL + "regioes/"), (r["nome"], URL + cam))]}
-        urls.append(pagina(cam, f"Geotecnia e meio ambiente em {r['nome']} | Vertente Geotecnia e Meio Ambiente", r["desc"], corpo, ld))
+        urls.append(pagina(cam, f"Geotecnia e meio ambiente {EM[r['nome']]} | Vertente", r["desc"], corpo, ld))
     # índices
     li = "".join(f'<li><a href="{s["slug"]}.html">{e(s["curto"])}</a>: {e(s["desc"])}</li>' for s in SERVICOS)
-    urls.append(pagina("servicos/index.html", "Serviços de geologia, geotecnia e meio ambiente | Vertente Geotecnia e Meio Ambiente",
+    urls.append(pagina("servicos/index.html", "Serviços de geologia, geotecnia e meio ambiente | Vertente",
         "Serviços da Vertente: outorga de água, licenciamento ambiental, taludes, sondagem, potabilidade, caracterização de terreno e mapeamento geológico.",
         f'<div class="hero"><div class="wrap"><div class="eyebrow">Vertente</div><h1>Serviços de geologia, geotecnia e meio ambiente</h1><p>Atendimento no {e(REGIAO)}.</p></div></div><main class="wrap"><section><ul class="lst">{li}</ul></section>{cta("../")}</main>',
         {"@context": "https://schema.org", "@graph": [ORG]}).replace("index.html", ""))
