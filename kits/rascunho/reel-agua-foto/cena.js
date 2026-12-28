@@ -41,7 +41,7 @@ window.quadro=async t=>{const micro=t>4.98&&t<7.55,uv=s(8.95,9.35,t)*(1-s(15.3,1
   const k=s(RV[i]+.05,RV[i]+.3,t);r.innerHTML=mal?'<em>E. coli</em><br>PRESENTE':'<em>E. coli</em><br>ausente';r.style.background=mal?'#c4301f':'#3b4a3f';r.style.left=cx+'px';r.style.top='1012px';r.style.opacity=v*k*(i==2?1:1-s(15.3,15.6,t));r.style.transform=`translate(-50%,-100%) scale(${.7+.3*k})`});
  const tg=(q,h,a,b)=>{const e=$(q),v=t>=a&&t<b?s(a,a+.22,t)*(1-s(b-.15,b,t)):0;if(v>0)e.innerHTML=h;return v};
  $('t1').style.opacity=t<1.62?($('t1').innerHTML='Parece limpa, não parece?',1-s(1.5,1.62,t)):Math.max(tg('t1','Um destes três copos tem <em style="color:#b3261e">E. coli</em>. Qual?',1.7,3.5),tg('t1','Comente: 1, 2 ou 3?',3.5,7.6),tg('t1','Acertou? Conte qual você teria bebido',15.75,99));
- $('t2').style.opacity=tg('t2','Padrão de potabilidade: <em>E. coli</em> ausente em 100 mL<br><small>Portaria GM/MS nº 888/2021</small>',14.0,15.65);$('t2').style.fontSize='37px';
+ $('t2').style.opacity=tg('t2','Padrão de potabilidade: <em>E. coli</em> ausente<br><small>Portaria GM/MS nº 888/2021</small>',14.0,15.65);$('t2').style.fontSize='37px';
  $('t3').style.opacity=micro?tg('t3','<em>E. coli</em>, ampliada milhares de vezes',5.3,7.5):Math.max(tg('t3','Em laboratório: frasco estéril, reagente e 24 h',7.7,9.05),tg('t3','Sob luz ultravioleta, qual brilha?',9.1,12.9));
  $('t1').style.top=t<9?'540px':'540px';$('t2').style.top='630px';$('t3').style.top='640px';
  $('mod').textContent=t<1.6?'Imagem real de campo, Vertente':'Montagem ilustrativa sobre imagem real';$('mod').style.top='1430px';$('logo').style.top='1484px';
