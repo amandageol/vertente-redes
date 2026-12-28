@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');
-const P=__dirname,D=15.5,b64=f=>'data:image/'+(f.endsWith('png')?'png':'jpeg')+';base64,'+fs.readFileSync(f).toString('base64');
+const P=__dirname,D=17.03,b64=f=>'data:image/'+(f.endsWith('png')?'png':'jpeg')+';base64,'+fs.readFileSync(f).toString('base64');
 const L=JSON.parse(fs.readFileSync(P+'/fala.json'));
 const html=`<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter;position:relative}
 .s{position:absolute;inset:0;overflow:hidden}.s>img{position:absolute;transform-origin:0 0;left:0;top:0}
@@ -19,7 +19,7 @@ svg{position:absolute;inset:0}</style>
 <div id=lg><img src="${b64('/home/user/vertente-redes/assets/logo.png')}"></div>
 <script>const L=${JSON.stringify(L)},$=i=>document.getElementById(i),k=x=>Math.min(1,Math.max(0,x)),s=x=>{x=k(x);return x*x*x*(x*(6*x-15)+10)},eo=x=>1-Math.pow(1-k(x),4),mx=(a,b,u)=>a+(b-a)*u;
 const zoom=(el,S,X,Y,cy=960)=>{el.style.transform='translate('+(540-S*X)+'px,'+(cy-S*Y)+'px) scale('+S+')'};
-const NV=[0, 1.647, 4.85, 7.57, 10.617, 13.717, 16],AN=[0,2.0,6.1,8.2,10.75,12.9,15],mp=t=>{let i=0;while(i<5&&t>=NV[i+1])i++;return AN[i]+(t-NV[i])/(NV[i+1]-NV[i])*(AN[i+1]-AN[i])};window.em=async(tr,src)=>{const t=mp(tr);const foto=(t>=2.0&&t<6.1)||(t>=8.15&&t<10.75);$('sf').style.opacity=foto?1:0;
+const NV=[0, 1.647, 4.85, 7.57, 10.657, 13.913, 15.487, 18],AN=[0,2.0,6.1,8.2,10.75,12.9,15,17],mp=t=>{let i=0;while(i<6&&t>=NV[i+1])i++;return AN[i]+(t-NV[i])/(NV[i+1]-NV[i])*(AN[i+1]-AN[i])};window.em=async(tr,src)=>{const t=mp(tr);const foto=(t>=2.0&&t<6.1)||(t>=8.15&&t<10.75);$('sf').style.opacity=foto?1:0;
 if(src){$('v').src=src;await $('v').decode()}
 const seg=t<2?[0,2,1.0,1.10,540,1440]:t<8.2?[6.1,8.15,1.0,1.09,540,1440]:[10.75,12.9,1.12,1.0,540,1440];{const u=k((t-seg[0])/(seg[1]-seg[0]));const S=mx(seg[2],seg[3],s(u*.5+.25)*1);$('v').style.transform='translate('+(540-S*seg[4])+'px,'+(1100-S*1500)+'px) scale('+S+')'}
 // foto 1512x2016
@@ -34,7 +34,7 @@ $('cb').style.transform='translate('+(cx+137)+'px,'+(cy+122)+'px) rotate(45deg)'
 {const t=tr;document.querySelectorAll('.x').forEach((x,i)=>{const f=L[i],fim=i<L.length-1?L[i+1].ini-.08:99,y=i?eo((t-f.ini+.1)/.35):1,z=1-s((t-fim+.12)/.16);x.style.opacity=t<f.ini-.1&&i?0:Math.min(y,z);x.style.transform='translateY('+(1-y)*24+'px)';
 const ws=[...x.querySelectorAll('.w')],T=ws.map(w=>w.textContent.length+1.2),tot=T.reduce((a,b)=>a+b);let c=0;ws.forEach((w,j)=>{const t0=f.ini+(f.fim-f.ini)*c/tot;c+=T[j];const a=eo((t-t0+.06)/.25);w.style.opacity=i?.45+.55*a:1;w.style.transform='translateY('+(-4*Math.sin(Math.PI*k((t-t0+.06)/.4)))+'px)';w.style.setProperty('--p',i?s((t-t0+.06)/.32):Math.max(.0,s((t+.25)/.35)))})})}}</script>`;
 (async()=>{const b=await chromium.launch(),mk=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.error('ERRO',e.message));await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);return p};
-const NV=[0, 1.647, 4.85, 7.57, 10.617, 13.717, 16];const quad=t=>{let l,n,m;if(t<NV[1]){l='a';n=t*30;m=72}else if(t<NV[3]){l='c';n=(t-NV[2])/(NV[3]-NV[2])*77;m=78}else if(t<NV[5]){l='d';n=(t-NV[4])*30;m=96}else{l='e';n=(t-NV[5])*30;m=69}return b64(P+'/q/'+l+String(Math.max(1,Math.min(m,Math.round(n)+1))).padStart(3,'0')+'.jpg')};
+const NV=[0, 1.647, 4.85, 7.57, 10.657, 13.913, 15.487, 18];const quad=t=>{let l,n,m;if(t<NV[1]){l='a';n=t*30;m=72}else if(t<NV[3]){l='c';n=(t-NV[2])/(NV[3]-NV[2])*77;m=78}else if(t<NV[5]){l='d';n=(t-NV[4])*30;m=102}else if(t<NV[6]){l='g';n=(t-NV[5])*30;m=78}else{l='e';n=(t-NV[6])*30;m=69}return b64(P+'/q/'+l+String(Math.max(1,Math.min(m,Math.round(n)+1))).padStart(3,'0')+'.jpg')};
 const q=async(p,t)=>{const v=t<NV[1]+.05||(t>NV[2]-.1&&t<NV[3]+.05)||t>NV[4]-.05;await p.evaluate(([t,s])=>window.em(t,s),[t,v?quad(t):null]);return p.screenshot({type:'jpeg',quality:93})};
 if(process.argv[2]){const p=await mk();for(const t of process.argv[2].split(','))fs.writeFileSync(P+'/t_'+t+'.jpg',await q(p,+t));return b.close()}
 const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-i','-','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p',P+'/v.mp4'],{stdio:['pipe','inherit','inherit']});const W=4,ps=await Promise.all([...Array(W)].map(mk)),n=Math.round((D+.4)*30);

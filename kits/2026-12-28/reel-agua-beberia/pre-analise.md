@@ -1,3 +1,4 @@
 # Pré-análise, "Você beberia essa água?"
 Rascunho sem voz: 7, 6, 5, 4, 4, 6 (média 5,3). Com a voz e a regra da regularização: 7,5, 7, 5,5, 5, 3,5, 6,5 (média 5,8). Corte: 6.
 Falta: voz da Amanda na frase da obrigatoriedade; confirmar etiquetas da foto e autorização das imagens; "pode" dela.
+Depois da segunda nota: frase da obrigatoriedade gravada por ela, imagem nova e logo mais curta. Sem nova nota.
