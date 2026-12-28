@@ -13,3 +13,4 @@ LEIS (Amanda, 28/12/2026: "Não esqueça de colocar todas as leis que sustentem 
 Conferidas em 28/12: Lei 12.651/2012, art. 4º, I (APP de curso d'água); Lei 6.766/1979, art. 3º, parágrafo único, I (área sujeita a inundação) e III (declividade de 30% ou mais, cerca de 17°), que tratam de parcelamento do solo; ABNT NBR 11682 (encostas); ABNT NBR 5681 (controle de aterros).
 MOSTRAR SÓ APROVADO (Amanda, 28/12: "so me mostre aqui depois que os agentes aprovarem a nota do video"): vídeo reprovado pela banca não vai para ela; vai só o aviso com a nota real.
 FORMATO: conferir com ffprobe que o vídeo é yuv420p, perfil High ou Main; yuv444p não abre no celular (aconteceu em 28/12/2026).
+SOM (Amanda, 28/12/2026): efeito próprio para cada movimento; som contínuo (como chuva) só na cena em que acontece; a música abaixa quando o efeito entra. Base: kits/rascunho/reel-mapa-3d/som.py.
