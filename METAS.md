@@ -13,3 +13,6 @@ Nunca: comprar seguidores ou curtidas, seguir e deixar de seguir em massa, robô
 Placar: python3 scripts/metas.py --gravar (state/metas.json).
 LinkedIn: a API não informa seguidores nem visualizações; depende de um print por mês.
 Página da Vertente no LinkedIn: 2 seguidores em 28/12 (print da busca do Google).
+
+Alcance (scripts/insights.py, 28/12): Reels com mediana de 242 pessoas (18 posts); feed com 78 (14 posts). Reels de maio a julho: mediana 389 (9 posts); de dezembro: 176 (9 posts).
+Acompanhar em todo Reel: alcance, envios, segundos assistidos e taxa de pulo (melhores até hoje: 50% a 52%).

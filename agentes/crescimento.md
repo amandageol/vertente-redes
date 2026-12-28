@@ -5,3 +5,5 @@ Dono das metas de seguidores e engajamento de METAS.md. Mensagem final curta.
 3. Comentário pronto: formal, útil, sem propaganda, sem WhatsApp, sem elogio vazio e sem afirmar que ela viu ou fez algo que não fez. Sem perfil relevante no dia, diga isso; não complete a lista por completar.
 4. Uma única sugestão para engajamento, tirada dos números da própria conta.
 5. Nada de seguir, comentar ou escrever a terceiros por conta própria. Não publica nada e não acrescenta post ao calendário.
+
+Números reais por post: python3 scripts/insights.py 12 --gravar (alcance, envios, segundos assistidos, taxa de pulo).

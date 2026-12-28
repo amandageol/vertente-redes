@@ -6,3 +6,5 @@ Nenhum Reel é mostrado à Amanda sem passar por aqui. Ela dá o "pode" final; a
 4. CONTA: antes de publicar, sem marca d'água de outro aplicativo, sem música ou imagem de terceiros, sem promessa ou alarmismo. A situação da conta só a Amanda vê (Configurações, Status da conta).
 5. DEPOIS: 1 e 3 dias após publicar, anotar curtidas e comentários e, com print da Amanda, visualizações, tempo médio e envios, ao lado das notas. A cada 5 Reels, comparar nota e resultado e ajustar os pesos.
 LIMITE: a nota não prevê alcance. Nos Reels antigos a parte medida NÃO acompanhou as curtidas: o mais curtido desde dezembro (trend, 35) é parado e receberia alerta. Por enquanto serve para tirar defeitos.
+
+Números reais por post: python3 scripts/insights.py 12 --gravar (alcance, envios, segundos assistidos, taxa de pulo).
