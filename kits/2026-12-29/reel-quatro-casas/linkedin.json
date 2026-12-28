@@ -1,0 +1,24 @@
+{
+ "tipo": "video",
+ "texto": "Só uma dessas quatro casas está no melhor lugar. Qual você escolheria?\n\nQuatro mapas do mesmo terreno ajudam a responder.\n\nCasa 1, rio: a casa está na faixa de Área de Preservação Permanente, onde a ocupação é, em regra, vedada. Além disso, a cheia chega até ela.\nCasa 2, encosta: em declividade de 30% ou mais (cerca de 17°), a lei só admite lotear se forem atendidas exigências específicas. Com a chuva, o solo pode descer.\nCasa 3, borda: perto demais da borda da encosta, a casa depende da estabilidade dela. A faixa de recuo é definida em estudo, caso a caso.\nCasa 4, relevo suave: longe do rio e da borda, a obra tende a exigir menos corte e aterro. Ainda assim, só a investigação do solo, como a sondagem, confirma as condições para a obra.\n\nOs mapas de APP, declividade, borda e corte e aterro mostram, antes da compra e do projeto, onde a obra tende a exigir menos intervenção e o que precisa ser investigado. Eles orientam, mas não substituem a sondagem nem a análise de estabilidade.\n\nQual você tinha escolhido? Comente 1, 2, 3 ou 4 e envie para quem vai comprar um terreno ou aprovar um loteamento.\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nBase legal e normativa:\n• Lei nº 12.651/2012 (Código Florestal), art. 4º, I\n• Lei nº 6.766/1979 (Parcelamento do Solo Urbano), art. 3º, parágrafo único, I e III\n• ABNT NBR 11682 (Estabilidade de encostas)\n• ABNT NBR 6484 (Sondagem de simples reconhecimento com SPT)\n• ABNT NBR 5681 (Controle tecnológico da execução de aterros em obras de edificações)\n\nModelo ilustrativo, sem relação com um local real.\n\n#Geotecnia #Terreno #APP\n\nAmanda Alves, Geóloga | Vertente Geotecnia e Meio Ambiente",
+ "arquivo": "kits/2026-12-29/reel-quatro-casas/reel.mp4",
+ "titulo": "Quatro casas, um terreno: qual está no melhor lugar?",
+ "portao": {
+  "loop": "abre no primeiro quadro (qual das quatro casas?) e fecha em cerca de 23 s (a 4, mas falta a sondagem)",
+  "entrega": {
+   "pergunta_no_primeiro_quadro": true,
+   "funciona_no_mudo": true,
+   "algo_novo_a_cada_3s": true,
+   "resposta_no_fim": true,
+   "destinatario_do_envio": true,
+   "original_sem_marca": true,
+   "leis_na_tela": true,
+   "horario_e_intervalo": true
+  },
+  "banca": {
+   "media": 6.3,
+   "minima": 5.5
+  },
+  "amanda": "28/12/2026: \"Pode publicar as quatro casas Amanhã\"; depois, \"Quarta então, dia 30 às 18h\"; LinkedIn: \"Publica no LinkedIn também\""
+ }
+}
