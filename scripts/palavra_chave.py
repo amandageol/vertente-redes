@@ -32,12 +32,12 @@ MATERIAIS = {
                     "Se alguma resposta for \"não\" ou \"não sei\", podemos orientar. "
                     "Para indicarmos o próximo passo, responda por aqui: 1) cidade e estado; 2) uso da água (residência, condomínio, empresa, irrigação ou outro); 3) o poço já existe ou ainda será locado. Se preferir, fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
     },
-    "TALUDE": {
+    "ENCOSTA": {
         "publica": "Deixamos uma mensagem no seu direct.",
-        "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Seu talude dá sinais?\": "
-                    + CDN + "materiais/checklist-talude.pdf\n\n"
+        "privada": ("Olá! Agradecemos o interesse. Aqui está o checklist \"Sua encosta dá sinais?\": "
+                    + CDN + "materiais/checklist-encosta.pdf\n\n"
                     "Se você marcou algum sinal, podemos orientar. "
-                    "Para indicarmos o próximo passo, responda por aqui: 1) cidade e estado; 2) onde fica o talude (imóvel, condomínio, obra, via ou outro); 3) há quanto tempo os sinais aparecem. Se preferir, fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
+                    "Para indicarmos o próximo passo, responda por aqui: 1) cidade e estado; 2) onde fica a encosta (imóvel, condomínio, obra, via ou outro); 3) há quanto tempo os sinais aparecem. Se preferir, fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
     },
     "SONDAGEM": {
         "publica": "Deixamos uma mensagem no seu direct.",
@@ -54,6 +54,8 @@ MATERIAIS = {
                     "Para indicarmos o próximo passo, responda por aqui: 1) cidade e estado; 2) tipo de empreendimento (loteamento, condomínio, turismo ou outro); 3) fase (compra do terreno, projeto ou licenciamento). Se preferir, fale conosco pelo WhatsApp (73) 93618-0464. Atendimento em todo o Brasil."),
     },
 }
+
+MATERIAIS["TALUDE"] = MATERIAIS["ENCOSTA"]  # posts antigos pedem TALUDE; a Vertente passou a dizer "encosta" em 28/12/2026
 
 
 def normalizar(t):

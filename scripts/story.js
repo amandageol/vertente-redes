@@ -2,7 +2,7 @@
 // Uso:
 //   node scripts/story.js sobreposicao saida.png '{"titulo":"...","destaque":"...","sub":"..."}'
 //      -> PNG transparente com cartão de texto para pôr sobre foto ou vídeo real (story 1)
-//   node scripts/story.js cartao saida.jpg '{"titulo":"...","destaque":"...","texto":"...","palavra":"TALUDE"}'
+//   node scripts/story.js cartao saida.jpg '{"titulo":"...","destaque":"...","texto":"...","palavra":"ENCOSTA"}'
 //      -> cartão verde da marca com chamada "Responda este story com PALAVRA" e WhatsApp (story 2)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [, , modo, saida, json] = process.argv; const o = JSON.parse(json || '{}');

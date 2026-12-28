@@ -100,13 +100,13 @@
    "largura": 34
   }
  ],
- "svg_render": "<text class='rot' x='540' y='235' text-anchor='middle'>CONTENÇÃO COM DRENOS NO TOPO</text><text class='rot' x='610' y='1000' text-anchor='end'>DESCIDA D’ÁGUA EM DEGRAUS</text><text class='rot' x='300' y='800' text-anchor='middle'>TALUDE REVEGETADO</text>",
+ "svg_render": "<text class='rot' x='540' y='235' text-anchor='middle'>CONTENÇÃO COM DRENOS NO TOPO</text><text class='rot' x='610' y='1000' text-anchor='end'>DESCIDA D’ÁGUA EM DEGRAUS</text><text class='rot' x='300' y='800' text-anchor='middle'>ENCOSTA REVEGETADA</text>",
  "cta": {
   "titulo": "A encosta perto da sua obra já *deslizou*?",
-  "texto": "Quais sinais o seu talude já dá? Receba o nosso checklist e confira.",
-  "palavra": "TALUDE"
+  "texto": "Quais sinais a sua encosta já dá? Receba o nosso checklist e confira.",
+  "palavra": "ENCOSTA"
  },
- "legenda": "Há edificações no topo desta encosta. O terreno ainda dá apoio?\n\nA escarpa do deslizamento chegou junto às edificações do topo, as lonas eram uma proteção provisória e o solo exposto segue sujeito à erosão.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém que mora ou constrói perto de uma encosta assim? Mande este post para essa pessoa.\n\nQuais sinais o seu talude já dá? Comente TALUDE e enviaremos, por mensagem direta, o checklist \"Seu talude dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando a base do talude é erodida? No próximo carrossel.\n\n#Taludes #Geotecnia #Engenharia",
+ "legenda": "Há edificações no topo desta encosta. O terreno ainda dá apoio?\n\nA escarpa do deslizamento chegou junto às edificações do topo, as lonas eram uma proteção provisória e o solo exposto segue sujeito à erosão.\n\nA obra mostrada na terceira imagem é ilustrativa: a definição da solução depende de vistoria, investigação e análise técnica.\n\nConhece alguém que mora ou constrói perto de uma encosta assim? Mande este post para essa pessoa.\n\nQuais sinais a sua encosta já dá? Comente ENCOSTA e enviaremos, por mensagem direta, o checklist \"Sua encosta dá sinais?\".\n\nPara solicitar uma avaliação técnica: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\nE quando a base da encosta é erodida? No próximo carrossel.\n\n#Encostas #Geotecnia #Engenharia",
  "frases": {
   "abertura": {
    "texto": "<small>Há edificações no topo desta encosta.</small>O terreno ainda dá apoio?",

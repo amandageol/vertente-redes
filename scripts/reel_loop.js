@@ -24,7 +24,7 @@ svg .t{fill:none;stroke:#F3EFE6;stroke-width:7;stroke-linecap:round;stroke-linej
 <div class="q"><div class="z"><img src="${base}"><div class="v" id="v"></div><svg id="s1" viewBox="0 0 1080 1350">${c.svg1||''}</svg><svg id="s2" viewBox="0 0 1080 1350">${c.svg2}</svg><svg id="s3" viewBox="0 0 1080 1350">${c.svg3}</svg></div>
 <div id="o" style="position:absolute;inset:0"><div class="z"><img src="${obra}"><svg id="s4" viewBox="0 0 1080 1350">${c.svg_render}</svg></div><div id="il">IMAGEM ILUSTRATIVA</div></div></div>
 <div class="x g" id="a"><div>${d(F.abertura)}</div></div><div class="x" id="b"><div>${d(F.drible)}</div></div><div class="x" id="c"><div>${d(F.gancho)}</div></div><div class="x" id="d"><div>${d(F.ganho)}</div></div>
-<div id="ch">Quais sinais o seu talude já dá?<br>Comente <b>${c.cta.palavra}</b> e receba o checklist</div>
+<div id="ch">Quais sinais a sua encosta já dá?<br>Comente <b>${c.cta.palavra}</b> e receba o checklist</div>
 <script>{const $=i=>document.getElementById(i),k=x=>Math.min(1,Math.max(0,x)),e=x=>1-Math.pow(1-k(x),3);
 const P={};window.pronto=()=>{for(const s of['s1','s2','s3','s4']){const S=$(s);const t=[...S.querySelectorAll('.t')].map(p=>({p,L:p.getTotalLength(),tr:p.classList.contains('tr')}));t.forEach(o=>{o.p.style.strokeDasharray=o.tr?'14 12':o.L});
 const r=[];S.querySelectorAll('.rot').forEach(x=>{let b=x.getBBox();const dx=b.x<48?48-b.x:b.x+b.width>1030?1030-b.x-b.width:0;if(dx){x.setAttribute('x',+x.getAttribute('x')+dx);b=x.getBBox()}const q=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const[a,v]of Object.entries({x:b.x-14,y:b.y-7,width:b.width+28,height:b.height+14,rx:11,fill:'rgba(16,28,12,.84)'}))q.setAttribute(a,v);x.parentNode.insertBefore(q,x);r.push(x,q)});P[s]={t,r}}};
