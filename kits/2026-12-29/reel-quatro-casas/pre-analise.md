@@ -1,0 +1,5 @@
+# Quatro casas: banca de 28/12/2026
+Notas: não pular 6,5 | metade 7 | fim 6 | curtir 5,5 | comentar 7 | enviar 6. Média 6,3. Aprovado. Bancas anteriores: 5,8 (reprovado).
+Correções depois da banca, sem nova nota: "30% ou mais"; a encosta cede um pouco e não volta; tripé e martelo refeitos; final com a resposta.
+Sem foto por decisão da Amanda: o dado real são os mapas.
+Resultado (1 e 3 dias):
