@@ -1,7 +1,9 @@
 # Calendário (vigente desde 28/12/2026; fonte oficial, prevalece sobre o texto da rotina)
 - Qua 30/12 18h: Reel "quatro casas" (APROVADO em 28/12: "Quarta então, dia 30 às 18h"); kits/2026-12-29/reel-quatro-casas/reel.json (Instagram) e linkedin.json (LinkedIn: "Publica no LinkedIn também", 28/12)
 - Seg 04/01 12h: mapa institucional (Instagram e LinkedIn)
+- Qua 06/01 18h: STORY em vídeo, versão anterior da água (kits/2027-01-06/story-agua/story.json)
 - Qui 07/01 18h: Reel "Você beberia essa água?", versão final sobre imagem real (APROVADO em 28/12: "Aprovado"); kits/2026-12-28/reel-agua-beberia/reel.json (Instagram) e linkedin.json (LinkedIn)
+- Dom 10/01 18h: STORY em vídeo, versão anterior da rodovia (kits/2027-01-10/story-rodovia/story.json)
 - Seg 11/01 12h: Reel da rodovia, com a voz da Amanda (saiu de 30/12 por causa do intervalo de 48 h; usar a versão sobre a foto se for aprovada)
 - Qui 14/01 18h: Reel curto, paredão de rocha
 - Qui 21/01 18h: Reel curto, sulcos no corte
@@ -9,6 +11,7 @@
 - Qui 04/02 18h: Reel curto, bloco em balanço
 Os cinco Reels (12,9 s, scripts/reel_loop.js) substituem os carrosséis de mesmo tema e saem só no Instagram: publicar reel.json, nunca post.json. Não há carrossel agendado.
 Voz da Amanda: pedir a gravação nesta conversa, com texto pronto e uns 3 dias de antecedência. O áudio precisa entrar antes de publicar; a versão com voz exige novo "pode". Primeiro pedido: 11/01, para o Reel de 14/01.
+VERSÕES DESCARTADAS VIRAM STORY (Amanda, 28/12: "As q vc descartou, deixe pra publicar como story"): saem na véspera do Reel do mesmo tema. Versão com erro técnico não sai. Não apagar os vídeos usados nos stories.
 Máximo 2 posts por semana no Instagram e 1 no LinkedIn. Nada em 31/12 nem de 08 a 12/02.
 PAUSADOS em 28/12 (kits prontos, não republicar sem pedido): Reels de quadro parado risco, água, licença, taludes, APP, condicionantes e bombeamento.
 Trilha padrão recuperada: assets/trilha/.
