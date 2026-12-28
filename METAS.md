@@ -12,3 +12,4 @@ Lead qualificado = QUENTE na regra do atendimento. Seguidor conta só se vier de
 Nunca: comprar seguidores ou curtidas, seguir e deixar de seguir em massa, robô de curtida, mensagem em massa.
 Placar: python3 scripts/metas.py --gravar (state/metas.json).
 LinkedIn: a API não informa seguidores nem visualizações; depende de um print por mês.
+Página da Vertente no LinkedIn: 2 seguidores em 28/12 (print da busca do Google).

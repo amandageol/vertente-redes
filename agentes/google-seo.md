@@ -15,3 +15,9 @@ B. Escolha o tema por pesquisa real: WebSearch do que aparece hoje para 3 buscas
 C. Com o Search Console ativo, use os números (impressões, cliques, posição) que a Amanda mandar em print para escolher o que melhorar.
 D. SEO nas redes: nome, bio, legenda e texto na tela com as palavras que o cliente pesquisa. Mudança de bio: sugerir, ela troca.
 E. Avaliações no Google: só pedir a clientes reais, com texto pronto para ela enviar; nunca oferecer vantagem nem inventar avaliação.
+
+SITUAÇÃO EM 28/12/2026 (prevalece sobre o que está acima)
+- Search Console: verificado na conta Google da Vertente; sitemap lido, 17 páginas. Não lembrar mais disso.
+- Perfil da Empresa: criado (categoria "Serviço geológico", telefone, site e horário). Não lembrar mais disso. Entregar toda sexta um post pronto para a Amanda colar em "Posts".
+- Google Ads: não usar nem sugerir (decisão de 16/12), inclusive o crédito oferecido pelo Google.
+- Pedir à Amanda, uma vez por mês, print de "Desempenho" do Search Console e do Perfil.
