@@ -9,6 +9,7 @@
 - Qui 21/01 18h: Reel curto, sulcos no corte
 - Qui 28/01 18h: Reel curto, edificações no topo
 - Qui 04/02 18h: Reel curto, bloco em balanço
+STORIES COM AS ARTES DISPENSADAS (Amanda, 28/12: "Todas as artes pra cada um dos casos de reels vc aproveita pra colocar em stories"; "Digo as artes q vc dispensou"), 18h, só Instagram, scripts/story_caso.js: 12/01 rodovia (sinais); 13/01 e 15/01 rocha; 20/01 e 22/01 sulcos; 27/01 e 29/01 topo; 03/02 e 05/02 bloco. Véspera = pergunta e sinais; dia seguinte = solução ilustrativa. Se o Reel mudar de data, o story muda junto. Solução da rodovia fica fora: mostrava canaletas de berma sem berma.
 Os cinco Reels (12,9 s, scripts/reel_loop.js) substituem os carrosséis de mesmo tema e saem só no Instagram: publicar reel.json, nunca post.json. Não há carrossel agendado.
 Voz da Amanda: pedir a gravação nesta conversa, com texto pronto e uns 3 dias de antecedência. O áudio precisa entrar antes de publicar; a versão com voz exige novo "pode". Primeiro pedido: 11/01, para o Reel de 14/01.
 VERSÕES DESCARTADAS VIRAM STORY (Amanda, 28/12: "As q vc descartou, deixe pra publicar como story"): saem na véspera do Reel do mesmo tema. Versão com erro técnico não sai. Não apagar os vídeos usados nos stories.
