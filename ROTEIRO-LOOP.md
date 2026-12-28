@@ -15,3 +15,4 @@ Base: três métricas citadas pelo chefe do Instagram (tempo assistido, curtidas
 6. Prova na tela: mostrar o que se afirma (traço, medida, documento) no momento em que se fala.
 7. Convidar a conferir ("olhe o muro da sua casa"), com verificação simples e segura.
 Medir por Reel: tempo médio assistido, curtidas, comentários e envios divididos pelo alcance.
+8. Loop aberto do começo ao fim: a pergunta da abertura só se resolve no final; cada resposta parcial abre a próxima dúvida; o último quadro emenda no primeiro. Preferir pergunta em que a pessoa escolhe ("qual você escolheria?"). Conferir isso no texto ANTES de pedir a gravação à Amanda.
