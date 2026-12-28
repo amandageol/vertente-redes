@@ -142,5 +142,106 @@
    "destaque": "encosta protegida."
   }
  },
- "svg1": "<path class=\"t gr\" d=\"M470 300 C 500 560, 520 820, 592 1096 L 530 1035 L 592 1096 L 630 1018\"/>"
+ "svg1": "<path class=\"t gr\" d=\"M470 300 C 500 560, 520 820, 592 1096 L 530 1035 L 592 1096 L 630 1018\"/>",
+ "fala": [
+  {
+   "cena": 0,
+   "texto": "Se esse talude romper de novo,",
+   "corte": [
+    3.1,
+    5.3
+   ],
+   "menor": true
+  },
+  {
+   "cena": 0,
+   "texto": "onde a terra *para?*",
+   "corte": [
+    5.62,
+    6.8
+   ]
+  },
+  {
+   "cena": 1,
+   "texto": "Pode parar *na rodovia.*",
+   "corte": [
+    7.33,
+    8.68
+   ]
+  },
+  {
+   "cena": 1,
+   "texto": "A água já abriu *sulco* na encosta.",
+   "corte": [
+    9.17,
+    11.52
+   ]
+  },
+  {
+   "cena": 2,
+   "texto": "O que *protege* a via?",
+   "corte": [
+    11.67,
+    13.02
+   ]
+  },
+  {
+   "cena": 3,
+   "texto": "*Conduzir a água* e proteger o solo.",
+   "corte": [
+    13.26,
+    15.9
+   ]
+  }
+ ],
+ "camera": [
+  [
+   0,
+   1.18,
+   480,
+   430
+  ],
+  [
+   1,
+   1.18,
+   600,
+   930
+  ],
+  [
+   1.45,
+   1.03,
+   540,
+   640
+  ],
+  [
+   2,
+   1.05,
+   540,
+   640
+  ],
+  [
+   3,
+   1.03,
+   560,
+   700
+  ],
+  [
+   4,
+   1.07,
+   560,
+   620
+  ]
+ ],
+ "terra": "M470 300 C 500 560, 520 820, 590 1085",
+ "agua": [
+  "M260 420 L380 700",
+  "M500 380 L600 760",
+  "M720 450 L770 820"
+ ],
+ "fluxo": [
+  "M110 392 L890 349",
+  "M120 732 L890 668",
+  "M890 20 L905 1048",
+  "M1080 985 C600 1135 400 1215 200 1325"
+ ]
 }
