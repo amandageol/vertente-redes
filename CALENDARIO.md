@@ -1,7 +1,7 @@
 # Calendário (vigente desde 28/12/2026; fonte oficial, prevalece sobre o texto da rotina)
 - Qua 30/12 18h: Reel "quatro casas" (APROVADO em 28/12: "Quarta então, dia 30 às 18h"); kits/2026-12-29/reel-quatro-casas/reel.json (Instagram) e linkedin.json (LinkedIn: "Publica no LinkedIn também", 28/12)
 - Seg 04/01 12h: mapa institucional (Instagram e LinkedIn)
-- Qui 07/01 18h: Reel "Você beberia essa água?", com a voz da Amanda (APROVADO em 28/12: "eu gostei, pode programar esse"); kits/2026-12-28/reel-agua-beberia/reel.json (Instagram) e linkedin.json (LinkedIn, o mesmo vídeo, com música: "pode deixar com a musica", 28/12)
+- Qui 07/01 18h: Reel "Você beberia essa água?", versão final sobre imagem real (APROVADO em 28/12: "Aprovado"); kits/2026-12-28/reel-agua-beberia/reel.json (Instagram) e linkedin.json (LinkedIn)
 - Seg 11/01 12h: Reel da rodovia, com a voz da Amanda (saiu de 30/12 por causa do intervalo de 48 h; usar a versão sobre a foto se for aprovada)
 - Qui 14/01 18h: Reel curto, paredão de rocha
 - Qui 21/01 18h: Reel curto, sulcos no corte

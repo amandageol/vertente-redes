@@ -1,11 +1,27 @@
 {
  "tipo": "reel",
- "legenda": "Você beberia essa água?\n\nÁgua transparente pode ser própria para consumo ou não: a olho nu, não é possível saber. Quem responde é a análise de potabilidade, com exames químicos e microbiológicos e coleta bem feita.\n\nA análise de potabilidade é obrigatória na regularização de poços artesianos destinados ao abastecimento humano. O padrão de potabilidade no Brasil está na Portaria GM/MS nº 888/2021.\n\nAs imagens mostram uma coleta e não indicam problema na água filmada.\n\nEnvie para quem usa água de poço.\n\nPara regularizar o seu poço: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#ÁguaDePoço #Potabilidade #Outorga",
+ "legenda": "Você beberia essa água?\n\nÁgua transparente pode ser própria para consumo ou não: a olho nu, não é possível saber. Quem responde é a análise de potabilidade, com exames químicos e microbiológicos e coleta bem feita.\n\nA análise de potabilidade é obrigatória na regularização de poços artesianos destinados ao abastecimento humano. O padrão de potabilidade no Brasil está na Portaria GM/MS nº 888/2021.\n\nA ausência de E. coli faz parte desse padrão, mas, sozinha, não garante a potabilidade: a análise avalia outros parâmetros.\n\nImagem real de campo. A divisão em três copos e o resultado são uma montagem ilustrativa e não indicam problema na água filmada.\n\nQual você teria bebido: 1, 2 ou 3?\n\nEnvie para quem usa água de poço.\n\nPara regularizar o seu poço: WhatsApp (73) 93618-0464. Atendimento em todo o Brasil.\n\n#ÁguaDePoço #Potabilidade #Outorga",
  "arquivos": [
-  "kits/2026-12-28/reel-agua-beberia/reel.mp4"
+  "kits/2026-12-28/reel-agua-beberia/reel-final.mp4"
  ],
  "capa_ms": 900,
  "portao": {
-  "excecao": "aprovado pela Amanda em 28/12/2026, antes da regra (\"eu gostei, pode programar esse\"); banca 5,8"
+  "loop": "abre no primeiro quadro (você beberia?) e vira jogo em 1,9 s (qual dos três copos?); fecha em cerca de 13 s, com o copo 2",
+  "entrega": {
+   "pergunta_no_primeiro_quadro": true,
+   "funciona_no_mudo": true,
+   "algo_novo_a_cada_3s": true,
+   "resposta_no_fim": true,
+   "destinatario_do_envio": true,
+   "original_sem_marca": true,
+   "leis_na_tela": true,
+   "horario_e_intervalo": true
+  },
+  "banca": {
+   "media": 6.3,
+   "minima": 5,
+   "nota": "dada antes dos três ajustes finais"
+  },
+  "amanda": "28/12/2026: \"Aprovado\" (troca pela versão final em 07/01, 18h, Instagram e LinkedIn)"
  }
 }
