@@ -10,3 +10,4 @@ Voz da Amanda: pedir a gravação nesta conversa, com texto pronto e uns 3 dias 
 Máximo 2 posts por semana no Instagram e 1 no LinkedIn. Nada em 31/12 nem de 08 a 12/02.
 PAUSADOS em 28/12 (kits prontos, não republicar sem pedido): Reels de quadro parado risco, água, licença, taludes, APP, condicionantes e bombeamento.
 Trilha padrão recuperada: assets/trilha/.
+ENCERRADO em 28/12 (Amanda: "Não é pra fazer, não tá entregando"): modelo de desenho em quadro parado, tipo "sem e com" (ex.: "Meu poço é pequeno. A multa não foi."). Não criar, não reativar e não sugerir de novo, no Instagram nem no LinkedIn.
