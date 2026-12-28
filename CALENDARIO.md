@@ -1,6 +1,6 @@
 # Calendário (vigente desde 28/12/2026; fonte oficial, prevalece sobre o texto da rotina)
+- Qua 30/12 18h: Reel curto, rodovia no pé do talude, com a voz da Amanda (APROVADO por ela em 28/12: "Deixe esse do jeito que está e programe para depois de amanhã")
 - Seg 04/01 12h: mapa institucional (Instagram e LinkedIn)
-- Qui 07/01 18h: Reel curto, rodovia no pé do talude
 - Qui 14/01 18h: Reel curto, paredão de rocha
 - Qui 21/01 18h: Reel curto, sulcos no corte
 - Qui 28/01 18h: Reel curto, edificações no topo
@@ -12,5 +12,5 @@ PAUSADOS em 28/12 (kits prontos, não republicar sem pedido): Reels de quadro pa
 Trilha padrão recuperada: assets/trilha/.
 ENCERRADO em 28/12 (Amanda: "Não é pra fazer, não tá entregando"): modelo de desenho em quadro parado, tipo "sem e com" (ex.: "Meu poço é pequeno. A multa não foi."). Não criar, não reativar e não sugerir de novo, no Instagram nem no LinkedIn.
 VOZ CLONADA: testada e REPROVADA pela Amanda em 28/12. Modelo, testes e acessos removidos. Não usar nem sugerir de novo; narração só com a voz gravada por ela.
-PADRÃO DOS REELS CURTOS (Amanda, 28/12: "Coloca as legendas também"; "Use motions suaves e orgânicos que prendem o espectador"): voz gravada por ela (scripts/narracao.py), legenda palavra por palavra e movimentos suaves (scripts/reel_vivo.js, campos fala, camera, terra, agua e fluxo do carrossel.json). O vídeo com a voz só entra no repositório depois do "pode". Aguardando aprovação do Reel da rodovia.
+PADRÃO DOS REELS CURTOS (Amanda, 28/12: "Coloca as legendas também"; "Use motions suaves e orgânicos que prendem o espectador"): voz gravada por ela (scripts/narracao.py), legenda palavra por palavra e movimentos suaves (scripts/reel_vivo.js, campos fala, camera, terra, agua e fluxo do carrossel.json). O vídeo com a voz só entra no repositório depois do "pode". Reel da rodovia aprovado em 28/12.
 PRÉ-ANÁLISE obrigatória antes de mostrar qualquer Reel à Amanda: ver PRE-ANALISE.md. Organograma: AGENTES.md.
