@@ -1,4 +1,5 @@
 # Pré-análise de Reels (Amanda, 28/12/2026)
+FOTO PRIMEIRO (Amanda, 28/12/2026: "de todos vc tem que partir das fotos e depois abstrair pra animação"): todo Reel abre com foto ou vídeo real dela e só depois vira animação, com passagem suave entre os dois. Etiqueta "Foto real" ou "Modelo ilustrativo". Sem foto adequada, pedir a ela.
 ESTILO (Amanda, 28/12/2026): a banca também responde "parece institucional e da Vertente, ou parece artificial?". Se parecer artificial, corrigir antes de mostrar a ela.
 PORTÃO OBRIGATÓRIO (Amanda, 28/12/2026: "Daqui em diante todos os reels tem que ter o loop de dopamina, passar pela estratégia de entrega do Instagram e ser aprovado pela banca"). Ordem: 1. loop no roteiro e na imagem (ROTEIRO-LOOP.md), antes de pedir a voz; 2. estratégia de entrega, item por item (lista em scripts/portao.py); 3. banca nova, média 6 ou mais e nenhuma nota abaixo de 5; 4. "pode" da Amanda. O publicador recusa Reel sem os quatro. Nunca preencher um item sem ter conferido. Exceção só com palavras dela.
 Nenhum Reel é mostrado à Amanda sem passar por aqui. Ela dá o "pode" final; a banca não publica nem barra sozinha.
