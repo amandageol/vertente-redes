@@ -17,3 +17,7 @@ Só suba para `kits/` o que já foi aprovado.
 - graph.facebook.com: token do login unificado. Mensagens, comentários e publicação. NÃO lê insights.
 - graph-video.facebook.com: token do usuário do sistema "Claude Vertente". Insights e outros perfis. NÃO lê mensagens (lista vazia).
 Nunca trocar um pelo outro. Tokens só pelo formulário seguro.
+
+## LinkedIn (28/12/2026)
+Publica no perfil da Amanda. Publicar pela página da Vertente exige outra permissão, que pede domínio próprio. Decisão da Amanda: não pagar domínio agora e deixar como está. Não cobrar nem sugerir de novo; retomar só se ela pedir.
+Token renovado em 28/12/2026; lembrete de renovação em 19/02/2027.
