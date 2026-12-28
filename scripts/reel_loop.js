@@ -1,9 +1,11 @@
 // Reel curto (12,9 s, 1080x1920) em roteiro de loop, a partir do carrossel.json (campo "frases").
 // Uso: node scripts/reel_loop.js pasta_do_kit saida.mp4 [quadro_unico_em_segundos]
 // 0 a 2,2 s pergunta | 2,2 a 5,2 virada com traços | 5,2 a 7,5 nova pergunta com o projeto | 7,5 a 10,5 obra pronta, ganho e chamada | logo animada.
+// Com voz: VOZ=narracao.wav TEMPOS=fim_pergunta,fim_virada,fim_gancho,fim_total (segundos). As cenas acompanham a fala e a música abaixa.
 // Áudio: assets/trilha/reel-curto-12s.m4a (trilha padrão, com efeito em 7,4 s e sino em 10,45 s).
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { spawn, execFileSync } = require('child_process');
-const [, , K, OUT, UM] = process.argv; const R = path.join(__dirname, '..'); const c = JSON.parse(fs.readFileSync(K + '/carrossel.json', 'utf8')), F = c.frases;
+const [, , K, OUT, UM] = process.argv; const VOZ = process.env.VOZ, B = [0, 2.2, 5.2, 7.5, 10.5], W = VOZ ? [0, ...process.env.TEMPOS.split(',').map(Number)] : B, D = W[4];
+const warp = t => { for (let i = 1; i < 5; i++) if (t <= W[i] || i == 4) return B[i - 1] + (t - W[i - 1]) * (B[i] - B[i - 1]) / (W[i] - W[i - 1]) }; const R = path.join(__dirname, '..'); const c = JSON.parse(fs.readFileSync(K + '/carrossel.json', 'utf8')), F = c.frases;
 const u = (f, m) => `data:image/${m};base64,` + fs.readFileSync(f).toString('base64'); const base = u(K + '/base.jpg', 'jpeg'), obra = u(K + '/render.jpg', 'jpeg'), logo = u(R + '/assets/logo.png', 'png');
 const d = f => f.texto.replace(new RegExp(f.destaque.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!.*' + f.destaque.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')'), `<i>${f.destaque}</i>`);
 const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet"><style>
@@ -36,10 +38,16 @@ const h=e((t-8.7)/.35);$('ch').style.opacity=h;$('ch').style.transform='translat
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => { console.error('ERRO', e.message); process.exitCode = 1 });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400); await p.evaluate(() => window.pronto());
-  const q = async t => { await p.evaluate(t => new Promise(r => { window.em(t); requestAnimationFrame(() => requestAnimationFrame(r)) }), t); return p.screenshot({ type: 'jpeg', quality: 91 }) };
+  const q = async t0 => { const t = warp(t0); await p.evaluate(t => new Promise(r => { window.em(t); requestAnimationFrame(() => requestAnimationFrame(r)) }), t); return p.screenshot({ type: 'jpeg', quality: 91 }) };
   if (UM) { for (const t of UM.split(',')) fs.writeFileSync(OUT.replace('%', t), await q(+t)); return b.close() }
-  const v = OUT + '.v.mp4', ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-i', R + '/assets/outro-logo-animada.mp4', '-filter_complex', '[0:v]fps=30,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[a][b]xfade=transition=fade:duration=0.4:offset=10.5[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', v], { stdio: ['pipe', 'inherit', 'inherit'] });
-  for (let f = 0; f < 327; f++) if (!ff.stdin.write(await q(f / 30))) await new Promise(r => ff.stdin.once('drain', r));
+  const v = OUT + '.v.mp4', ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-i', R + '/assets/outro-logo-animada.mp4', '-filter_complex', '[0:v]fps=30,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[a][b]xfade=transition=fade:duration=0.4:offset=' + D + '[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', v], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = 0; f < Math.round((D + .4) * 30); f++) if (!ff.stdin.write(await q(f / 30))) await new Promise(r => ff.stdin.once('drain', r));
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
+  if (VOZ) {
+    const T = R + '/assets/trilha/', w = Math.round((W[3] - .1) * 1000), s = Math.round((D - .05) * 1000);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', v, '-i', T + 'trilha-limpa-12s.wav', '-i', VOZ, '-i', T + 'reel-curto-12s-sem-musica.m4a', '-filter_complex',
+      `[2:a]aresample=48000,pan=stereo|c0=c0|c1=c0,apad,asplit[v1][v2];[1:a]volume=-5dB[m0];[m0][v1]sidechaincompress=threshold=0.05:ratio=4:attack=40:release=400[m];[3:a]asplit[x][y];[x]atrim=7.35:8.2,asetpts=PTS-STARTPTS,volume=-8dB,adelay=${w}|${w}[w];[y]atrim=10.4:12.8,asetpts=PTS-STARTPTS,volume=-3dB,adelay=${s}|${s}[s];[m][v2][w][s]amix=inputs=4:normalize=0:duration=first,alimiter=limit=0.89[a]`,
+      '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', OUT]); fs.unlinkSync(v); return;
+  }
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', v, '-i', R + '/assets/trilha/reel-curto-12s.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', OUT]); fs.unlinkSync(v);
 })();
