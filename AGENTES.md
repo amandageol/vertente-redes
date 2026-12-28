@@ -6,9 +6,11 @@ Claude (esta conversa): coordena. Todas as rotinas acordam esta mesma conversa e
 |---|---|---|---|
 | Gestão das redes e conteúdo | todo dia, 9h07 | calendário, criação, publicação | CALENDARIO.md, ROTEIRO-LOOP.md |
 | Atendimento | a cada 2 h, 8h13 às 20h13 | mensagens, comentários, qualificação | agendamento |
-| Crescimento e relacionamento | seg, qua, sex, 8h39 | seguidores, engajamento, lista de interação | agentes/crescimento.md |
+| Crescimento | segunda, 8h39 | decide e ajusta o conteúdo pelos números; pacote da semana | agentes/crescimento.md |
 | Vendas | quinta, 10h21 | leads, retornos, oportunidades | agentes/vendas.md |
 | Google e SEO | sexta, 9h41 | site, artigos, buscas | agentes/google-seo.md |
 | Cobrança das metas | sexta, 16h42 | placar e cobrança | agentes/cobranca.md, METAS.md |
 | Formatos validados | terça, 15h37 | pesquisa de formatos de Reel | agendamento |
 | Banca de pré-análise | a cada Reel | nota independente | PRE-ANALISE.md |
+
+Autonomia (28/12/2026): os agentes decidem e executam. A Amanda dá o "pode" nos Reels, grava a voz e fecha as vendas.

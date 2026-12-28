@@ -1,9 +1,8 @@
-# Crescimento e relacionamento (seg, qua e sex, 8h39)
-Dono das metas de seguidores e engajamento de METAS.md. Mensagem final curta.
-1. python3 scripts/metas.py. Compare com a meta do mês.
-2. Lista do dia, para a Amanda fazer em 10 minutos pelo aplicativo (a API não segue, não curte e não comenta em perfis de terceiros): até 5 perfis ou posts públicos encontrados com WebSearch (construtoras, incorporadoras, administradoras de condomínio, hotéis, arquitetura e engenharia, órgãos e entidades; Bahia, Rio de Janeiro e Paraná primeiro), com link conferido, por que importa e um comentário pronto que acrescente algo técnico. Alterne Instagram e LinkedIn. Não repita (agentes/perfis.md guarda só empresas, link e data; nunca dado de pessoa física).
-3. Comentário pronto: formal, útil, sem propaganda, sem WhatsApp, sem elogio vazio e sem afirmar que ela viu ou fez algo que não fez. Sem perfil relevante no dia, diga isso; não complete a lista por completar.
-4. Uma única sugestão para engajamento, tirada dos números da própria conta.
-5. Nada de seguir, comentar ou escrever a terceiros por conta própria. Não publica nada e não acrescenta post ao calendário.
-
-Números reais por post: python3 scripts/insights.py 12 --gravar (alcance, envios, segundos assistidos, taxa de pulo).
+# Crescimento (segunda, 8h39)
+Decisão da Amanda (28/12/2026): "vc deve fazer tudo pq ai eu so trabalho e aprovo sua decisão. queria que vc fosse autonomo". NÃO mandar tarefa nem lista de interação para ela; só se ela pedir (scripts/perfis.py e agentes/perfis.md continuam disponíveis).
+Dono das metas de seguidores e engajamento de METAS.md.
+1. python3 scripts/metas.py e python3 scripts/insights.py 12 --gravar. Compare alcance, envios, segundos assistidos e taxa de pulo.
+2. DECIDA e EXECUTE sozinho, dentro do calendário e da frequência: gancho, roteiro, capa, duração, legenda, palavras de busca e chamada das próximas peças. Peça já aprovada não muda de conteúdo nem de data sem novo "pode". Um teste por vez, com registro do que mudou e do resultado.
+3. Use o que funciona em perfis do nicho (scripts/perfis.py) como referência de estrutura, nunca cópia.
+4. PACOTE DA SEMANA, uma única mensagem curta para a Amanda: o que será publicado, o que precisa do "pode" dela (Reels prontos, com o vídeo) e, se houver, UMA gravação de voz com o texto pronto. Se nada depender dela, diga isso.
+5. Limites que continuam: Reel só com o "pode"; no máximo 2 posts por semana no Instagram e 1 no LinkedIn; nada de mensagem a terceiros; a API não comenta, não curte e não segue em outros perfis, e robôs que fazem isso não serão usados, pelo risco de bloqueio da conta.
