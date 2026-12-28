@@ -1,7 +1,7 @@
 """Auditoria técnica do site: python3 scripts/seo_auditoria.py"""
 import glob, re, os, json
 R='site'; tit={}; sm=open(f'{R}/sitemap.xml').read(); n=0
-IGNORA='google574571d4c63bbe42.html'  # verificação do Search Console: não apagar
+IGNORA=('googlecd70b27e590fc943.html','google574571d4c63bbe42.html')  # verificação do Search Console (conta da Vertente e a antiga): não apagar
 for f in sorted(glob.glob(R+'/**/*.html',recursive=True)):
     if f.endswith(IGNORA): continue
     h=open(f).read(); p=[]; b=os.path.relpath(f,R)
