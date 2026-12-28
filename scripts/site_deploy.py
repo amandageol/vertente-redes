@@ -33,14 +33,17 @@ def main():
             b = open(cam, "rb").read()
             locais[rel] = b
             arquivos[rel] = hashlib.sha1(b).hexdigest()
-    mudam = [p for p in locais if atuais.get(p) != arquivos[p]]
+    tirar = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--remover=")]  # ex.: --remover=/arquivo.html
+    for p in tirar:
+        print("Remover:", p, "existe" if arquivos.pop(p, None) else "não existe")
+    mudam = [p for p in locais if p in arquivos and atuais.get(p) != arquivos[p]]
     print("Arquivos novos ou alterados:", mudam or "nenhum")
     if "--confirmo" not in sys.argv:
         print("SIMULAÇÃO: nada foi publicado. Use --confirmo."); return
     d = chamar("POST", f"{API}/sites/{SITE}/deploys", json.dumps({"files": arquivos}).encode())
     precisa = set(d.get("required", []))
     for p, b in locais.items():
-        if arquivos[p] in precisa:
+        if arquivos.get(p) in precisa:
             chamar("PUT", f"{API}/deploys/{d['id']}/files{urllib.parse.quote(p)}", b, "application/octet-stream")
     for _ in range(60):
         s = chamar("GET", f"{API}/deploys/{d['id']}")

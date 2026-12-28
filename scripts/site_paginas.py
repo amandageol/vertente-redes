@@ -145,7 +145,7 @@ def pagina(caminho, titulo_tag, desc, corpo, ld):
     base = "../" * prof
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{e(titulo_tag)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
+<title>{e(titulo_tag)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="index, follow"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Vertente Geotecnia e Meio Ambiente"><meta property="og:title" content="{e(titulo_tag)}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{URL}projeto-geologia-1.jpeg">
