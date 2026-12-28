@@ -1,0 +1,4 @@
+# Pré-análise, Reel da rodovia (28/12/2026)
+Banca 1: pular 6, continuar 6, até o fim 5, curtir 5, comentar 4, enviar 5 (média 5,2).
+Banca 2, versão corrigida: 6, 5, 5, 4, 4, 4 (média 4,7). Depois dela: foto subida, câmera aproxima da pista, convite fora da faixa dos botões. Sem terceira nota.
+Abaixo do corte (6). Decisão da Amanda: pendente.
