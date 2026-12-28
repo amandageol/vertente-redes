@@ -41,7 +41,7 @@ carimbo(4.92);put(5.0,bp(nz(.7),500,3500)*np.exp(-U(.7)*7),.22)
 # encosta: trovão, chuva só aqui, solo descendo
 whoosh(6.4,1.1,.34,250,1800,.6,.6,-.6);mapa(7.0)
 v=U(2.6);put(7.75,lp(nz(2.6),190)*(np.exp(-v*1.7)+.7*np.exp(-((v-.55)/.18)**2))*np.minimum(1,v*18),.5,.3,-.2)
-cd=3.0;c=(hp(nz(cd),1300)*.6+bp(nz(cd),400,1300)*.5)*env(cd,.55,.75);c2=(hp(nz(cd),1500)*.6+bp(nz(cd),400,1300)*.5)*env(cd,.55,.75);put(7.7,c,.17,-.9);put(7.7,c2,.17,.9)
+cd=2.4;c=(hp(nz(cd),1300)*.6+bp(nz(cd),400,1300)*.5)*env(cd,.55,.75);c2=(hp(nz(cd),1500)*.6+bp(nz(cd),400,1300)*.5)*env(cd,.55,.75);put(7.7,c,.17,-.9);put(7.7,c2,.17,.9)
 d=1.9;v=U(d);put(8.45,lp(nz(d),130)*env(d,.5,.5)*(1+.4*np.sin(2*np.pi*7*v)),.62);put(8.5,bp(nz(1.7),120,650)*env(1.7,.6,.4),.3,-.3,.2)
 for t in (8.55,8.8,9.12):estalo(t,.26)
 pedras(8.6,1.4,46,.17,.7);carimbo(9.02,.45);boom(9.68,.6,48,1.1);pedras(9.72,.7,16,.12,1.6)
@@ -52,8 +52,10 @@ carimbo(11.23,.4);v=U(1.2);put(11.15,lp(nz(1.2),240)*env(1.2,.25,.6),.42);pedras
 # corte e aterro: ambiente limpa, terra sendo nivelada, casa assenta
 whoosh(12.35,1.1,.3,300,2600,.6,.5,-.5);mapa(13.05,.13)
 v=U(1.35);put(13.5,bp(nz(1.35),160,900)*env(1.35,.2,.3)*(.6+.4*np.sign(np.sin(2*np.pi*3*v))*.5),.26,.5,-.5);pedras(13.55,1.1,22,.08)
-whoosh(13.95,1.0,.24,300,3200,.92);boom(15.02,.42,78,.5)
-for i,f in enumerate((659,988,1319)):v=U(.9);put(15.08+i*.075,np.sin(2*np.pi*f*v)*np.exp(-v*6)*np.minimum(1,v*300),.13)
+whoosh(13.95,1.0,.24,300,3200,.92);boom(15.45,.3,78,.5)
+for i,f in enumerate((659,988,1319)):v=U(.9);put(15.47+i*.075,np.sin(2*np.pi*f*v)*np.exp(-v*6)*np.minimum(1,v*300),.13)
+for t in (14.35,14.67,14.99,15.31):
+    v=U(.45);put(t,np.sin(2*np.pi*1180*v)*np.exp(-v*16)*.5+np.sin(2*np.pi*2730*v)*np.exp(-v*24)*.3+np.sin(2*np.pi*120*v)*np.exp(-v*22),.34,.35)
 # mapas se separam: quatro folhas subindo de tom
 whoosh(15.75,1.2,.26,200,1500,.7)
 for i in range(4):
