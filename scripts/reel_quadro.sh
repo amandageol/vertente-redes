@@ -9,7 +9,7 @@ T=$(mktemp -d)
 python3 "$R/scripts/fundo_foto.py" "$FOTO" "$T/bg.png"
 python3 "$R/scripts/fundo_foto.py" "$FOTO" "$T/quadro.png" "$IMG"
 node "$R/scripts/card_cta.js" "$T/card.png" "$TIT" "$TXT" "$PAL" "$T/bg.png"
-ffmpeg -v error -y -loop 1 -framerate 30 -t 8 -i "$T/quadro.png" -loop 1 -framerate 30 -t 3.5 -i "$T/card.png" -i "$R/assets/outro-logo-animada.mp4" -filter_complex "[0:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[a];[1:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[c];[2:v]fps=30,format=yuv420p,setsar=1[b];[a][c]xfade=transition=slideleft:duration=0.5:offset=7.5[ac];[ac][b]xfade=transition=fade:duration=0.5:offset=10.5[v]" -map "[v]" -c:v libx264 -crf 20 -preset veryfast -r 30 "$T/v.mp4"
+ffmpeg -v error -y -loop 1 -framerate 30 -t 8 -i "$T/quadro.png" -loop 1 -framerate 30 -t 3.5 -i "$T/card.png" -i "$R/assets/outro-logo-animada.mp4" -filter_complex "[0:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[a];[1:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[c];[2:v]fps=30,format=yuv420p,setsar=1[b];[a][c]xfade=transition=slideleft:duration=0.5:offset=7.5[ac];[ac][b]xfade=transition=fade:duration=0.5:offset=10.5[v]" -map "[v]" -c:v libx264 -pix_fmt yuv420p -crf 20 -preset veryfast -r 30 "$T/v.mp4"
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$T/v.mp4")
 # efeitos de transição: whoosh (ruído filtrado com envelope) no deslize e toque suave (sino) na logo
 ffmpeg -v error -y -f lavfi -i "anoisesrc=d=0.7:c=pink:a=0.9" -af "highpass=f=400,lowpass=f=5000,afade=t=in:d=0.35:curve=exp,afade=t=out:st=0.35:d=0.35,volume=12dB,aformat=channel_layouts=stereo" -ar 48000 "$T/whoosh.wav"

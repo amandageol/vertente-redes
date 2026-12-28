@@ -40,7 +40,7 @@ const h=e((t-8.7)/.35);$('ch').style.opacity=h;$('ch').style.transform='translat
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400); await p.evaluate(() => window.pronto());
   const q = async t0 => { const t = warp(t0); await p.evaluate(t => new Promise(r => { window.em(t); requestAnimationFrame(() => requestAnimationFrame(r)) }), t); return p.screenshot({ type: 'jpeg', quality: 91 }) };
   if (UM) { for (const t of UM.split(',')) fs.writeFileSync(OUT.replace('%', t), await q(+t)); return b.close() }
-  const v = OUT + '.v.mp4', ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-i', R + '/assets/outro-logo-animada.mp4', '-filter_complex', '[0:v]fps=30,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[a][b]xfade=transition=fade:duration=0.4:offset=' + D + '[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', v], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const v = OUT + '.v.mp4', ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-i', R + '/assets/outro-logo-animada.mp4', '-filter_complex', '[0:v]fps=30,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[a][b]xfade=transition=fade:duration=0.4:offset=' + D + '[v]', '-map', '[v]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '19', '-preset', 'veryfast', v], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < Math.round((D + .4) * 30); f++) if (!ff.stdin.write(await q(f / 30))) await new Promise(r => ff.stdin.once('drain', r));
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
   if (VOZ) {

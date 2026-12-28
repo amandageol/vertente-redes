@@ -28,7 +28,7 @@ cp "$T/render.jpg" "$K/render.jpg"
 node "$R/scripts/carrossel_ve.js" "$T/a.json" "$T/a"
 node "$R/scripts/carrossel_ve.js" "$T/b.json" "$T/b"
 cp "$T/a/slide-1.jpg" "$K/slide-1.jpg"; cp "$T/a/slide-2-mudo.mp4" "$K/slide-2.mp4"
-ffmpeg -v error -y -i "$T/a/slide-3-mudo.mp4" -i "$T/b/slide-1-mudo.mp4" -filter_complex "[0:v]fps=30,format=yuv420p[a];[1:v]fps=30,format=yuv420p[b];[a][b]xfade=transition=fade:duration=0.35:offset=$(cat "$T/off")[v]" -map "[v]" -c:v libx264 -crf 20 -preset veryfast -movflags +faststart "$K/slide-3.mp4"
+ffmpeg -v error -y -i "$T/a/slide-3-mudo.mp4" -i "$T/b/slide-1-mudo.mp4" -filter_complex "[0:v]fps=30,format=yuv420p[a];[1:v]fps=30,format=yuv420p[b];[a][b]xfade=transition=fade:duration=0.35:offset=$(cat "$T/off")[v]" -map "[v]" -c:v libx264 -pix_fmt yuv420p -crf 20 -preset veryfast -movflags +faststart "$K/slide-3.mp4"
 mapfile -t L < "$T/cta.txt"
 "$R/scripts/carrossel_fecho.sh" "$K/base.jpg" "$K" "${L[0]}" "${L[1]}" "${L[2]}"
 rm -f "$K"/slide-4.jpg "$K"/slide-5.jpg

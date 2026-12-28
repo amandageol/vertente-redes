@@ -55,6 +55,7 @@ def url_publica(caminho_relativo):
 def publicar(manifesto, confirmo):
     m = json.load(open(manifesto, encoding="utf-8"))
     tipo, legenda = m["tipo"], m.get("legenda", "")
+    from formato import conferir; conferir(m["arquivos"])
     midias = [url_publica(p) for p in m["arquivos"]]
     print(f"Peça: {tipo} | {len(midias)} arquivo(s) | legenda de {len(legenda)} caracteres")
     for u in midias:

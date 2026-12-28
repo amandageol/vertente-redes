@@ -95,6 +95,7 @@ def publicar(manifesto, confirmo):
     print(f"Peça LinkedIn: {tipo} | texto de {len(texto)} caracteres" + (f" | arquivo {m['arquivo']}" if m.get("arquivo") else ""))
     if len(texto) > 3000:
         sys.exit("Texto acima de 3.000 caracteres: reduza.")
+    from formato import conferir; conferir([m["arquivo"]] if m.get("arquivo") else [])
     if not confirmo:
         print("SIMULAÇÃO: nada foi publicado. Use --confirmo após a aprovação da Amanda."); return
     post = {"author": AUTOR, "commentary": escapar(texto), "visibility": "PUBLIC",
