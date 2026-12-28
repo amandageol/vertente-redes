@@ -1,6 +1,6 @@
 {
- "svg2": "<ellipse class='t fino' cx='430' cy='40' rx='240' ry='48'/><text class='rot' x='430' y='135' text-anchor='middle'>LONAS PROVISÓRIAS</text><path class='t' d='M260,420 L380,700 m-25,-12 l25,12 l4,-27'/><path class='t' d='M500,380 L600,760 m-23,-15 l23,15 l8,-26'/><path class='t' d='M720,450 L770,820 m-20,-18 l20,18 l12,-24'/><text class='rot' x='640' y='560' text-anchor='start'>SULCOS DE EROSÃO</text><path class='t tr fino' d='M120,1200 C80,800 100,300 110,0'/><path class='t fino' d='M200,1350 C400,1240 600,1160 1080,1010'/><text class='rot' x='760' y='1030' text-anchor='middle'>RODOVIA NO PÉ DO TALUDE</text>",
- "svg3": "<path class='t' d='M110,380 L1000,330 M110,405 L1000,355'/><path class='t' d='M120,720 L1060,640 M120,745 L1060,665'/><path class='t' d='M875,20 L890,1050 M905,20 L920,1045'/><path class='t' d='M200,1325 C400,1215 600,1135 1080,985'/><text class='rot' x='520' y='310' text-anchor='middle'>CANALETAS DE BERMA</text><text class='rot' x='860' y='900' text-anchor='end'>DESCIDA D’ÁGUA</text><text class='rot' x='470' y='1080' text-anchor='middle'>CANALETA DE PÉ</text>",
+ "svg2": "<ellipse class='t fino' cx='430' cy='40' rx='240' ry='48'/><text class='rot' x='430' y='135' text-anchor='middle'>LONAS PROVISÓRIAS</text><path class='t' d='M260,420 L380,700 m-25,-12 l25,12 l4,-27'/><path class='t' d='M500,380 L600,760 m-23,-15 l23,15 l8,-26'/><path class='t' d='M720,450 L770,820 m-20,-18 l20,18 l12,-24'/><text class='rot' x='590' y='408' text-anchor='start'>SULCOS DE EROSÃO</text><path class='t tr fino' d='M120,1200 C80,800 100,300 110,0'/><path class='t fino' d='M200,1350 C400,1240 600,1160 1080,1010'/><text class='rot' x='600' y='985' text-anchor='middle'>RODOVIA NO PÉ DO TALUDE</text>",
+ "svg3": "<path class='t' d='M110,380 L1000,330 M110,405 L1000,355'/><path class='t' d='M120,720 L1060,640 M120,745 L1060,665'/><path class='t' d='M875,20 L890,1050 M905,20 L920,1045'/><path class='t' d='M200,1325 C400,1215 600,1135 1080,985'/><text class='rot' x='520' y='310' text-anchor='middle'>CANALETAS DE BERMA</text><text class='rot' x='860' y='900' text-anchor='end'>DESCIDA D’ÁGUA</text><text class='rot' x='420' y='1010' text-anchor='middle'>CANALETA DE PÉ</text>",
  "render_ops": [
   {
    "op": "grama",
@@ -142,7 +142,7 @@
    "destaque": "encosta protegida."
   }
  },
- "svg1": "<path class=\"t gr\" d=\"M470 300 C 500 560, 520 820, 592 1096 L 530 1035 L 592 1096 L 630 1018\"/>",
+ "svg1": "<path class=\"t gr\" d=\"M470 300 C 500 560, 525 850, 604 1140 L 540 1082 L 604 1140 L 638 1062\"/>",
  "fala": [
   {
    "cena": 0,
@@ -197,18 +197,18 @@
  "camera": [
   [
    0,
-   1.18,
-   480,
-   430
+   1.07,
+   540,
+   900
   ],
   [
    1,
-   1.18,
-   600,
-   930
+   1.22,
+   610,
+   960
   ],
   [
-   1.45,
+   1.6,
    1.03,
    540,
    640
@@ -232,7 +232,7 @@
    620
   ]
  ],
- "terra": "M470 300 C 500 560, 520 820, 590 1085",
+ "terra": "M470 300 C 500 560, 525 850, 612 1168",
  "agua": [
   "M260 420 L380 700",
   "M500 380 L600 760",

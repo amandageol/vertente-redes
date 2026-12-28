@@ -1,0 +1,8 @@
+# Pré-análise de Reels (Amanda, 28/12/2026)
+Nenhum Reel é mostrado à Amanda sem passar por aqui. Ela dá o "pode" final; a banca não publica nem barra sozinha.
+1. MEDIDA: `python3 scripts/pre_analise.py video.mp4` (duração, formato, movimento na abertura, trecho parado, volume). Alerta se corrige ou se justifica.
+2. BANCA: um agente novo, que não participou da criação, vê os quadros e a narração como um desconhecido rolando o feed e dá nota de 0 a 10 para: deixar de pular (2 s), continuar (5 s), ver até o fim, curtir, comentar, enviar. Cada nota com o segundo e o motivo, até 4 mudanças em ordem de impacto e defeitos visuais (250 px de cima, 20% de baixo e faixa direita são cobertos pelo aplicativo).
+3. CORTE: média 6 ou mais e nenhuma nota abaixo de 5. Abaixo disso, corrigir e passar uma única vez por outra banca nova. Se continuar abaixo, mostrar à Amanda com a nota real e a recomendação. Nunca arredondar nota para passar.
+4. CONTA: antes de publicar, sem marca d'água de outro aplicativo, sem música ou imagem de terceiros, sem promessa ou alarmismo. A situação da conta só a Amanda vê (Configurações, Status da conta).
+5. DEPOIS: 1 e 3 dias após publicar, anotar curtidas e comentários e, com print da Amanda, visualizações, tempo médio e envios, ao lado das notas. A cada 5 Reels, comparar nota e resultado e ajustar os pesos.
+LIMITE: a nota não prevê alcance. Nos Reels antigos a parte medida NÃO acompanhou as curtidas: o mais curtido desde dezembro (trend, 35) é parado e receberia alerta. Por enquanto serve para tirar defeitos.
