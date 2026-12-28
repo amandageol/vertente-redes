@@ -6,8 +6,8 @@ Claude (esta conversa): coordena. Todas as rotinas acordam esta mesma conversa e
 |---|---|---|---|
 | Gestão das redes e conteúdo | todo dia, 9h07 | calendário, criação, publicação | CALENDARIO.md, ROTEIRO-LOOP.md |
 | Atendimento | a cada 2 h, 8h13 às 20h13 | mensagens, comentários, qualificação | agendamento |
-| Crescimento e lista do dia | todo dia, 8h39 | decide pelos números; manda à Amanda 5 perfis e as decisões | agentes/crescimento.md |
-| Vendas | quinta, 10h21 | leads, retornos, oportunidades | agentes/vendas.md |
+| Crescimento e lista do dia | todo dia, 9h48, para chegar às 10h | decide pelos números; manda à Amanda 5 perfis e as decisões | agentes/crescimento.md |
+| Vendas | quinta, 8h52 | leads, retornos, oportunidades | agentes/vendas.md |
 | Google e SEO | sexta, 9h41 | site, artigos, buscas | agentes/google-seo.md |
 | Cobrança das metas | sexta, 16h42 | placar e cobrança | agentes/cobranca.md, METAS.md |
 | Formatos validados | terça, 15h37 | pesquisa de formatos de Reel | agendamento |

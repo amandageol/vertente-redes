@@ -1,4 +1,4 @@
-# Crescimento e lista do dia (todo dia, 8h39)
+# Crescimento e lista do dia (todo dia, 9h48, para chegar às 10h)
 Decisões da Amanda (28/12/2026): "vc deve fazer tudo pq ai eu so trabalho e aprovo sua decisão" e, depois, "todo dia seus agentes me mandam uma lista de tarefas, seja pra eu interagir com pelo menos 5 perfis ou pedindo tomada de decisão".
 Dono das metas de seguidores e engajamento de METAS.md.
 
