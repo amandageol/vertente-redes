@@ -7,5 +7,10 @@ Conferir com python3 scripts/perfis.py usuario (-v mostra a legenda inteira). NÃ
 | 28/12/2026 | construforte.construtora | https://www.instagram.com/reel/DhfvcpKpTtj/ |
 | 28/12/2026 | prefeituraportoseguro | https://www.instagram.com/p/DheGVXUEQmK/ |
 | 28/12/2026 | abegbrasil | https://www.instagram.com/p/DhA8ihQDuNZ/ |
+| 29/12/2026 | somaurbanismo | https://www.instagram.com/reel/DhfYmT6kRT-/ |
+| 29/12/2026 | vcaconstrutora | https://www.instagram.com/p/Dhfyz-gkarx/ |
+| 29/12/2026 | crearj | https://www.instagram.com/p/DhQu8skkanI/ |
+| 29/12/2026 | sindusconpr | https://www.instagram.com/p/DhK1bJBJHRG/ |
+| 29/12/2026 | creaparana | https://www.instagram.com/p/DhgeZpxlsnx/ |
 
 Sugeridos para seguir em 28/12: sinduscon_ba, construforte.construtora, terravista.construtora, creddinh_construtora, abegbrasil, abmsnacional, febrageo.
