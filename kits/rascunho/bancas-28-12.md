@@ -7,3 +7,7 @@ Texto escolhido por ela em seguida: "Deixa só ausente". Na tela e na legenda: "
 ## Fechamento de 28/12
 Rodovia: 5,3 (3D), 5,5, 5,8 e 6,2 (aprovada; 7, 7, 5, 6, 6, 6). Água: 5,8, 5,8 e 6,3 (aprovada; 7, 7, 6, 5, 7, 6). Quatro casas: 6,3.
 Lição: o ponto fraco é o fim; na rodovia a resposta sai na metade. Nos próximos, segurar a resposta até o último terço. Canaleta de berma fica no lado interno, junto ao pé da encosta de cima.
+
+## Suscetibilidade (arte sem voz)
+Versão 1: 5,5. Versão 2: 5,8. Versão 3: 6,1 (aprovada). Com os termos técnicos da Amanda: 6,0 (aprovada no limite; 7, 5, 6, 6, 6, 6).
+Lições: trinca é sinal de movimento, não de suscetibilidade; a resposta precisa dizer por quê; conferir se todas as áreas do mapa final combinam com as camadas; sigla técnica volta sempre com tradução.
