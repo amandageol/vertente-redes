@@ -12,5 +12,10 @@ Conferir com python3 scripts/perfis.py usuario (-v mostra a legenda inteira). NÃ
 | 29/12/2026 | crearj | https://www.instagram.com/p/DhQu8skkanI/ |
 | 29/12/2026 | sindusconpr | https://www.instagram.com/p/DhK1bJBJHRG/ |
 | 29/12/2026 | creaparana | https://www.instagram.com/p/DhgeZpxlsnx/ |
+| 30/12/2026 | confea_ | https://www.instagram.com/p/DhitDE0HdC-/ |
+| 30/12/2026 | creaba | https://www.instagram.com/reel/DhaaWoLzNyu/ |
+| 30/12/2026 | abrhidro | https://www.instagram.com/p/DhgUsFRDj9b/ |
+| 30/12/2026 | construtoralaguna | https://www.instagram.com/p/DhVJ2MtkegP/ |
+| 30/12/2026 | prestesconstrutora | https://www.instagram.com/p/Dg-9DQNiaZY/ |
 
 Sugeridos para seguir em 28/12: sinduscon_ba, construforte.construtora, terravista.construtora, creddinh_construtora, abegbrasil, abmsnacional, febrageo.
