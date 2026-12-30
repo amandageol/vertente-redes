@@ -1,5 +1,5 @@
 # Calendário (vigente desde 28/12/2026; fonte oficial, prevalece sobre o texto da rotina)
-- Qua 30/12 18h: Reel "quatro casas" (APROVADO em 28/12: "Quarta então, dia 30 às 18h"); kits/2026-12-29/reel-quatro-casas/reel.json (Instagram) e linkedin.json (LinkedIn: "Publica no LinkedIn também", 28/12)
+- Qua 30/12 18h: Reel "quatro casas" (APROVADO em 28/12: "Quarta então, dia 30 às 18h"); kits/2026-12-29/reel-quatro-casas/reel.json (Instagram) e linkedin.json (LinkedIn: "Publica no LinkedIn também", 28/12). PUBLICADO às 18h01: https://www.instagram.com/reel/Dhlka4_h70H/ e https://www.linkedin.com/feed/update/urn:li:ugcPost:7544145540943405056/
 - Seg 04/01 12h: mapa institucional (Instagram e LinkedIn)
 - Qua 06/01 18h: STORY em vídeo, versão anterior da água (kits/2027-01-06/story-agua/story.json)
 - Qui 07/01 18h: Reel "Você beberia essa água?", versão final sobre imagem real (APROVADO em 28/12: "Aprovado"); kits/2026-12-28/reel-agua-beberia/reel.json (Instagram) e linkedin.json (LinkedIn)
