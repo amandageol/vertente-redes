@@ -1,0 +1,179 @@
+[
+ {
+  "data": "2027-01-01",
+  "foto": "assets/stories/encosta.jpg",
+  "sup": "Vai construir em 2027?",
+  "tit": "Comece pelo *terreno.*",
+  "cap": "Relevo, água, solo e restrições legais definem o que cabe em cada lote.",
+  "pe": "Responda *TERRENO* e receba o checklist"
+ },
+ {
+  "data": "2027-01-09",
+  "foto": "kits/2026-12-03/linkedin-teste-vazao/teste-vazao.jpg",
+  "sup": "Seu poço dá água.",
+  "tit": "Mas *quanta?*",
+  "cap": "O teste de bombeamento mede a vazão e o quanto o nível da água desce.",
+  "pe": "Responda *POÇO* e receba o checklist"
+ },
+ {
+  "data": "2027-01-11",
+  "foto": "assets/stories/canteiro.jpg",
+  "sup": "Quem decide é o subsolo:",
+  "tit": "fundação rasa ou *profunda?*",
+  "cap": "A escolha depende das cargas da obra e do que a sondagem encontra.",
+  "pe": "Responda *SONDAGEM* e receba o checklist"
+ },
+ {
+  "data": "2027-01-14",
+  "foto": "kits/2026-12-26/carrossel-corte-crista/base.jpg",
+  "sup": "Tem vegetação no topo.",
+  "tit": "A encosta está *protegida?*",
+  "cap": "Nem sempre. Aqui, a água já abriu sulcos na face do corte.",
+  "pe": "Responda *ENCOSTA* e receba o checklist"
+ },
+ {
+  "data": "2027-01-16",
+  "foto": "site/artigos/img/poco-coleta-amostra.jpg",
+  "sup": "A água é transparente.",
+  "tit": "Ela é *potável?*",
+  "cap": "A aparência não responde. Quem responde é a análise em laboratório.",
+  "pe": "Responda *POÇO* e receba o checklist"
+ },
+ {
+  "data": "2027-01-17",
+  "foto": "site/artigos/img/mapa-terreno-24.jpg",
+  "sup": "Antes de comprar a área:",
+  "tit": "quanto dela pode ser *ocupado?*",
+  "cap": "Mata, APP e declividade limitam o uso. O mapa mostra onde.",
+  "pe": "Responda *TERRENO* e receba o checklist",
+  "nota": "Mapa de projeto real, elaboração Vertente",
+  "mapa": 1
+ },
+ {
+  "data": "2027-01-18",
+  "foto": "kits/2026-12-24/carrossel-muro-erosao/base.jpg",
+  "sup": "O muro parece firme.",
+  "tit": "E o solo *embaixo* dele?",
+  "cap": "A erosão retira o apoio do muro aos poucos.",
+  "pe": "Responda *ENCOSTA* e receba o checklist"
+ },
+ {
+  "data": "2027-01-19",
+  "foto": "site/projeto-obra-4.jpeg",
+  "sup": "No relatório de sondagem,",
+  "tit": "o que é o número *N?*",
+  "cap": "São os golpes necessários para cravar os últimos 30 cm do amostrador (ABNT NBR 6484).",
+  "pe": "Responda *SONDAGEM* e receba o checklist"
+ },
+ {
+  "data": "2027-01-21",
+  "foto": "site/artigos/img/mapa-terreno-30.jpg",
+  "sup": "Vai aplainar o terreno?",
+  "tit": "Veja quanta *terra* se move",
+  "cap": "O mapa de corte e aterro compara o terreno natural com o projeto.",
+  "pe": "Responda *TERRENO* e receba o checklist",
+  "nota": "Mapa de projeto real, elaboração Vertente",
+  "mapa": 1
+ },
+ {
+  "data": "2027-01-23",
+  "foto": "assets/stories/encosta.jpg",
+  "sup": "Há dois sinais nesta foto.",
+  "tit": "Você *encontra?*",
+  "cap": "A resposta sai amanhã, aqui nos stories.",
+  "pe": "Responda com o seu palpite"
+ },
+ {
+  "data": "2027-01-24",
+  "foto": "kits/2026-12-16/linkedin-encosta-sinais/imagem.jpg",
+  "sup": "Os dois sinais de ontem:",
+  "tit": "você *acertou?*",
+  "cap": "Falésia exposta e solo sem cobertura. Os dois pedem avaliação antes da obra.",
+  "pe": "Responda *ENCOSTA* e receba o checklist",
+  "mapa": 1
+ },
+ {
+  "data": "2027-01-25",
+  "foto": "site/artigos/img/talude-erosao-muro-solucao.jpg",
+  "sup": "A mesma encosta do muro,",
+  "tit": "agora com o solo *protegido*",
+  "cap": "Contenção com drenos, vegetação e canaleta no pé.",
+  "pe": "Responda *ENCOSTA* e receba o checklist",
+  "nota": "Imagem ilustrativa. A solução depende de análise técnica."
+ },
+ {
+  "data": "2027-01-26",
+  "foto": "kits/2026-12-26/carrossel-corte-crista/render.jpg",
+  "sup": "Como proteger este corte?",
+  "tit": "Uma solução *possível*",
+  "cap": "Canaletas para conduzir a água, berma e vegetação na face.",
+  "pe": "Responda *ENCOSTA* e receba o checklist",
+  "nota": "Imagem ilustrativa. A solução depende de análise técnica."
+ },
+ {
+  "data": "2027-01-28",
+  "foto": "assets/stories/poco-nivel.jpg",
+  "sup": "Medir o nível do poço",
+  "tit": "serve para *quê?*",
+  "cap": "Para perceber cedo se a água está baixando e ajustar o bombeamento.",
+  "pe": "Responda *POÇO* e receba o checklist"
+ },
+ {
+  "data": "2027-01-30",
+  "foto": "assets/stories/canteiro.jpg",
+  "sup": "Todo serviço técnico de engenharia",
+  "tit": "precisa de *ART*",
+  "cap": "Ela registra quem responde tecnicamente pela obra ou pelo serviço. Lei nº 6.496/1977.",
+  "pe": "Salve para conferir na próxima contratação"
+ },
+ {
+  "data": "2027-01-31",
+  "foto": "kits/2026-12-03/linkedin-teste-vazao/teste-vazao.jpg",
+  "sup": "Usar água de poço",
+  "tit": "exige *outorga?*",
+  "cap": "Em regra, sim. Usos pouco expressivos podem ser dispensados. Lei nº 9.433/1997, art. 12.",
+  "pe": "Responda *POÇO* e receba o checklist"
+ },
+ {
+  "data": "2027-02-01",
+  "foto": "site/artigos/img/mapa-terreno-8.jpg",
+  "sup": "O terreno parece plano?",
+  "tit": "Veja no *mapa.*",
+  "cap": "A declividade influencia o projeto, o corte, o aterro e a drenagem.",
+  "pe": "Responda *TERRENO* e receba o checklist",
+  "nota": "Mapa de projeto real, elaboração Vertente",
+  "mapa": 1
+ },
+ {
+  "data": "2027-02-02",
+  "foto": "kits/2026-12-22/carrossel-fraturas-teste/base.jpg",
+  "sup": "Poço em rocha:",
+  "tit": "onde a água *circula?*",
+  "cap": "Principalmente pelas fraturas. Por isso, elas orientam a locação do poço.",
+  "pe": "Responda *POÇO* e receba o checklist"
+ },
+ {
+  "data": "2027-02-06",
+  "foto": "site/projeto-obra-3.jpeg",
+  "sup": "Fundação profunda:",
+  "tit": "perfurar até *onde?*",
+  "cap": "A sondagem indica as camadas do subsolo. O projeto define a profundidade.",
+  "pe": "Responda *SONDAGEM* e receba o checklist"
+ },
+ {
+  "data": "2027-02-07",
+  "foto": "site/projeto-obra-4.jpeg",
+  "sup": "Um punhado de solo já dá uma pista.",
+  "tit": "Areia, silte ou *argila?*",
+  "cap": "A textura orienta em campo. Quem confirma é o ensaio de granulometria.",
+  "pe": "Responda *SONDAGEM* e receba o checklist"
+ },
+ {
+  "data": "2027-02-04",
+  "foto": "assets/stories/poco-nivel.jpg",
+  "sup": "Você sabe a que profundidade está",
+  "tit": "a água do *seu poço?*",
+  "cap": "O nível varia com a época do ano e com o bombeamento. Medir sempre mostra a tendência.",
+  "pe": "Responda *POÇO* e receba o checklist"
+ }
+]
