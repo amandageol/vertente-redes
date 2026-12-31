@@ -29,3 +29,9 @@ Decisão em 14/01: 2 ou 3 bons = repetir o padrão nos próximos temas; 1 bom = 
 4. Mandar a ela a arte com o texto pronto, com o tempo de cada frase; ela grava nesta conversa.
 5. Voz, legenda, efeitos e trilha; banca final.
 6. Mostrar aprovado; publicar só com o "pode". Artes dispensadas viram story.
+
+## Final dos Reels (Amanda, 31/12/2026)
+"No finalzinho faltou um CTA pra salvar curtir compartilhar. Qnd chega na animação da logo, as pessoas pulam."
+- Todo Reel novo termina na própria cena, em movimento, com o painel Curta, Salve, Envie (scripts/cta_final.js e monta_cta.sh). Sem animação da logo no fim; a marca fica no selo do canto.
+- Painel só com ícone e verbo, até x=940, som até o último quadro. O destinatário do envio e a pergunta para comentar continuam na tela.
+- Quatro casas, 31/12 14h47: alcance 1.280, 31 curtidas, 1 envio, 0 salvamentos, 0 comentários, 14,1 s assistidos de 26.
