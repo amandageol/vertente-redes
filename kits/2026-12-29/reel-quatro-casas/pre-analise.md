@@ -3,3 +3,4 @@ Notas: não pular 6,5 | metade 7 | fim 6 | curtir 5,5 | comentar 7 | enviar 6. M
 Correções depois da banca, sem nova nota: "30% ou mais"; a encosta cede um pouco e não volta; tripé e martelo refeitos; final com a resposta.
 Sem foto por decisão da Amanda: o dado real são os mapas.
 Resultado (1 e 3 dias):
+31/12, 9h11 (15 h no ar): alcance 1.254 (maior de todos os posts), 1.518 visualizações, 30 curtidas, 0 comentários, 1 envio, taxa de pulo 34,3% (melhor até hoje; antes 51,9%), 14,1 s assistidos de 26. Na banca, comentar tinha 7 e não se confirmou até aqui.
