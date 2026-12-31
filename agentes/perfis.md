@@ -17,5 +17,10 @@ Conferir com python3 scripts/perfis.py usuario (-v mostra a legenda inteira). NÃ
 | 30/12/2026 | abrhidro | https://www.instagram.com/p/DhgUsFRDj9b/ |
 | 30/12/2026 | construtoralaguna | https://www.instagram.com/p/DhVJ2MtkegP/ |
 | 30/12/2026 | prestesconstrutora | https://www.instagram.com/p/Dg-9DQNiaZY/ |
+| 31/12/2026 | anagovbr | https://www.instagram.com/p/DhiUkOqjDtp/ |
+| 31/12/2026 | sindiconet | https://www.instagram.com/p/DhnGr0DjSUG/ |
+| 31/12/2026 | creaparana | https://www.instagram.com/p/Dhk2A3KnQgA/ |
+| 31/12/2026 | prefeituraportoseguro | https://www.instagram.com/p/Dhl2ozWkcpo/ |
+| 31/12/2026 | construforte.construtora | https://www.instagram.com/reel/Dhk7LzWFC9n/ |
 
 Sugeridos para seguir em 28/12: sinduscon_ba, construforte.construtora, terravista.construtora, creddinh_construtora, abegbrasil, abmsnacional, febrageo.
