@@ -1,0 +1,84 @@
+{
+ "slug": "sondagem-de-solo-antes-de-construir",
+ "data": "2027-01-01",
+ "title_tag": "Sondagem de solo antes de construir: o que ela mostra | Vertente",
+ "desc": "O que a sondagem SPT mostra, como ler o relatório, quantos furos e quando fazer. Guia para quem vai construir na Bahia, no Espírito Santo e em Minas.",
+ "titulo": "Sondagem de solo antes de construir: o que ela mostra e quando fazer",
+ "resumo": "Dois lotes vizinhos podem ter subsolos diferentes. A sondagem mostra as camadas, a resistência do solo e a presença de água antes que o projeto de fundação seja definido.",
+ "intro": "Quem vai construir em Porto Seguro, Eunápolis, Teixeira de Freitas ou em qualquer outra cidade costuma começar pela planta da casa ou do prédio. O terreno aparece limpo e plano, e a dúvida sobre o que há embaixo dele fica para depois. A fundação, porém, depende justamente do que não se vê. Este artigo explica o que a sondagem de solo mostra, como ler as informações principais do relatório e em que momento ela deve ser feita.",
+ "secoes": [
+  {
+   "h2": "1. O que é a sondagem SPT",
+   "p": [
+    "A sondagem à percussão com SPT é o método de investigação do subsolo mais usado em obras de edificação no Brasil. Um furo de pequeno diâmetro é aberto no terreno e, a cada metro, um amostrador padronizado é cravado no solo com golpes de um peso que cai sempre da mesma altura. O procedimento é definido pela ABNT NBR 6484.",
+    "Em cada trecho, a equipe registra duas informações: a amostra do solo retirada naquela profundidade e o número de golpes necessários para cravar o amostrador. O resultado é um perfil do subsolo, com as camadas descritas da superfície até o fim do furo."
+   ],
+   "img": "solo-amostra-tato.jpg",
+   "alt": "Amostra de solo úmido com grãos de areia visíveis, segurada na palma da mão em campo"
+  },
+  {
+   "h2": "2. O que o relatório mostra",
+   "p": [
+    "O primeiro dado é a sequência de camadas: areia, silte, argila, aterro ou a mistura deles, com cor, espessura e profundidade. A descrição em campo orienta a interpretação, e os ensaios de laboratório confirmam a composição quando o projeto exige.",
+    "O segundo é o número N, conhecido como N do SPT. Ele corresponde aos golpes necessários para cravar os últimos 30 centímetros do amostrador. De modo geral, quanto maior o N, mais compacta é a areia ou mais rija é a argila. O valor deve ser lido junto com o tipo de solo e com o restante do perfil, nunca isoladamente.",
+    "O terceiro é o nível d'água, quando encontrado. Ele interfere na escavação, na escolha da fundação, nos subsolos e na drenagem. Como varia ao longo do ano, a data da medição também importa."
+   ]
+  },
+  {
+   "h2": "3. Quais decisões dependem da sondagem",
+   "p": [
+    "A mais conhecida é a escolha entre fundação rasa e fundação profunda. Sapatas e radiers transferem a carga para camadas próximas da superfície; estacas levam a carga a camadas mais profundas. A decisão depende das cargas da edificação e do que o perfil do subsolo mostra. Sem esse perfil, o projetista trabalha com suposições, e a consequência pode ser uma fundação insuficiente ou mais cara do que o necessário.",
+    "A sondagem também orienta cortes, aterros, muros de arrimo e escavações. Em terrenos inclinados, ela fornece as camadas usadas na análise de estabilidade da encosta. Em loteamentos, ajuda a separar as áreas com melhor condição de ocupação daquelas que pedem soluções específicas."
+   ],
+   "img": "canteiro-fundacao.jpg",
+   "alt": "Canteiro de obra em terreno escavado, com máquinas e equipes em atividade e morros vegetados ao fundo"
+  },
+  {
+   "h2": "4. Por que o terreno do vizinho não serve de referência",
+   "p": [
+    "É comum ouvir que a casa ao lado foi construída sem problemas e que, por isso, o solo é bom. A informação ajuda pouco. Em poucos metros pode haver um aterro antigo, uma camada mole, um trecho de rocha ou uma variação do nível d'água.",
+    "No litoral sul da Bahia, por exemplo, há construções sobre os tabuleiros, no topo das falésias, nas encostas e nas planícies próximas de rios e da praia. São ambientes com origens e materiais diferentes, às vezes dentro do mesmo bairro. No interior da Bahia, no Espírito Santo e no leste de Minas Gerais, encostas com solo formado pela alteração da rocha pedem atenção própria. A sondagem do vizinho pode servir de indício, mas não substitui a investigação do lote."
+   ]
+  },
+  {
+   "h2": "5. Quantos furos são necessários",
+   "p": [
+    "Não existe um número único para todas as obras. A quantidade e a posição dos furos dependem da área de projeção da edificação, das cargas e da variação esperada do subsolo. A ABNT NBR 8036 trata da programação das sondagens para fundações de edifícios, e a ABNT NBR 6122, que trata do projeto e da execução de fundações, exige investigação geotécnica do terreno.",
+    "Um furo só não mostra se as camadas mudam de um lado para o outro do lote. Por isso, a programação deve ser definida por profissional habilitado, com a planta da obra em mãos. A profundidade também é critério técnico: o furo precisa alcançar as camadas que serão influenciadas pela fundação."
+   ]
+  },
+  {
+   "h2": "6. Quando fazer",
+   "p": [
+    "O momento mais indicado é antes do projeto de fundação, e pode ser vantajoso fazer ainda antes da compra do terreno, quando o proprietário autoriza. Nessa fase, o resultado permite comparar lotes, estimar o custo da fundação e ajustar a posição da construção.",
+    "Quando a sondagem só acontece depois do projeto pronto, ou após o aparecimento de trincas e recalques, as alternativas são menores e as correções tendem a custar mais. Reformas com aumento de carga, como a construção de novos pavimentos, também justificam a investigação."
+   ]
+  },
+  {
+   "h2": "7. O que conferir ao contratar",
+   "p": [
+    "Alguns itens devem constar do serviço: a planta com a posição e a cota de cada furo; o perfil individual com a descrição das camadas, os valores de N e o nível d'água com data; a profundidade e o critério de paralisação; e a ART, a Anotação de Responsabilidade Técnica, prevista na Lei nº 6.496/1977.",
+    "O relatório de sondagem descreve o subsolo. A interpretação para o projeto, com a indicação do tipo de fundação ou das medidas para a encosta, é uma etapa seguinte e deve ser feita por profissional habilitado."
+   ]
+  }
+ ],
+ "fecho": [
+  "A Vertente Geotecnia e Meio Ambiente tem sede em Porto Seguro (BA) e atende em todo o Brasil. Atuamos na investigação geotécnica, na interpretação dos resultados e na avaliação de terrenos para construção.",
+  "Para solicitar uma avaliação técnica: WhatsApp (73) 93618-0464."
+ ],
+ "links": [
+  [
+   "Investigação geotécnica e sondagem",
+   "../servicos/investigacao-geotecnica-e-sondagem.html"
+  ],
+  [
+   "Caracterização de terreno para loteamento",
+   "../servicos/caracterizacao-de-terreno-para-loteamento.html"
+  ],
+  [
+   "Atendimento na Bahia",
+   "../regioes/bahia.html"
+  ]
+ ],
+ "fontes": "ABNT NBR 6484 (Sondagem de simples reconhecimento com SPT); ABNT NBR 8036 (Programação de sondagens para fundações de edifícios); ABNT NBR 6122 (Projeto e execução de fundações); Lei nº 6.496/1977 (ART)."
+}
