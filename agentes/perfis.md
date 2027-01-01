@@ -22,5 +22,10 @@ Conferir com python3 scripts/perfis.py usuario (-v mostra a legenda inteira). NÃ
 | 31/12/2026 | creaparana | https://www.instagram.com/p/Dhk2A3KnQgA/ |
 | 31/12/2026 | prefeituraportoseguro | https://www.instagram.com/p/Dhl2ozWkcpo/ |
 | 31/12/2026 | construforte.construtora | https://www.instagram.com/reel/Dhk7LzWFC9n/ |
+| 01/01/2027 | creddinh_construtora | https://www.instagram.com/reel/Dhfj0kyvIei/ |
+| 01/01/2027 | patrimarengenharia | https://www.instagram.com/p/DhktagEoDSf/ |
+| 01/01/2027 | ademi.ba | https://www.instagram.com/reel/Dhi_lQfz6B1/ |
+| 01/01/2027 | cbhsaofrancisco | https://www.instagram.com/p/Dhm2s8dDR4H/ |
+| 01/01/2027 | sosmataatlantica | https://www.instagram.com/reel/DhnbVh1owAE/ |
 
 Sugeridos para seguir em 28/12: sinduscon_ba, construforte.construtora, terravista.construtora, creddinh_construtora, abegbrasil, abmsnacional, febrageo.
