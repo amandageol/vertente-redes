@@ -27,5 +27,10 @@ Conferir com python3 scripts/perfis.py usuario (-v mostra a legenda inteira). NÃ
 | 01/01/2027 | ademi.ba | https://www.instagram.com/reel/Dhi_lQfz6B1/ |
 | 01/01/2027 | cbhsaofrancisco | https://www.instagram.com/p/Dhm2s8dDR4H/ |
 | 01/01/2027 | sosmataatlantica | https://www.instagram.com/reel/DhnbVh1owAE/ |
+| 02/01/2027 | thaengenharia | https://www.instagram.com/reel/DhlkjhlTTkT/ |
+| 02/01/2027 | abihbahia | https://www.instagram.com/p/DhnKEaSiOQO/ |
+| 02/01/2027 | archdailybr | https://www.instagram.com/p/Dhpwa1rGMGh/ |
+| 02/01/2027 | sgbgovbr | https://www.instagram.com/p/DhnSNGXj0wd/ |
+| 02/01/2027 | cbic.brasil | https://www.instagram.com/p/Dhp6a3luMiZ/ |
 
 Sugeridos para seguir em 28/12: sinduscon_ba, construforte.construtora, terravista.construtora, creddinh_construtora, abegbrasil, abmsnacional, febrageo.
