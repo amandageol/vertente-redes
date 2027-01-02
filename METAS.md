@@ -35,3 +35,5 @@ Decisão em 14/01: 2 ou 3 bons = repetir o padrão nos próximos temas; 1 bom = 
 - Todo Reel novo termina na própria cena, em movimento, com o painel Curta, Salve, Envie (scripts/cta_final.js e monta_cta.sh). Sem animação da logo no fim; a marca fica no selo do canto.
 - Painel só com ícone e verbo, até x=940, som até o último quadro. O destinatário do envio e a pergunta para comentar continuam na tela.
 - Quatro casas, 31/12 14h47: alcance 1.280, 31 curtidas, 1 envio, 0 salvamentos, 0 comentários, 14,1 s assistidos de 26.
+
+Resultado 1 de 3, quatro casas: BOM (02/01: alcance 1.297, pulo 35,5%, 1 envio, 0 salvamentos, 0 comentários). Retém bem, não gera ação; testar o final novo na água.
